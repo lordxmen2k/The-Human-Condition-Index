@@ -32,3 +32,20 @@ Chronological decision record. Newest at the bottom.
   decisions; six open items listed for the research phase.
 - Repository scaffolded locally; the GitHub repository is not yet created, and the
   `\bookRepository` line in the identity file is left commented until it is.
+
+## 20 December 2026 (evening)
+
+- Direction from the owner on the worked examples and the reader contract: examples where possible
+  from the larger countries, from states and counties, and from provinces of countries chosen by a
+  recorded random rule; the organisational side included — a corporate office or any other bounded
+  area such as a department, a plant or a public-service office; method at doctoral standard; a
+  takeaway box with the meaning in every chapter and every worked example so that decision makers
+  can use the result; the book treated as consequential for how AI is handled.
+- `research/examples.md` written: the two-sided example set, the random-draw pool and seed rule,
+  the series required at each level, what every worked example prints, the decision-box standard,
+  the doctoral standard, and the open items.
+- `research/model.md` updated: worked examples on the geographical side (country, state or
+  province, county) and on the organisational side (a corporate office and two other bounded
+  areas).
+- The abbreviation "HCI" still stays out of the book text (it collides with human-computer
+  interaction); "the Index" and I_u(t) are used.

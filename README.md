@@ -24,12 +24,18 @@ through a quantum-probability model of the population's condition: a state over 
 classes, a Born-rule weight for the shares, an operator for the condition, AI as a control.
 The formalism is declared as a model, not as physics.
 
+Worked examples are planned on two sides: the larger countries, states and counties, provinces
+drawn by a recorded random rule, and organisational units such as a corporate office, a
+department, a plant or a public-service office. Every chapter and every example closes with a
+decision box that states the meaning for a decision maker, what would change it, and what the
+Index cannot say.
+
 ## The repository
 
 | path | what it holds |
 | --- | --- |
 | `source/` | the book: `identity.tex` now; the LaTeX scaffold, front and back matter and chapters later |
-| `research/` | `model.md`, `research_log.md`, `corrections.md`, `title_candidates.md`, and later the source ledger |
+| `research/` | `model.md`, `examples.md`, `research_log.md`, `corrections.md`, `title_candidates.md`, and later the source ledger |
 | `code/` | the model, later: the index computation, standard-library Python |
 | `data/` | the computed tables the book prints, later |
 | `figures/`, `art/` | figures and cover art, later |

@@ -127,8 +127,10 @@ to the other without sleight of hand.
 - The Index is unit-free: every term is a share, a ratio to the unit's own median, or a
   standardised change. A country, a county and a firm are computed by the same formula; money
   is in units of the unit's own baseline median.
-- A worked example at each level the owner names — country, state or county, firm or office —
-  is printed with its data source and its date.
+- Worked examples are printed on two sides: geographical units at country, state or province,
+  and county level, and organisational units at office level — a corporate office and two
+  other bounded areas. Each example carries its data source, its date and a decision box; the
+  whole set is specified in `research/examples.md`.
 - Poverty line: the owner's answer is that the line depends on the unit under discussion (the
   international $2.15 a day PPP line, a national line, the UNDP multidimensional measure; at
   firm level a low-wage line). It is named with every result.
