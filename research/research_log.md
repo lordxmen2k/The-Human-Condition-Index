@@ -49,3 +49,14 @@ Chronological decision record. Newest at the bottom.
   areas).
 - The abbreviation "HCI" still stays out of the book text (it collides with human-computer
   interaction); "the Index" and I_u(t) are used.
+
+- Direction from the owner on visuals, 20 December 2026: many visuals, each aimed at the point
+  being explained; the look to be chosen between a formal corporate look and a photorealistic
+  one. Chosen: the formal corporate look for the interior (white ground, ink and cobalt with a
+  sand baseline tone, vector diagrams and data exhibits); photorealism not used in the interior,
+  the cover left as a separate art decision.
+- `research/visuals.md` written: the choice and its reasons, the difference from the earlier
+  title's ivory and oxblood interior, palette, six figure families, figure conventions, the
+  unit-card layout, the production rules, an indicative count of 50 to 70 interior figures, and
+  the open items.
+- `research/examples.md` updated: every worked example prints a unit card with its decision box.

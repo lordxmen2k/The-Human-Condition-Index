@@ -35,7 +35,7 @@ Index cannot say.
 | path | what it holds |
 | --- | --- |
 | `source/` | the book: `identity.tex` now; the LaTeX scaffold, front and back matter and chapters later |
-| `research/` | `model.md`, `examples.md`, `research_log.md`, `corrections.md`, `title_candidates.md`, and later the source ledger |
+| `research/` | `model.md`, `examples.md`, `visuals.md`, `research_log.md`, `corrections.md`, `title_candidates.md`, and later the source ledger |
 | `code/` | the model, later: the index computation, standard-library Python |
 | `data/` | the computed tables the book prints, later |
 | `figures/`, `art/` | figures and cover art, later |

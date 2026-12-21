@@ -106,7 +106,8 @@ result.
 6. The sensitivity: the sign under the weight grid, the median multiple at 1.5, twice and 2.5
    times the median, the square and the linear form, and the indicator weights.
 7. The limits: what this number does not say, including what it does not establish about AI.
-8. The decision box.
+8. The unit card and the decision box; the card carries the headline number, the channel
+   decomposition, the sensitivity strip and the box on one page (see `research/visuals.md`).
 
 ## The decision box
 
