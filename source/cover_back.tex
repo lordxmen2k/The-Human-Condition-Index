@@ -1,0 +1,68 @@
+% =====================================================================
+%  Back cover of The Human Condition Index.
+%  Art: figures/cover_back_art.pdf.  The blurb is the book's own
+%  statement of its question, its method and its verdict at the facts date.
+% =====================================================================
+\documentclass[10pt]{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\input{identity.tex}
+
+\definecolor{bpline}{HTML}{E9F1F6}
+\definecolor{bpcyan}{HTML}{8FC3E0}
+
+\setmainfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Regular, ItalicFont=Archiv0-Italic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic, Ligatures=TeX]
+\newfontfamily\coverdisplay{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-SemiBold, ItalicFont=Archiv0-SemiBoldItalic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic, Ligatures=TeX]
+\newfontfamily\coverlabel{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Medium, ItalicFont=Archiv0-MediumItalic, Ligatures=TeX]
+
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.pdf}}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, text=bpline]
+  \node[anchor=north,text=bpcyan] at ($(current page.north)+(0,-0.62)$)
+    {\coverlabel\fontsize{6.6}{8}\selectfont\addfontfeatures{LetterSpace=18}TICO INTERNET LLC};
+  \node[anchor=north,text=bpline,align=center,text width=11.2cm]
+    at ($(current page.north)+(0,-1.05)$)
+    {\coverdisplay\fontsize{17}{21}\selectfont \bookTitle};
+  \node[anchor=north,text=bpcyan,align=center,text width=11.2cm]
+    at ($(current page.north)+(0,-1.62)$)
+    {\coverlabel\fontsize{8.4}{11}\selectfont Is artificial intelligence a net positive or a net negative for humanity?};
+
+  \node[anchor=north west,text=bpline,align=left,text width=11.0cm]
+    at ($(current page.north)+(-5.5,-2.25)$)
+    {\fontsize{8.4}{11.2}\selectfont
+    \textbf{The question is comparative, and it has a date.} A verdict needs a unit with a boundary, a
+    condition with three channels, and a baseline that is a condition rather than a forecast. This book
+    builds that instrument: a poverty share, a richness line at twice the unit's median, and a wellbeing
+    gain from five indicators, combined into an Index and reported as an effect against the same
+    population without artificial intelligence.\\[6pt]
+    The title's quantum model is declared for what it is: a probability model of a population of
+    condition classes, whose one addition to a classical model is the coherence between classes, and
+    whose value is left to a falsification test the book states in advance.\\[6pt]
+    The evidence is read channel by channel. Productivity is positive and dispersed; employment is
+    contested; poverty and distribution are unmeasured; satisfaction is not visibly negative in the one
+    long national study; trust has no series. At the facts date of 20 December 2026 the sign of the net
+    effect is not measured for any population, and the book says so. Seven worked examples carry the
+    formula to a country, a state, a county, a province drawn by a recorded rule and three offices,
+    printing the status of every input beside it and closing with a decision box.};
+
+  \node[anchor=south west,text=bpline,align=left,text width=10.8cm]
+    at ($(current page.south west)+(0.62,0.66)$)
+    {\coverdisplay\fontsize{9.0}{11}\selectfont \bookAuthor\quad
+     {\ttfamily\fontsize{6.6}{8}\selectfont \bookDOI}\quad
+     {\coverlabel\fontsize{6.6}{8}\selectfont \bookEdition}};
+\end{tikzpicture}
+\end{document}

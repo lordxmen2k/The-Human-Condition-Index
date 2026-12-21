@@ -1,0 +1,56 @@
+% =====================================================================
+%  Front cover of The Human Condition Index.
+%  Art: figures/cover_front_art.pdf, the blueprint plate drawn by
+%  build/make_art.py (style: blueprint, research/cover_draw.json).
+%  The type is set here in the fonts of the book; nothing is baked in.
+% =====================================================================
+\documentclass[10pt]{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\input{identity.tex}
+
+\definecolor{bpline}{HTML}{E9F1F6}
+\definecolor{bpcyan}{HTML}{8FC3E0}
+\definecolor{bpblue}{HTML}{163A5F}
+
+\setmainfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Regular, ItalicFont=Archiv0-Italic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic, Ligatures=TeX]
+\newfontfamily\coverdisplay{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-SemiBold, ItalicFont=Archiv0-SemiBoldItalic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic, Ligatures=TeX]
+\newfontfamily\coverlabel{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Medium, ItalicFont=Archiv0-MediumItalic, Ligatures=TeX]
+
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.pdf}}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, text=bpline]
+  \node[anchor=north,text=bpcyan] at ($(current page.north)+(0,-0.95)$)
+    {\coverlabel\fontsize{7.4}{9}\selectfont\addfontfeatures{LetterSpace=20}TICO INTERNET LLC};
+  \node[anchor=north,text=bpline] at ($(current page.north)+(0,-1.52)$)
+    {\coverdisplay\fontsize{25}{29}\selectfont \bookTitle};
+  \draw[bpcyan,opacity=0.85,line width=0.6pt]
+    ($(current page.north)+(-2.4,-2.22)$) -- ($(current page.north)+(2.4,-2.22)$);
+  \node[anchor=north,text=bpline,align=center,text width=11.6cm]
+    at ($(current page.north)+(0,-2.44)$)
+    {\coverlabel\fontsize{9.4}{12.4}\selectfont A Quantum Model of Whether\\Artificial Intelligence Is a Net Positive for Humanity};
+
+  \node[anchor=north,text=bpline] at ($(current page.south)+(0,1.98)$)
+    {\coverdisplay\fontsize{12}{14}\selectfont \bookAuthor};
+  \draw[bpcyan,opacity=0.6,line width=0.4pt]
+    ($(current page.south)+(-1.0,1.62)$) -- ($(current page.south)+(1.0,1.62)$);
+  \node[anchor=north,text=bpcyan] at ($(current page.south)+(0,1.50)$)
+    {\ttfamily\fontsize{6.8}{8.2}\selectfont \bookDOI};
+  \node[anchor=north,text=bpcyan] at ($(current page.south)+(0,1.18)$)
+    {\coverlabel\fontsize{6.8}{8}\selectfont \bookEdition};
+\end{tikzpicture}
+\end{document}
