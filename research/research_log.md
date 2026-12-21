@@ -60,3 +60,11 @@ Chronological decision record. Newest at the bottom.
   unit-card layout, the production rules, an indicative count of 50 to 70 interior figures, and
   the open items.
 - `research/examples.md` updated: every worked example prints a unit card with its decision box.
+
+## 20 December 2026 — repository and DOI
+
+- GitHub repository created and pushed: https://github.com/lordxmen2k/The-Human-Condition-Index
+  (public, Apache-2.0, description carries the DOI). The local history is pushed to `main`.
+- `source/identity.tex`: `\bookRepository` uncommented with the repository address; the DOI
+  is used as the book's DOI, with the owner's instruction of 20 December 2026 to use it with
+  confidence. The Zenodo record remains the owner's to publish.

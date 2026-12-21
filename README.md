@@ -5,9 +5,8 @@
 Gerald Enrique Nelson Mc Kenzie · Tico Internet LLC · 2026 First Edition ·
 Apache License 2.0 · DOI `10.5281/zenodo.25469491`
 
-> **Status: first pass.** The model note is written (`research/model.md`); the research,
-> the outline, the manuscript, the code and the covers follow. The DOI above is reserved
-> and does not yet resolve.
+> **Status: first pass.** The model note, the example design and the visual system are written
+> (`research/`); the research, the outline, the manuscript, the code and the covers follow.
 
 ## The idea
 
