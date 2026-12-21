@@ -1,0 +1,205 @@
+\chapter{The decision and the verdict}
+\label{ch:21}
+\chapterlead{This chapter states the answer at the facts date, what the evidence supports and what it
+does not, the four tests that would settle the question, what a decision maker can do before they are run,
+and the six items that remain open.}
+
+\section{The state of the answer}
+\idx{verdict}
+The question of Chapter 1 was whether artificial intelligence is a net positive or a net negative for
+humanity. The answer this book defends is that the question has a measurable form, that the measurement
+has not been made, and that at the facts date of 20 December 2026 the sign is not measured for any
+population. That is not a verdict of neutral: neutral is $E=0$, and a zero requires a measurement as much
+as a positive or a negative does. It is the statement that the band around $E$ contains zero for every unit
+whose inputs the book can assemble, from a country of 1.4 billion people to an office of 240.
+
+The two halves of that answer should be separated. The form is the book's contribution: an index over three
+channels, defined for any bounded population, with a baseline that is a condition rather than a forecast, a
+quantum-probability model that adds one testable object, a decomposition into three terms, a band instead of
+a point sign, and a worked example at every level the question is asked at. The absence is the book's
+finding: no instrument in the record reports a net change in a named population's condition against a no-AI
+baseline, and the design that would report one does not exist in the record either.
+
+\section{What the evidence supports}
+\idx{channel}
+Read channel by channel, the record supports a small number of statements and they are worth stating
+precisely, because the public argument around this question usually states much more.
+
+\emph{Productivity.} The best-identified estimate is a 4 per cent gain in labour productivity at the firm
+level, concentrated in medium and large firms, with complementarities in software, data and training
+\src{12}. At the level of an economy the estimates range from 0.3 to 1.0 percentage points a year on a
+cautious reading to 4.4 on an exposure-based extrapolation and about 0.4 from worker-reported time savings
+\src{13}, and investment-based estimates span orders of magnitude \src{32}. A developer study finds a 19
+per cent slowdown for experienced developers on their own repositories \src{19}. Exposure estimates put
+16.2 per cent of jobs in developing economies and 18.7 per cent in high-income countries at a productivity
+potential \src{6}; none of those is a measured effect on a population.
+
+\emph{Employment.} Contested. The firm-level evidence finds no adverse employment effect \src{12}; postings
+in more exposed occupations are nearly 10 per cent lower relative to less exposed ones across 110 economies
+\src{14}; and the central bank's reading is that labour-market effects are still to be established
+\src{15}.
+
+\emph{Poverty and distribution.} Unmeasured. No estimate in the record measures an effect on the share
+below a line or on the share above twice the median, at any level \src{24}\src{25}.
+
+\emph{Satisfaction.} One longitudinal national study finds no sizeable negative effect on well-being or
+mental health for 2000 to 2020 \src{18}\,— a period before the tools of this book arrived. A benchmark
+finds models promoted desirable behaviour in 68.7 per cent of evaluations and avoided harms in 53.1
+\src{9}.
+
+\emph{Trust.} No series at county or office level and no effect estimate at any level.
+
+Figure 21.1 is the evidence map. Each row is an indicator of the Index, each column a kind of evidence, and
+the marks are the state of the record.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{6.8}{8}\selectfont,text=ink]
+  \node[anchor=south west,text=slate] at (3.3,4.35) {level series};
+  \node[anchor=south west,text=slate] at (5.0,4.35) {effect estimate};
+  \node[anchor=south west,text=slate] at (6.7,4.35) {sub-national series};
+  \foreach \i/\lab/\a/\b/\c in {
+      0/{Poverty share}/M/N/P,
+      1/{Share above twice the median}/M/N/P,
+      2/{Leisure hours}/P/P/N,
+      3/{Real earnings}/M/P/P,
+      4/{Productivity per hour}/M/M/P,
+      5/{Life satisfaction}/M/P/N,
+      6/{Social trust}/M/N/N}{
+    \pgfmathsetmacro{\yy}{3.6-\i*0.52}
+    \node[anchor=east,text=ink] at (3.15,\yy) {\lab};
+    \foreach \j/\v in {0/\a,1/\b,2/\c}{
+      \pgfmathsetmacro{\xx}{3.3+\j*1.7}
+      \ifx\v M
+        \fill[teal!30] (\xx,\yy-0.19) rectangle (\xx+1.45,\yy+0.19);
+        \node[text=teal] at (\xx+0.725,\yy) {measured};
+      \else
+        \ifx\v P
+          \fill[sand!55] (\xx,\yy-0.19) rectangle (\xx+1.45,\yy+0.19);
+          \node[text=slate] at (\xx+0.725,\yy) {partial};
+        \else
+          \fill[verm!14] (\xx,\yy-0.19) rectangle (\xx+1.45,\yy+0.19);
+          \node[text=verm] at (\xx+0.725,\yy) {none};
+        \fi
+      \fi
+    }
+  }
+\end{tikzpicture}
+\caption[The evidence map]{The state of the record for each indicator of the Index and each kind of
+evidence. Measured: a series or an estimate for the level named; partial: exists at some levels or for a
+different unit; none: does not exist at the level the Index needs. The productivity effect estimate is
+measured for firms and not for populations.}
+\label{fig:21-evidence}
+\end{figure}
+
+\reading{The only column with two measured cells is the third, and both are firm-level. The row that the
+question turns on — the poverty share — has a measured level and no effect estimate at any level.}
+
+\section{What would settle it}
+\idx{four tests}
+Four tests would replace the band with a sign, and the book names all of them so that a later edition can be
+judged against the list.
+
+The falsification test of Chapter 13: a held-out comparison of the full quantum model with its diagonal
+truncation on data that populate the off-diagonals. A truncation that fits as well reduces the quantum part
+to decoration, and the book would report it that way.
+
+The sensitivity grid of Chapter 18: the sign under the six choices. A sign that survives the grid and the
+band is a sign the book would report as identified.
+
+The counterfactual band: a design that identifies the no-AI condition for a named unit. The two designs in
+the record that come closest are the difference-in-differences on job postings \src{14} and the instrumented
+firm study \src{12}; neither was built for a condition index, and the design that would be must combine a
+bounded unit, a before-and-after and a comparison group.
+
+Out-of-sample scoring: the effect reported at 2030 for a unit, scored against a later measurement of the
+same unit against the same baseline. A verdict that cannot be scored is not a verdict; this is the test that
+turns the horizon of Chapter 9 into a falsifiable claim.
+
+\section{What a decision maker can do now}
+\idx{decision}
+None of the four tests requires a decision maker to wait. Four acts are available at no data cost and would
+make the question answerable later.
+
+Establish the baseline: record the unit's poverty share, median, share above twice the median and five
+indicators at the date of a decision about artificial intelligence. A baseline recorded is a measurement
+that cannot be recovered later.
+
+Name the line: state which poverty line and which richness multiple the unit uses, and print them with
+every number. A unit that names its line joins the set of units whose results can be compared.
+
+Publish the band: report the effect as a band and the break-even beside it. The break-even is the most
+useful single number the instrument produces for a decision, because it converts the question into the
+quantity the evidence has to reach — about a three per cent relative fall in the poverty share under the
+assumptions of this book.
+
+Adopt the four-part box: what this means, the decision it bears on, what would change it, and the limit.
+The box is the form in which a measurement can be argued with by the people who bear its consequences.
+
+\section{What would make it a net positive}
+\idx{positive effect}
+The formula has a meaning for the question that the prose does not need to add. A net positive effect for
+humanity would be a population-weighted sum of unit effects that is positive with a band that excludes zero,
+for a dated horizon, on channels that are defined before the numbers are read. Each of those conditions is
+a requirement, and together they are a standard a claim can fail.
+
+For a unit, a positive effect requires a fall in its poverty share of about three per cent relative, a
+movement of its distribution above twice its median, and a wellbeing gain, with the three terms summing above
+zero and the band excluding it. Nothing in that sentence names a technology; it names a condition. A
+technology that delivers it earns a positive sign, and a technology that does not, however productive its
+firms and however capable its models, does not. That is the sense in which the sign is the result: the Index
+does not care what is producing the effect, and it cares entirely what the effect is.
+
+\section{The six open items}
+\idx{research programme}
+The back matter lists six items: the counterfactual design; the arithmetic of the poverty channel near zero;
+the standardisation of the wellbeing term; the identification of the coherence; the panel that would
+populate the subjective indicators; and a named organisational unit with consent and a verifiable payroll.
+They are not of equal size. The first is the question; the second is a modelling decision the book has
+made once and printed the consequences of; the other four are measurements that would arrive with a survey
+or a payroll.
+
+A research programme follows from the list and is short enough to state. A household panel in a small
+number of units, with a measured adoption date and a comparison group, would run the counterfactual test. A
+split-sample order effect added to its subjective module would run the falsification test. A voluntary
+anonymous staff survey in a small number of consented units would populate the organisational side. Each is
+a design in the record at scale; none is a design this book can run. What this book can do is make the
+target exact enough that running them has a defined outcome.
+
+\section{Closing statement}
+\idx{conclusion}
+The question of whether artificial intelligence is a net positive or a net negative for humanity has been
+answered for a decade by people who were told the answer was obvious and who had no measurement. This book
+has attempted to show what a measurement would look like: a unit with a boundary, a condition with three
+channels, a baseline that is a condition and not a forecast, a model that adds one object and is tested for
+it, a band that is reported instead of a point sign, and a worked example at every scale at which the
+decision is made.
+
+At the facts date the answer is that the measurement has not been made. The evidence supports a positive
+productivity effect at the firm level, contested employment effects, a wellbeing effect that is not visibly
+negative in one country before the tools arrived, no estimate at all on poverty or distribution, and no
+series for trust. On that record the sign of the net effect is open, and the book's refusal to supply one is
+the finding. What can be said, and what the Index says it with, is that a positive effect is a condition
+that can be specified in advance: about a three per cent relative fall in the poverty share, a rise in the
+share above twice the median, and a gain in five indicators, summed into an effect whose band excludes zero.
+When a population can report that, the question will have an answer rather than an opinion.
+
+\begin{findingbox}[Finding]
+At the facts date the record measures a condition and not an effect: it holds levels for every indicator of
+the Index at country level and an effect estimate for one of them, productivity, and that estimate is for
+firms. The sign of the net effect for any population is open, and the four tests that would close it are
+named in this chapter.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} At the facts date the sign of the net effect of artificial intelligence on the
+condition of any population is not measured; the instrument that would measure it exists and is specified
+in this book.\par\vspace{3pt}
+\textbf{The decision.} A decision maker can act now by establishing a baseline, naming a line, publishing a
+band with its break-even, and adopting the four-part box; the decisions that follow will be defensible
+whatever the sign turns out to be.\par\vspace{3pt}
+\textbf{What would change it.} Any of the four tests, and above all a counterfactual design for a named unit,
+would replace the band with a sign for that unit at that date.\par\vspace{3pt}
+\textbf{The limit.} The book supplies the instrument and the verdict at the facts date, and it does not
+supply the answer to the question it was written to ask.
+\end{decisionbox}

@@ -1,0 +1,168 @@
+\chapter{The wellbeing multiplier}
+\label{ch:07}
+\chapterlead{The wellbeing channel is a multiplier: the exponential of the mean of five standardised
+changes. This chapter states the five indicators, the standardisation, the weighting rule, the rule
+for a missing indicator, and the sense in which the list is a political choice.}
+
+\section{The five indicators}
+\idx{wellbeing indicators}
+The fifth term of the Index is $\exp(g)$, where $g$ is the mean of the standardised changes in the
+indicators that apply. Five indicators make the mean, and each was chosen because the owner's
+formulation of the question names it: working fewer hours, earning more, producing more per hour,
+living a life one reports as satisfactory, and living among people one can trust.
+
+The five are, in order: \emph{leisure hours}, the hours a person has for themselves outside paid
+work and unpaid care; \emph{real earnings}, earnings deflated by the unit's price level; \
+emph{productivity per hour}, output per hour of work; \emph{life satisfaction}, the mean of a
+bounded life-evaluation question, conventionally the Cantril ladder on a scale of zero to ten
+\src{5}; and \emph{social trust}, the share of people who say that most people can be trusted.
+Each is measured for the unit, at the baseline date and at the date of the result, and each is
+reported with its question, its scale and its source.
+
+Two of the five are objective and two are subjective, and one — productivity per hour — is a
+ratio that can be computed for a firm, an industry or a country but rarely for a county. The list is
+therefore deliberately uneven in its coverage, and the missing-indicator rule below is not an
+afterthought: at the levels of Part VI it does most of the work.
+
+\section{Standardisation}
+\idx{standardisation}
+A change in hours and a change in a ladder score cannot be averaged before they are made
+commensurable. The book standardises each indicator by the baseline value it had in the unit:
+\begin{equation}\label{eq:standardise}
+  s_i = \frac{x_i - x_i^{0}}{x_i^{0}},
+\end{equation}
+so that $s_i$ is a proportional change: the change in indicator $i$ divided by the value the
+indicator had at the baseline. For earnings, a rise from 1,000 to 1,100 units gives $s=0.10$. For
+leisure hours, a rise from 20 to 21 hours a week gives $s=0.05$. For life satisfaction on the
+ladder, a rise from 6.0 to 6.3 gives $s=0.05$.
+
+The standardisation is transparent and it is not neutral, and the book says the second thing as
+clearly as the first. A proportional change gives more weight in the mean to a small absolute change
+in an indicator that starts low, and it makes the ladder a ratio rather than a difference: a rise of
+0.3 on a ladder of 6.0 is treated as the same change as a rise of 1.5 on a ladder of 30. The
+alternatives — a change in points divided by the top of the scale, a change in standard deviations of
+the unit's own distribution, a log difference — each have a defence, and each would move the $g$ of
+every card. The book fixes one, prints it in every card, and lists the alternative in the sensitivity
+grid of Chapter 18.
+
+\section{Equal weights among the indicators that apply}
+\idx{weighting}
+The mean is unweighted: if five indicators apply, each has weight one fifth; if three apply, each
+has weight one third. The rule follows the owner's instruction that the indicators are equally
+weighted among those that apply, and its justification is that a weighting of the five would have to
+rest on evidence about which indicator matters more to the condition of a population, and no such
+evidence exists that would survive the comparison across levels this book needs. An equal weighting
+is a statement that no indicator is more important than another — a stated position, printed in the
+card, and not a neutral default.
+
+The mean of the standardised changes can be written in one line:
+\begin{equation}\label{eq:g}
+  g_u = \frac{1}{|\mathcal{A}_u|}\sum_{i \in \mathcal{A}_u} s_{i,u},
+\end{equation}
+where $\mathcal{A}_u$ is the set of indicators that apply to the unit.
+
+\section{The missing-indicator rule}
+\idx{missing indicator}
+When an indicator does not exist for a unit, it is not filled, imputed or proxied. The rule is the
+one stated above: the weights are re-divided equally over the indicators that remain, the mean is
+computed on those, and the card prints which indicators were missing. A card built on two
+indicators is a card whose $g$ is the mean of two standardised changes, and a reader who believes
+that the missing three would have moved differently can see exactly how much weight the two carry.
+
+The rule has a cost that must be stated with it. A mean of two indicators has a larger sampling and
+conceptual error than a mean of five, and the missing indicators are not missing at random: they are
+missing where the unit is small, which is also where the effect is hardest to measure. The book
+therefore reports the number of indicators behind every $g$, and Chapter 18's band widens with the
+number missing rather than pretending that a two-indicator $g$ is as precise as a
+five-indicator one. Figure 7.1 draws the rule.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7}{8.4}\selectfont,text=ink]
+  \node[anchor=west] at (0.05,4.2) {leisure hours};
+  \node[anchor=west] at (0.05,3.35) {real earnings};
+  \node[anchor=west] at (0.05,2.5) {productivity};
+  \node[anchor=west] at (0.05,1.65) {life satisfaction};
+  \node[anchor=west] at (0.05,0.8) {social trust};
+  \foreach \y in {4.2,3.35,2.5,1.65,0.8}{
+    \fill[cobalt,opacity=0.9] (2.55,\y-0.16) rectangle (3.15,\y+0.16);
+    \node[anchor=west,text=cobalt] at (3.2,\y) {0.20};}
+  \node[anchor=west,text=slate,align=left,text width=3.4cm] at (0.05,-0.35) {all five apply: each carries one fifth};
+  \node[anchor=west] at (6.1,4.2) {leisure hours};
+  \node[anchor=west] at (6.1,3.35) {real earnings};
+  \node[anchor=west] at (6.1,2.5) {productivity};
+  \node[anchor=west] at (6.1,1.65) {life satisfaction};
+  \node[anchor=west] at (6.1,0.8) {social trust};
+  \foreach \y in {4.2,3.35}{
+    \fill[teal,opacity=0.9] (8.7,\y-0.16) rectangle (9.9,\y+0.16);
+    \node[anchor=west,text=teal] at (9.95,\y) {0.50};}
+  \foreach \y in {2.5,1.65,0.8}{
+    \node[anchor=west,text=verm] at (8.75,\y) {missing};}
+  \node[anchor=west,text=slate,align=left,text width=3.6cm] at (6.1,-0.35) {two apply: one half each, three printed missing};
+\end{tikzpicture}
+\caption[The missing-indicator rule]{Weights under the rule of Chapter 7. Where all five indicators
+exist each carries one fifth; where three are missing the weights are re-divided over the two that
+remain and the gaps are printed rather than filled.}
+\label{fig:07-weights}
+\end{figure}
+
+\section{The multiplier}
+\idx{multiplier}
+The channel enters the Index as $\exp(g)$, not as $g$. A mean standardised change of 0.02 multiplies
+the Index by 1.0202; a mean of $0.10$ multiplies it by 1.1052; a mean of $-0.05$ multiplies it by
+0.9512. The exponential makes the channel multiplicative and makes the effect additive, which is
+what allows \eqref{eq:effect} to be a sum of three terms. It also makes a large positive $g$ worth
+slightly more than the same negative $g$ is worth in the Index, though not in the effect: in $E$ the
+term is linear.
+
+The scale of $g$ deserves a reference point. A mean standardised change of 0.01 — one per cent
+across the five indicators — is roughly what the productivity literature would imply if a one per
+cent gain in output per hour were fully passed into earnings and leisure with no change in
+satisfaction or trust; the firm-level estimate of a 4 per cent labour productivity gain \src{12}
+would be a much larger number if it were a population's gain and if it reached all five indicators,
+which it is not and does not. The evidence for each indicator is deferred to Part IV.
+
+The ladder deserves one further note, because it is the only bounded indicator in the list. A change
+of 0.3 points on a scale of ten is a small change in the proportion of the maximum and a visible
+change in a survey mean; the proportional standardisation treats it as 0.05 where the baseline is
+6.0 and as 0.06 where it is 5.0. The book takes the proportional form so that all five indicators are
+treated alike, prints the alternative in the sensitivity grid, and notes here that a reader who
+regards the ladder as an ordered scale rather than a ratio has a principled objection which the grid
+is designed to show the size of. The World Happiness Report's national averages on the ladder are the
+series this indicator would rest on at country level \src{5}.
+
+\section{The list is a political choice}
+\idx{normative choice}\idx{Wellbeing Budget}
+Five indicators, equally weighted, standardised by their baseline values: every one of those choices
+could have been made otherwise, and each is a statement about what counts. Atkinson's argument about
+inequality indices \src{30} applies to a wellbeing mean with equal force: the mean embeds a view
+about which dimensions matter and how they trade off. New Zealand's Wellbeing Budget of 2019 is the
+clearest official example of the same move at the level of a national budget: a set of well-being
+objectives set out in advance, with the weights and the indicators published \src{31}.
+
+The book's alternative is not to avoid the choice but to make it visible and cheap to change. The
+list is in the formula, the standardisation is in \eqref{eq:standardise}, the weighting rule is in
+\eqref{eq:g}, and the sensitivity grid varies the weights of the indicators and the standardisation
+of the ladder. A reader who puts no weight on trust can recompute every $g$ in Part VI in a minute,
+which is the property that makes a stated weighting better than a hidden one.
+
+\begin{findingbox}[Finding]
+The wellbeing channel is the exponential of the unweighted mean of proportional changes in five
+indicators — leisure hours, real earnings, productivity per hour, life satisfaction, social trust —
+over the indicators that apply to the unit, with the weights re-divided and the missing indicators
+printed when one does not exist.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} What people report and how they work enter the Index as a single
+proportional gain, and a unit with three indicators missing is scored on two with the gap
+printed.\par\vspace{3pt}
+\textbf{The decision.} A decision maker who wants the channel to carry a particular indicator should
+say so and reweight it; a channel whose weights are fixed in advance and printed is open to that
+correction, and a hidden weighting is not.\par\vspace{3pt}
+\textbf{What would change it.} A unit whose indicators move in opposite directions — earnings up,
+satisfaction down — will have a $g$ near zero that hides both movements; the cards print the
+indicators separately so that the mean cannot be read alone.\par\vspace{3pt}
+\textbf{The limit.} The channel measures changes in what is measured; it cannot see what no survey
+asks.
+\end{decisionbox}

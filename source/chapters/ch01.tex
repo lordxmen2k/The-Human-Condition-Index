@@ -1,0 +1,155 @@
+\chapter{The question the index answers}
+\label{ch:01}
+\chapterlead{This chapter states the question the book is about, in the form in which it can
+be attacked. It argues that the question is comparative, that it is about people inside a
+boundary, and that it has a date; it reports what a global survey says people expect; and it
+says plainly what the book claims and what it does not. The chapter closes with the map of the
+seven parts.}
+
+\section{The question in two tenses}
+\idx{artificial intelligence}\idx{net effect}
+The question is asked every day and answered in a mood. \emph{Is artificial intelligence a net
+positive or a net negative for humanity?} As a mood the answer is a disposition: optimism or
+alarm, attached to a person rather than to a fact. As a question it has a structure, and the
+structure is what this book supplies.
+
+Three features of the structure matter. The first is that the question is \emph{comparative}.
+“Net positive” is a comparison between two conditions of the same people at the same date: a
+condition with the technology and a condition without it. The second condition is not imaginary.
+It is the path those people would have been on, and it has to be stated, because every measure of
+artificial intelligence that exists today measures the first condition alone \src{1}\src{6}. A
+quantity that is a difference between two conditions cannot be read off one of them.
+
+The second feature is that the question is \emph{about people inside a boundary}. “Humanity” is
+not a unit of measurement; a population is. The people of a country, a state, a county, a
+province, a firm or an office are bounded populations: each has a countable membership, a
+distribution of income, a poverty line that its institutions name, and a record, however thin, of
+what its people report about their lives. The Index in this book is computed for such a unit and
+for no other. Humanity enters at the end, as a population-weighted sum of the units, and only
+after the unit-level quantity exists.
+
+The third feature is that the question has a \emph{date}. Whether the technology is a net
+positive depends on what it is, what it costs and what the law allows, and all three move. A
+verdict without a date cannot be refuted by any evidence, because it applies to no condition in
+particular. This book puts its verdict at the facts date, 20 December 2026, and its forward window
+at 2030, and it treats both as part of the claim.
+
+\section{Why a verdict needs a measurement}
+\idx{measurement gap}
+A reference point is needed before the sign of anything can be read. For a single indicator the
+reference point is easy: a wage is compared with the same wage a year earlier, a score with the
+score of a comparison group. The difficulty here is that the reference condition — the same
+population without artificial intelligence — is not observed, so the measurement has to be built
+in two parts: an instrument that says what the condition of a population is, and a design that
+says what it would have been.
+
+The instrument is the subject of this book. It must do what none of the existing instruments
+does: compare a named population's condition with that same population's condition under a no-AI
+baseline, at a date, on channels that are defined before the numbers are read. The design is the
+subject of Chapter 18. Neither part is a preference; both are choices that can be stated, checked
+and replaced, and the book states them where they are made.
+
+There is a reason the two parts must be built before the question is answered. The evidence about
+artificial intelligence is abundant, specific and almost entirely about something other than
+condition: \emph{exposure} of occupations, \emph{adoption} by firms, \emph{productivity} at the
+firm level, \emph{postings} by occupation, \emph{behaviour} of models in benchmarks. Each of
+those is a candidate mechanism through which artificial intelligence reaches a population's
+condition. None of them is the condition. A book that reads them as if they were the condition has
+answered its own question before measuring, and this book declines to do that.
+
+\section{What people expect}
+\idx{survey evidence}
+In the Human Development Report of 2025 \src{1}, a survey across countries asked people about
+artificial intelligence. Eighteen per cent said they knew nothing about it, and thirty-six per
+cent had never used an AI tool. Expectations about work were held more widely than knowledge of
+the technology: five people in ten expected their job to be significantly changed or replaced, six
+in ten expected artificial intelligence to create jobs, and one in eight expected job loss.
+Figure 1.1 sets the five answers together.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, xbar, width=0.88\textwidth, height=0.40\textwidth,
+  xmin=0, xmax=74, xtick={0,20,40,60},
+  symbolic y coords={loss,created,changed,never,knothing},
+  ytick=data,
+  yticklabels={{Job loss},{Jobs created},{Job changed or replaced},
+               {Never used a tool},{Know nothing about AI}},
+  nodes near coords, nodes near coords style={font=\fontsize{6.4}{7}\selectfont,text=slate},
+  bar width=6pt, enlarge y limits=0.14,
+  title={{\labelfont Expectations of artificial intelligence, 2025 survey}}, ]
+\addplot[fill=cobalt,draw=none] coordinates {
+  (12.5,loss) (60,created) (50,changed) (36,never) (18,knothing) };
+\end{axis}
+\end{tikzpicture}
+\caption[Expectations of artificial intelligence]{Per cent of respondents giving each answer in
+the 2025 Human Development Report survey \src{1}. The five questions were not mutually exclusive
+and are not a prediction of any outcome.}
+\label{fig:01-expect}
+\end{figure}
+
+\reading{Read the two lower bars against the two upper bars: knowledge is thinner than
+expectation, and the expectations pull in opposite directions at once.}
+
+Three facts of that survey bear on the design of an index. Knowledge and use are partial, so
+self-reported experience cannot be the measure. Expectations are concentrated on work, so an index
+that ignored hours and earnings would miss what people mean by the question. And the expectations
+disagree: the same population that expects jobs created also expects job loss. That disagreement
+is not noise to be averaged; it is the reason a verdict needs a baseline rather than a poll.
+
+\section{What this book claims and what it does not}
+\idx{claim}
+The book makes four claims and refuses three.
+
+It claims that the question has a measurable form, stated in Chapter 4 as an index over three
+channels: the poverty share, the movement of the distribution above a richness line fixed at twice
+the unit's median, and a wellbeing term built from five indicators. It claims that each channel
+can be computed at every level of unit from the same formula, because each term is either a share,
+a ratio to the unit's own median, or a standardised change, and none of them is a currency. It
+claims that the quantum-probability model of Chapters 10 to 13 is a formal model of a population of
+condition classes, and it names the test that would show the quantum part to be decoration. And it
+claims that at the facts date the sign of the net effect is not measured for any population, with
+the evidence for that claim set out channel by channel in Part IV.
+
+It refuses to forecast the technology. No sentence in the book says what a model will be able to
+do in 2030. It refuses to recommend a regulation: the Index scores a policy path, and which path a
+unit should choose is a decision that the unit's own weights and laws determine. And it refuses to
+answer its own question in the sign of a slogan. Where the band around an effect contains zero, the
+book says the sign is not identified and declines a point sign, in the rule of Chapter 18. That
+refusal is not modesty. It is the finding.
+
+\begin{caveatbox}[Caveat]
+The Index is a function of choices that are political in the precise sense of Chapter 7: a poverty
+line, a richness line, an indicator list, a weighting, a horizon and a discount factor. A reader
+who rejects a choice rejects the number built on it, and the book therefore prints every choice
+with its number and the sensitivity grid of Chapter 18 beside it. The Index is not a neutral
+summary; it is a stated one.\idx{index numbers}
+\end{caveatbox}
+
+\section{The road map}
+\idx{structure}
+Part I defines the unit and the baseline and shows the empty cell. Part II writes the formula and
+each of its channels, closes every convention, and defines the effect against baseline and the
+horizon over which a policy is scored. Part III is the quantum model: its declaration, its state,
+its observable and control, and its falsification test. Part IV reads the evidence channel by
+channel. Part V states that the counterfactual is the binding constraint and gives the rule for a
+band that contains zero. Part VI prints worked examples on two sides: geographical units at
+country, state, county and province level, and organisational units at office level. Part VII
+states the answer at the facts date, the four tests that would settle it, what a decision maker
+can do now, and the six items that remain open.
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} Whether artificial intelligence is a net positive or a net negative is a
+difference between two conditions of one bounded population at one date, and at the facts date that
+difference has not been measured for any population.\par\vspace{3pt}
+\textbf{The decision.} Any decision about artificial intelligence that is justified by the
+statement that it is a net positive is currently justified by something other than a measurement;
+a decision is defensible if it names its unit, its line and its date, and states the baseline it
+assumes.\par\vspace{3pt}
+\textbf{What would change it.} A measurement of the effect for a named unit against a no-AI
+baseline, with a band that excludes zero, would turn the sign from an open question into a finding
+for that unit at that date.\par\vspace{3pt}
+\textbf{The limit.} The Index cannot tell a decision maker what the technology will do, and this
+chapter's refusals are not a recommendation for or against any policy.
+\end{decisionbox}

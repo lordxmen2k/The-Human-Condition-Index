@@ -1,0 +1,146 @@
+\chapter{Productivity, earnings, hours}
+\label{ch:15}
+\chapterlead{The economic evidence is concentrated on productivity and on time. This chapter reads the
+estimates by the method that produced each one, reports what they do and do not establish about earnings
+and hours, and states where the record disagrees with itself.}
+
+\section{The firm level}
+\idx{labour productivity}\idx{firm-level evidence}
+The strongest design in the record for a productivity effect is a firm-level study of more than 12,000
+non-financial firms in the European Union and the United States, with adoption instrumented by peer
+adoption rates \src{12}. It finds labour productivity 4 per cent higher in adopting firms, no adverse
+firm-level employment effect, and gains concentrated in medium and large firms, with complementarities in
+software, data and training.
+
+The design answers a question the Index needs: whether the technology raises output per hour in the
+units that use it. It answers it for a firm and for labour productivity, which is the third indicator of
+the wellbeing channel. It does not answer whether the gain reaches the people in the firm's labour
+market: a 4 per cent higher output per hour in a firm is consistent with higher earnings for its
+employees, with the same earnings and higher profits, and with fewer employees producing more, and the
+study's employment estimate rules out the last only at the firm level.
+
+\section{The aggregate estimates}
+\idx{aggregate estimates}
+At the level of a whole economy the estimates come by three methods and they do not agree, which is why
+the book prints each with its method. The cautious central estimate in the record is 0.3 to 1.0 percentage
+points a year of additional United States labour productivity growth since 2025. An extrapolation from
+exposure would imply 4.4 points a year. Worker-reported time savings imply about 0.4 points a year. The
+same report finds no visible effect on unemployment or wages, and records that workers say artificial
+intelligence could do 44 per cent of their tasks entirely on its own, up from 36 per cent in April
+\src{13}.
+
+Three numbers, one question, and a range of a factor of four: 0.4, 0.3--1.0 and 4.4. The differences are
+methodological. Exposure extrapolation assumes that an exposed task is a performed task; time savings
+assume that a reported saving is kept; the cautious central estimate assumes neither. This is the single
+clearest case in the book for the rule of Chapter 18: report the band, print the method, and decline a
+point estimate where the methods disagree by an order of magnitude.
+
+The fourth method in the record draws the same conclusion from a different direction: aggregate estimates
+of the transition derived from investment data span orders of magnitude \src{32}. Investment is the
+clearest observable of an expectation about the future and the worst predictor of a productivity effect,
+because a data centre is a complement to a technology whose use is a decision of firms.
+
+\section{The potential estimates}
+\idx{potential}
+The exposure-based potential of \src{6} is a fourth kind of number again: productivity could be boosted
+for 16.2 per cent of jobs in developing economies and 18.7 per cent in high-income countries. A right tail
+of affected jobs is not an average effect on an economy; it is a statement that the right tail exists.
+Chapter 14 read it as exposure. It belongs here too, because a potential is a ceiling and a ceiling is not
+an estimate.
+
+\section{Hours}
+\idx{working hours}\idx{leisure}
+Two studies in the record measure time. One finds that use of artificial intelligence is associated with an
+extended workday \src{16} — a correlation, in a design that cannot distinguish a technology that lengthens
+the day from a workplace in which long days and tool use both occur. The other is a representative survey
+of workers in Korea: 51.8 per cent use generative tools for work; working time is 3.8 per cent lower; the
+correlation between time saved and output change is near zero; and time saved is taken largely as leisure
+on the job \src{17}.
+
+The Korean survey is the most directly relevant evidence in the record for two of the five wellbeing
+indicators, and its result is that the released hours went nowhere in particular: not into more output,
+not into shorter formal hours, but into leisure taken at work. For the Index that is a finding about the
+leisure indicator and a warning about the earnings indicator, because leisure taken at the desk is only a
+gain if the wage is unchanged and the work is the same.
+
+\section{The developer study and the simulation}
+\idx{developer study}\idx{simulation}
+Two further results belong in the record because a reader will bring them and the book has to answer them.
+
+In the developer study, experienced open-source developers using early-2025 tools were 19 per cent slower
+on their own repositories \src{19}. The design is a randomised experiment on the developers' own work, which
+makes it the most internally valid estimate in the record; the population is small, expert and selected,
+and the tools are of early 2025. A 19 per cent slowdown for experts on familiar code does not contradict a
+4 per cent productivity gain across firms; it underlines that the effect is heterogeneous in the task and
+the skill.
+
+The simulation is the opposite kind of evidence: a calibrated model of broad adoption in a region, which
+finds gross domestic product 5.1 per cent higher over a decade and wages 4.2 per cent higher \src{20}. The
+press coverage of the same report emphasised that wages could fall under a different parameterisation, and
+the book records the disagreement rather than resolving it. A simulation is a statement about the
+parameterisation: its 4.2 per cent is not a measurement of a wage effect, and the fact that coverage of
+the same release drew the opposite conclusion on the wage sign is evidence about how a simulation travels,
+not about wages.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, width=0.92\textwidth, height=0.50\textwidth,
+  xmin=-25, xmax=25, ymin=0.4, ymax=5.6,
+  xtick={-20,-10,0,10,20},
+  ytick={1,2,3,4,5},
+  yticklabels={{Developer study, experts},{Survey, time saved},{Aggregate, cautious},{Aggregate, exposure},{Firm level}},
+  xlabel={estimate of the productivity effect, per cent},
+  title={{\labelfont Five estimates and the method behind each}},
+  axis y line*=none, axis x line*=bottom,
+  xticklabel style={font=\fontsize{6.6}{7.6}\selectfont},
+  ]
+\draw[draw=sand,line width=0.8pt] (axis cs:0,0.4) -- (axis cs:0,5.6);
+\addplot[only marks,mark=*,mark size=1.8pt,draw=cobalt] coordinates {(-19,1) (0.4,2)};
+\draw[draw=cobalt,line width=1.2pt] (axis cs:0.3,3) -- (axis cs:1.0,3);
+\addplot[only marks,mark=*,mark size=1.8pt,draw=cobalt] coordinates {(4.4,4) (4,5)};
+\end{axis}
+\end{tikzpicture}
+\caption[Productivity estimates by method]{Five estimates of a productivity effect, each marked by the
+method that produced it: a randomised study of experienced developers \src{19}; a worker survey's time
+savings \src{13}; a cautious aggregate estimate and an exposure-based aggregate extrapolation \src{13}; and
+a firm-level instrumented estimate \src{12}. The cautious estimate is the range 0.3 to 1.0 per year and is
+drawn as a segment. The simulated 5.1 per cent of gross domestic product over a decade \src{20} is a
+different outcome and is not plotted.}
+\label{fig:15-estimates}
+\end{figure}
+
+\reading{The estimates are not five measurements of one quantity. Four are positive and one is negative,
+and the spread is the method. The firm-level estimate is the best identified and the developer study the
+most internally valid; neither is a population's effect.}
+
+\section{The central bank's caution}
+\idx{Federal Reserve}
+The Federal Reserve's review is the record's own summary of where the evidence stands: a data-centre
+investment boom, rapid adoption among consumers and firms, most firms not using artificial intelligence
+intensively or at all, and labour-market and productivity effects still to be established \src{15}. The
+book takes that as the state of the economic evidence and does not go beyond it.
+
+\begin{caveatbox}[Caveat]
+Every estimate in this chapter is an estimate for a unit that is not a population: a firm, an occupation, a
+sample of developers, an economy's aggregate. A firm-level 4 per cent is not a 4 per cent gain in a
+country's wellbeing, and cannot be converted into one without a model of how the gain is shared, which is
+the distribution channel of Chapter 6 and has no measured input. Labour productivity in particular is an
+output per hour and not a wage: the two indicators of the wellbeing channel are separate for that
+reason.\idx{interpretation}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The best-identified productivity estimate is a 4 per cent gain at the firm level
+in medium and large firms \src{12}; aggregate estimates range from 0.3 to 4.4 points a year by method
+\src{13}; hours released are taken largely as leisure at work \src{17}; and no estimate in the record is
+an effect on a population's condition.\par\vspace{3pt}
+\textbf{The decision.} A decision maker should read a productivity number as a fact about firms and ask
+separately what happened to earnings, hours and the people who are not in the firm.\par\vspace{3pt}
+\textbf{What would change it.} A linked employer-employee design that follows a firm's productivity gain
+into its employees' earnings and hours would convert one of these estimates into an input of the wellbeing
+channel.\par\vspace{3pt}
+\textbf{The limit.} The chapter cannot report a population's productivity, earnings or hours effect for
+any unit, because the record has none.
+\end{decisionbox}

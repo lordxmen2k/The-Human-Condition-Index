@@ -1,0 +1,139 @@
+\chapter{The horizon and the best feasible path}
+\label{ch:09}
+\chapterlead{The effect is defined at a date; a decision is made over time. This chapter defines the
+discounted sum of effects over the horizon 2026 to 2030, the feasible set over which a unit can
+choose, and the rule that the best path must be reported beside the path of no policy.}
+
+\section{Why a horizon}
+\idx{horizon}
+A unit's decisions about artificial intelligence — whom to train, what to procure, which services to
+automate, what to do with the hours released — have effects over several years. A measurement at one
+date answers the question for that date and cannot rank two paths whose effects arrive at different
+times. The book therefore scores a path over a window and states the window with the score: 2026 to
+2030.
+
+The window is short enough that the institutions which would act are the ones that exist now, and
+long enough that distributional effects have time to appear in a survey. It is also short enough to
+be within the life of a single budget cycle's assumptions in most of the units of Part VI. A longer
+window would require a theory of what the technology will be, which this book declines to supply:
+the horizon is a decision to measure over five years and not a claim about when anything arrives.
+
+\section{The best feasible path}
+\idx{maximum utility}\idx{feasible set}
+For a unit $u$ the book defines the horizon value of a policy path by
+\begin{equation}\label{eq:ustar}
+  U_u^{*} = \max_{\pi \in \Pi_u}\; \sum_{t=2026}^{2030} \delta^{\,t-2026}\, E_u(t;\pi),
+\end{equation}
+where $\pi$ is a path of policies, $\Pi_u$ is the set of paths the unit can actually follow, $\delta$
+is a discount factor and $E_u(t;\pi)$ is the effect of Chapter 8 at year $t$ under that path. The
+symbol is the owner's term for the quantity: the best effect achievable over feasible policies.
+Maximum is not unconstrained optimum.
+
+The feasible set is where the definition does its work, and it is a short list of instruments that
+units actually have: access rules (who may use the system, and for what), redistribution (transfers,
+tax, the sharing of the proceeds), working-hour norms (the length of the working day and the
+treatment of time released), training (who is trained and for what), and procurement (what the unit
+buys, from whom, with what conditions). Each is bounded by the unit's law, its budget and a
+no-coercion condition: a path that requires people to be compelled into a condition they have not
+accepted is not in $\Pi_u$. The constraints are stated with the score, because a favourable value of
+$U^{*}$ is sometimes a finding about the constraints that were assumed and not about the technology.
+
+That last point deserves emphasis. If $\Pi_u$ contains only paths that are already favoured by the
+unit's law, $U^{*}$ will be positive in any unit whose law was written for other reasons. The book's
+rule is that $U^{*}$ is reported with the constraint set that produced it, and beside the path of no
+policy at all.
+
+\section{The discount factor}
+\idx{discount factor}
+The discount factor converts effects at different dates into a common account. At $\delta=0.95$ the
+weight on 2026 is one, on 2027 is 0.95, on 2028 is 0.9025, on 2029 is 0.857, and on 2030 is 0.815. At
+$\delta=1$ the five years are weighted equally. The book reports the horizon value at $\delta=0.95$
+and prints the value at 0.90 and at 1.00 in the sensitivity grid; Figure 9.1 draws the three weight
+sequences. The choice is not settled by evidence in the way that a poverty line is settled by a
+convention: it is an ethical parameter about how a unit's decision maker should weigh its people in
+2030 against its people now. The book says so and prints it.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, ybar, width=0.82\textwidth, height=0.44\textwidth,
+  ymin=0.6, ymax=1.02, ytick={0.6,0.7,0.8,0.9,1.0},
+  symbolic x coords={2026,2027,2028,2029,2030},
+  xtick=data,
+  bar width=5.5pt, enlarge x limits=0.18,
+  ylabel={weight on the year}, xlabel={year},
+  title={{\labelfont Three discount factors over the horizon}},
+  legend pos=south west, legend cell align=left,
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {
+  (2026,1) (2027,0.95) (2028,0.9025) (2029,0.8574) (2030,0.8145) };
+\addlegendentry{$0.95$}
+\addplot[fill=slate!45,draw=none] coordinates {
+  (2026,1) (2027,0.90) (2028,0.81) (2029,0.729) (2030,0.6561) };
+\addlegendentry{$0.90$}
+\addplot[fill=sand,draw=none] coordinates {
+  (2026,1) (2027,1.0) (2028,1.0) (2029,1.0) (2030,1.0) };
+\addlegendentry{$1.00$}
+\end{axis}
+\end{tikzpicture}
+\caption[Discount weights over the horizon]{The weight $\delta^{t-2026}$ on each year of the horizon
+for the three discount factors printed in the sensitivity grid. The baseline is 0.95.}
+\label{fig:09-discount}
+\end{figure}
+
+\section{The best path against the path of no policy}
+\idx{baseline path}
+A horizon value on its own is not a result. It must be reported beside the value of the path in which
+the unit does nothing, and beside the value of the path it is actually following:
+\begin{equation}\label{eq:gap9}
+  U_u^{*}-U_u^{\mathrm{none}} = \sum_{t=2026}^{2030}\delta^{\,t-2026}\Bigl(E_u(t;\pi^{*})-E_u(t;\pi^{\mathrm{none}})\Bigr).
+\end{equation}
+The difference is what a decision can be based on, and it has a property worth stating: the
+no-policy path is not the same as the no-AI baseline. A unit with no policy still has artificial
+intelligence arriving in it; the no-policy path is the effect of that arrival, and the difference in
+\eqref{eq:gap9} is the effect of choosing rather than being overtaken.
+
+\section{From a unit to a population}
+\idx{aggregation}
+The horizon value aggregates over people in the same way as the effect: a population of units has a
+horizon value that is the population-weighted sum of its units' horizon values,
+$\sum_u N_u U_u^{*}$. The sum is the answer for the larger population, and it has a property that a
+reader should not be surprised by: the best path for the whole is not the best path for each part,
+because a path that raises the effect in a large unit at the expense of a small one can raise the
+weighted sum while leaving the small unit worse off. The book does not resolve that conflict, which
+belongs to the politics of the unit that contains both. It insists only that the aggregation be
+stated: a claim about humanity is a claim about this sum, and a claim about a country is a claim
+about one term of it. The World Bank's exposure estimates for developing and high-income countries
+are the clearest reminder that the terms differ by a factor of three \src{6}.
+
+\section{A public weighting is a political act}
+\idx{political choice}
+The horizon value contains four choices that a textbook would call parameters and a decision maker
+should call positions: the window, the discount factor, the feasible set and the aggregation. New
+Zealand's Wellbeing Budget is the clearest official illustration of what it looks like when those
+choices are made in public: objectives named in advance, indicators published with them, and the
+weighting open to a parliament to argue with \src{31}. The book takes that practice as the standard
+this instrument should meet. A unit's horizon value is published with its window, its discount
+factor, its constraint set and its aggregation, so that a reader who disagrees can recompute it.
+
+\begin{caveatbox}[Caveat]
+A horizon score is only as good as the effect at each date on which it is built, and at the facts date
+no date has a measured effect for any unit. The horizon value is therefore a way of combining
+effects when they exist and a way of stating what would have to be measured before it can be
+computed; it is not a computation of the answer.\idx{horizon}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A unit's best achievable path is a discounted sum of effects over 2026 to
+2030, maximised over the policies its law, its budget and a no-coercion condition allow, and it is
+reported beside the path of no policy.\par\vspace{3pt}
+\textbf{The decision.} A decision maker choosing among paths should publish the window, the discount
+factor and the constraint set with the score; the score without them cannot be compared with any
+other unit's.\par\vspace{3pt}
+\textbf{What would change it.} A constraint set widened by law or budget can raise the best path
+without any change in the technology; the score is a finding about the unit's choices as much as
+about artificial intelligence.\par\vspace{3pt}
+\textbf{The limit.} The horizon value is not a forecast and not a welfare level, and it inherits
+every uncertainty of the effect at each year it sums.
+\end{decisionbox}

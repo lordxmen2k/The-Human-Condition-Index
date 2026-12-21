@@ -1,0 +1,243 @@
+\chapter{Worked examples: geographic units}
+\label{ch:19}
+\chapterlead{The formula is applied to four geographic units on one layout: a country, a state, a county
+and a province chosen by a recorded draw. This chapter reads the cards, prints the measured inputs beside
+the assumptions, and states what the four cards show and what they do not.}
+
+\section{How to read a unit card}
+\idx{unit card}
+Every card in this chapter and the next has the same parts, in the same order. A header names the unit and
+its level. A boundary sentence says who is inside. A table lists each input with its value, its date and
+its source-ledger entry, and a status flag: \statusMeasured{} for a series measured for that unit and
+that date, \statusDerived{} for a value computed from measured inputs, \statusSpecimen{} for an assumed
+input printed so that the arithmetic can be followed, and \statusMissing{} for a series that does not exist
+at that level. The decomposition prints the three terms of \eqref{eq:effect} and their sum. A sensitivity
+line states whether the sign survives the grid of Chapter 18. A decision box closes the card.
+
+The order is the discipline. A reader who sees a number can look to its right for the status and below for
+what it contributed; a reader who sees a sign can look up for the band that produced it. Nothing on a card
+is a finding about artificial intelligence unless its status says measured and its band excludes zero, and
+at the facts date no card in this book meets both conditions.
+
+\section{The eight countries}
+\idx{country values}
+Table 19.1 prints the measured inputs for the eight countries of the worked-example set, chosen by the
+rule of Appendix A: the eight most populous countries with both a 2025 population and a poverty headcount
+at the 3.00 dollar line in the ledger \src{35}. The columns are the poverty share and its year, the
+population, the log odds entered at the floor of \eqref{eq:floor}, and the fall in the poverty share, in
+percentage points, that the break-even of \eqref{eq:breakeven} requires under the central assumption
+$W=0.01$, $g=0.01$.
+
+\begin{table}[htbp]
+\centering
+\caption[The eight countries, measured inputs]{Measured inputs for the eight countries of the worked-example
+set \src{35}. The last column is the fall in the share below the line that $E=0$ requires at $W=0.01$ and
+$g=0.01$; the same relative fall of 2.95 per cent is a different number of percentage points at each level.}
+\label{tab:19-countries}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{P{0.20\textwidth}P{0.13\textwidth}P{0.16\textwidth}P{0.14\textwidth}P{0.20\textwidth}}
+\toprule
+\textbf{Country} & \textbf{Share, year} & \textbf{Population} & \textbf{$\ln$ odds at floor} & \textbf{Fall for $E=0$ (points)} \\
+\midrule
+India & 2.6\%, 2023 & 1,463,865,525 & 3.62 & 0.08 \\
+China & 0.0\%, 2022 & 1,406,585,000 & 7.60 & 0.001 \\
+United States & 1.1\%, 2024 & 341,784,857 & 4.50 & 0.03 \\
+Indonesia & 3.7\%, 2025 & 285,721,236 & 3.26 & 0.11 \\
+Pakistan & 23.0\%, 2024 & 255,219,554 & 1.21 & 0.68 \\
+Nigeria & 41.8\%, 2022 & 237,527,782 & 0.33 & 1.23 \\
+Brazil & 3.0\%, 2024 & 212,812,405 & 3.48 & 0.09 \\
+Bangladesh & 5.9\%, 2022 & 175,686,899 & 2.77 & 0.17 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two rows need a note. China's share is 0.0 per cent at one decimal place and enters the arithmetic at the
+reporting floor of 0.05 per cent, which is why its log odds are 7.60 and its required fall is one thousandth
+of a percentage point — a demand below the resolution of the series and therefore not a testable one.
+Nigeria's share of 41.8 per cent needs a fall of 1.23 points, which is about thirteen times the survey's
+own rounding. The same break-even, in other words, is a demanding test in one country and a nil test in
+another, and the table is the reason the book can say so.
+
+\section{A large country: Nigeria}
+\idx{Nigeria}
+Nigeria is the largest country in the set by population among those whose poverty share is high, and it is
+the card that exercises the poverty channel at full strength. Its measured inputs come from the World Bank
+extract of 20 December 2026 \src{35}; every other input is printed as specimen and is marked so.
+
+\begin{unitcard}{Nigeria}{Level: country \quad Boundary: residence}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below 3.00 a day & 41.8\% & 2022, \src{35} & \statusMeasured \\
+Population & 237,527,782 & 2025, \src{35} & \statusMeasured \\
+Baseline share $p^{0}$ & 43.9\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, five indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{Decomposition.} The poverty term is $\ln(0.439/0.418)=0.0488$; the distribution term is
+$2\ln(1.010)=0.0199$; the wellbeing term is $0.0100$. Their sum is $0.0787$, a ratio of $1.082$.
+\par\vspace{3pt}
+\textbf{Sign.} Not identified: the band crosses zero. At these assumptions the sign requires a fall in
+the poverty share of 2.95 per cent relative, which is 1.23 percentage points in this unit.
+\par\vspace{3pt}
+\textbf{Indicators.} All five are assumed available at country level; the World Happiness Report supplies
+life satisfaction as a national series \src{5}. None is measured against a counterfactual.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} Nigeria's poverty share of 41.8 per cent is measured and its effect is not: the
+card's band runs from 6 per cent below the Index's baseline to 18 per cent above it.\par\vspace{3pt}
+\textbf{The decision.} A claim that artificial intelligence will reduce Nigeria's poverty share has to
+specify the fall it expects; the break-even is 1.23 points, and a claim below that is a claim of a negative
+effect on the Index.\par\vspace{3pt}
+\textbf{What would change it.} A household survey in Nigeria with a comparison group and a measured date of
+adoption would replace the specimen $p^{0}$ with a design and narrow the band.\par\vspace{3pt}
+\textbf{The limit.} The card reports the arithmetic of the Index at a measured level; it reports no effect
+of artificial intelligence.
+\end{decisionbox}
+
+\section{A state: California}
+\idx{California}
+The four states of the set are the four most populous of the United States (Appendix A). California's
+poverty share at the international line is not published at state level, and its national line share is a
+different quantity, so every input on this card is specimen; the card is here to show the arithmetic and the
+missing-indicator rule at a level where the income series exist \src{33} and the survey series do not.
+
+\begin{unitcard}{California}{Level: state \quad Boundary: residence}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below the national line & 12.0\% & assumed & \statusSpecimen \\
+Population & 38,965,193 & assumed & \statusSpecimen \\
+Baseline share $p^{0}$ & 12.6\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, three indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{Missing.} Life satisfaction is not published annually at state level and social trust is rarely
+subnational; the weights are re-divided over leisure, earnings and productivity. The three missing
+indicators are printed here rather than filled.
+\par\vspace{3pt}
+\textbf{Sign.} Not identified: the band crosses zero; the break-even is 0.35 percentage points at this
+level.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A state card is computed on three of five indicators and a specimen poverty
+share; the arithmetic is the same as the country card and the evidence is weaker.\par\vspace{3pt}
+\textbf{The decision.} A state that wants this card to be a measurement needs two things it does not have:
+a survey series for the two subjective indicators and a design for the baseline.\par\vspace{3pt}
+\textbf{What would change it.} The American Community Survey gives the income series with a margin of
+error \src{33}; a state-level survey added to it would give the wellbeing channel a measured input.\par\vspace{3pt}
+\textbf{The limit.} The card demonstrates the arithmetic and the missing-indicator rule; it is not a finding.
+\end{decisionbox}
+
+\section{A county: Los Angeles County}
+\idx{Los Angeles County}
+The four counties are the most populous county of each of the four states. At county level the poverty
+series exist \src{34} and three of the five indicators do not, which is the case the design of Chapter 7
+was written for.
+
+\begin{unitcard}{Los Angeles County}{Level: county \quad Boundary: residence}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below the national line & 13.5\% & assumed, series exist \src{34} & \statusSpecimen \\
+Population & 9,663,345 & assumed & \statusSpecimen \\
+Baseline share $p^{0}$ & 14.2\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, two indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{Missing.} Leisure hours, life satisfaction and social trust are not published at county level; the
+weights are re-divided over real earnings and productivity per hour, one half each.
+\par\vspace{3pt}
+\textbf{Sign.} Not identified: the band crosses zero; the break-even is 0.40 percentage points. A band
+widens with the number of indicators missing, and at two indicators it is at its widest in this book.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A county's $g$ rests on two indicators, so its wellbeing term carries the
+uncertainty of a two-indicator mean and the card says so.\par\vspace{3pt}
+\textbf{The decision.} A county that collects a voluntary survey for satisfaction and trust would move
+from two indicators to four and narrow the band more than any other single act available to it.\par\vspace{3pt}
+\textbf{What would change it.} A small-area series for either subjective indicator, from a survey or from
+an administrative source, changes the card's status from specimen to measured for that indicator.\par\vspace{3pt}
+\textbf{The limit.} The card is a worked example on specimen inputs and a demonstration of the missing rule.
+\end{decisionbox}
+
+\section{A province by draw: Islamabad Capital Territory}
+\idx{Islamabad Capital Territory}\idx{random draw}
+The province is drawn by the rule recorded in Appendix A, from the first-level units of the seven
+worked-example countries other than the United States whose unit lists the repository holds. The draw
+returned Islamabad Capital Territory, which is a federal capital territory and not a province in the
+ordinary sense; the book prints it as drawn and records that the rule made no exception. No first-level
+poverty series for the territory was entered in the ledger for this edition, so every input is specimen.
+
+\begin{unitcard}{Islamabad Capital Territory}{Level: province (drawn) \quad Boundary: residence}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below the national line & 10.0\% & assumed & \statusSpecimen \\
+Population & 1,100,000 & assumed & \statusSpecimen \\
+Baseline share $p^{0}$ & 10.5\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, two indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{Missing.} As at county level: leisure hours, life satisfaction and social trust. Pakistan publishes
+provincial poverty estimates; the repository records no series for this territory and none for its median.
+\par\vspace{3pt}
+\textbf{Sign.} Not identified; the break-even is 0.29 percentage points.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The province card is the same formula at a third geographic scale, and it shows
+that the draw can return a unit whose data do not support a measurement; the status flags say so.\par\vspace{3pt}
+\textbf{The decision.} A reader who would have replaced this unit with a more conveniently measured one
+should note that the replacement rule is written down and was not used.\par\vspace{3pt}
+\textbf{What would change it.} A first-level poverty series and a median for the territory would turn two
+specimen inputs into measured ones; a household survey with a baseline design would do the rest.\par\vspace{3pt}
+\textbf{The limit.} Every input is specimen, so the card reports the arithmetic and no evidence.
+\end{decisionbox}
+
+\section{What the four cards show}
+\idx{comparison}
+Two things are visible only when the four cards are read together. The first is that the arithmetic is
+identical and the evidence is not: a country has a measured poverty share, a state has a series it could
+use, a county has two indicators and a province has none. The second is that the break-even, which is the
+same relative number everywhere, is a different demand in percentage points at every scale — 1.23 points in
+Nigeria, 0.35 in California, 0.40 in Los Angeles County, 0.29 in the territory — so that the same sentence
+about a three per cent relative fall means a test that a survey can settle in one unit and cannot settle in
+another.
+
+Neither observation is a result about artificial intelligence, and the chapter does not make one. What the
+cards establish is that the formula can be carried to every level the question is asked at, that the
+missing-indicator rule and the floor are mechanisms that work rather than slogans, and that the evidence at
+each level is a status that can be printed beside a number. The measurement they do not establish is the
+one the book was written to demand.
+
+\begin{findingbox}[Finding]
+Seven of the thirteen inputs printed on the four cards are specimen, four are measured and two are derived.
+The band contains zero on every card. The break-even is the same relative fall everywhere and a different
+number of percentage points at every level, from 1.23 points in Nigeria to 0.001 points at China's
+reporting floor.
+\end{findingbox}

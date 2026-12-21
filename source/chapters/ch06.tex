@@ -1,0 +1,167 @@
+\chapter{The richness line}
+\label{ch:06}
+\chapterlead{The distribution channel carries the share of a unit's people above a line set at
+twice the unit's median. This chapter states the line, holds it fixed at the baseline, derives the
+asymmetry of the square, and prints the sensitivity of the channel to the multiple.}
+
+\section{The share above the line}
+\idx{richness line}\idx{distribution}
+The distribution channel is the factor $(1+W)^2$, where $W=r-r^{0}$ is the change in the share of
+the unit's people above a line set at twice the unit's median income. The choice of that line is the
+German official definition of the income-wealth rate: the share of persons whose equivalised income
+exceeds 200 per cent of the median \src{26}. The book takes the definition and not the country: any
+unit with a distribution can be read the same way, and the line is always named.
+
+Two choices are embedded in that sentence and both must be visible. The first is the multiple: twice
+the median is the owner's instruction, and the sensitivity grid of Chapter 18 and of every card in
+Part VI also prints the channel at 1.5 and at 2.5 times the median. The second is the reference: the
+median is the unit's own. A province's richness line is twice the province's median, which is lower
+than twice the country's median for a poor province and higher for a rich one. The channel therefore
+measures how many of the unit's people have moved far above the unit's own middle, not how many
+have moved above a national standard.
+
+\section{The line held at the baseline}
+\idx{baseline median}
+The share $r$ is measured against a line fixed at twice the unit's baseline median, expressed in
+real terms at the baseline date. It is not measured against twice the current median. The difference
+is the difference between counting people who crossed a line and counting people who kept up with a
+line that moved. If the line moved with the median, a unit whose incomes all doubled would show no
+change in $r$: every person would be at the same distance from the median as before, and a
+distributional gain that lifted everyone relatively would register as nothing.
+
+Fixing the line has a consequence that the book states rather than hides. A unit in which the median
+falls, and in which nobody's income changes, shows a rise in $r$ — because the line, fixed in real
+terms at twice the old median, no longer moves down with the median. That rise is a real change in
+the share above a fixed real threshold, and it is also, in the ordinary language of income, a
+change in relative poverty rather than a gain for the people who crossed. The channel records the
+crossing; the interpretation is the reader's, and Chapter 18 lists the moving-median alternative in
+the sensitivity grid.
+
+\section{The square}
+\idx{square}\idx{asymmetry}
+The channel is squared, and the square has a property that must be stated before any number is
+computed from it. A gain and an equal loss in the share above the line are not worth the same:
+\begin{equation}\label{eq:square}
+  (1+0.10)^2 = 1.21,\qquad (1-0.10)^2 = 0.81.
+\end{equation}
+A ten-point rise in the share above the line multiplies the Index by 1.21; a ten-point fall
+multiplies it by 0.81. In the effect $E$, a ten-point rise contributes $2\ln(1.10)=0.1906$ and a ten-point
+fall contributes $2\ln(0.90)=-0.2107$: the loss is worth about ten per cent more than the gain.
+
+That asymmetry is a substantive claim about how the condition should be valued, and it was not
+derived from evidence. It follows from taking the owner's square as the form of the channel. The book
+keeps it, prints it, and gives the reader the linear alternative to compare: in the linear form the
+channel is $1+W$, the two elasticities are equal, and a ten-point rise and a ten-point fall are
+exactly symmetric. Figure 6.1 draws the two forms over the range of $W$ that the worked examples
+reach.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, width=0.82\textwidth, height=0.44\textwidth,
+  xmin=-0.15, xmax=0.15, ymin=0.72, ymax=1.36,
+  xtick={-0.1,0,0.1}, xticklabels={-10,0,10},
+  xlabel={change in the share above the line, percentage points},
+  ylabel={distribution factor},
+  title={{\labelfont The square against the linear form}},
+  legend pos=north west, legend cell align=left,
+  ]
+\addplot[draw=cobalt,domain=-0.15:0.15,samples=80,line width=1.1pt] {(1+x)^2};
+\addlegendentry{$(1+W)^2$}
+\addplot[draw=slate,domain=-0.15:0.15,samples=80,dashed,line width=1.0pt] {1+x};
+\addlegendentry{$1+W$}
+\addplot[only marks,mark=*,mark size=1.5pt,draw=verm] coordinates {(-0.1,0.81) (0.1,1.21) (-0.1,0.9) (0.1,1.1)};
+\end{axis}
+\end{tikzpicture}
+\caption[The square and the linear form]{The distribution factor under the square and under the
+linear alternative. The marks are a ten-point fall and a ten-point rise: $0.81$ against $1.21$ on the
+square, $0.90$ against $1.10$ on the linear form.}
+\label{fig:06-square}
+\end{figure}
+
+\section{Concentration and what the line can see}
+\idx{wealth concentration}
+The share above twice the median is a measure of the upper tail that a unit can plausibly compute,
+and it sits on a distribution that is far more concentrated than a reading of the median might
+suggest. The World Inequality Report 2026 records that the top 10 per cent of the world's population
+own three-quarters of global wealth while the bottom half holds 2 per cent, and that the top 10 per
+cent of income earners earn more than the remaining 90 per cent \src{25}. A channel that counts
+people above twice the median is counting a boundary within that concentration, and it is a much
+weaker measure of the top than a wealth share: in a country where the top decile holds most of the
+wealth, the number of people above twice the median may still be large, because the median is low.
+
+The book's choice of share rather than wealth share follows from the data available at all levels: a
+median income and a headcount above a threshold can be computed for a county or a payroll, while a
+wealth distribution cannot. The cost of that choice is stated with it: the channel responds to the
+number of people above the line and not to how far above it they are, so a concentration of
+incomes at the very top that does not move anyone across the line leaves the channel unchanged.
+
+\section{The moving median}
+\idx{moving median}
+The alternative to a fixed line is a line that moves with the unit's median, and the book prints it
+in the sensitivity grid for a reason. Under a moving line the channel measures relative position
+alone: a unit whose incomes all rise together shows no movement in $r$, and a unit whose median falls
+while no one's income changes shows no movement either. Under the fixed line the first unit shows a
+rise, because more of its people are above a threshold fixed in real terms. Neither reading is
+wrong; they answer different questions. The fixed line answers how many people crossed a threshold
+that the baseline defined, which is the question an effect against a baseline asks. The moving line
+answers where people stand relative to their neighbours now, which is the question an inequality
+series asks. A card whose sign depends on which of the two is used has a distribution channel that
+is measuring the movement of the median rather than the movement of people, and the book reports it
+as such.
+
+\section{Sensitivity to the multiple}
+\idx{sensitivity}
+The channel is computed at three multiples in the sensitivity grid: 1.5, 2 and 2.5 times the unit's
+median. The three do not differ by a constant: a lower line crosses more people and moves with the
+density of the distribution around it, so a unit's sign can differ across the grid. Figure 6.2
+draws the line on a distribution with the two alternative multiples. Each worked
+example in Part VI prints the sign at all three multiples for the central assumption, and Chapter 18
+states the rule that a sign surviving at one multiple and not at another is reported as sensitive.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7}{8.4}\selectfont,text=ink]
+  \draw[draw=ink,line width=0.4pt] (0,0) rectangle (10.4,1.5);
+  \fill[panel] (0,0) rectangle (10.4,0.42);
+  \node[anchor=west,text=slate] at (0.08,0.21) {household income, equivalised, in units of the unit's baseline median};
+  \foreach \x/\l in {1.0/1.0,2.0/2.0,2.5/2.5}{
+    \pgfmathsetmacro{\xx}{\x*3.2}
+    \draw[draw=slate,dashed,line width=0.3pt] (\xx,0.42) -- (\xx,1.5);
+    \node[anchor=south,text=slate] at (\xx,1.5-0.12) {$\l\times$};}
+  \fill[cobalt] (3.2,0.42) rectangle (6.4,1.5);
+  \fill[sand] (6.4,0.42) rectangle (8.0,1.5);
+  \node[anchor=south,text=ink] at (4.8,0.55) {below twice the median};
+  \node[anchor=south,text=ink] at (7.2,0.55) {above};
+  \draw[draw=cobalt,line width=0.9pt] (6.4,0.0) -- (6.4,1.62);
+  \node[anchor=south,text=cobalt] at (6.4,1.62) {the richness line: twice the median};
+\end{tikzpicture}
+\caption[The richness line on a distribution]{The share above the line (right of the cobalt rule) is
+the distribution channel's input. The two dashed rules are the alternative multiples of the
+sensitivity grid. No data are plotted: the strip defines the quantity.}
+\label{fig:06-strip}
+\end{figure}
+
+\begin{caveatbox}[Caveat]
+A richness line is a stated attitude toward inequality, and Atkinson's argument that an inequality
+index embeds a normative position applies to it directly \src{30}. Twice the median is the German
+statistical convention \src{26} and not a finding about where wealth begins; a reader who prefers a
+different line, or a wealth-based measure where one exists, is using the same formula with a
+different constant. The line is printed with every result so that the reader can disagree with it
+without disagreeing with the arithmetic.\idx{normative choice}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A unit's distribution enters the Index through the number of its people
+above twice its own median, compared with the same number at baseline; movement across that line is
+counted twice over relative to a movement in the share below the poverty line.\par\vspace{3pt}
+\textbf{The decision.} A decision maker should name the multiple and the median they use before
+reading any result; a change in the multiple can reverse the sign of the channel in a unit where the
+distribution is dense around the line.\par\vspace{3pt}
+\textbf{What would change it.} A unit whose median moves sharply makes the fixed line and the moving
+line disagree; the channel then measures crossings of a fixed real threshold and not relative
+position, and the grid prints both.\par\vspace{3pt}
+\textbf{The limit.} The channel cannot see how far above the line people are, and it cannot see
+wealth.
+\end{decisionbox}

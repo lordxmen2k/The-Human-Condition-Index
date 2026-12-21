@@ -1,0 +1,167 @@
+\chapter{The observable and the control}
+\label{ch:12}
+\chapterlead{This chapter defines what is measured of the state, how artificial intelligence acts on
+it, and how the operator of Part III connects to the scalar Index of Chapter 4. It is where the bridge
+between the two halves of the book is built, and the bridge is stated as an assumption with its limits
+rather than as an identity.}
+
+\section{The observable and the observed condition}
+\idx{observable}
+A measurement on the state is a Hermitian operator $O$ that is diagonal in the class basis:
+\begin{equation}\label{eq:observable}
+  O = \sum_{j=1}^{27} o_j\,|j\rangle\langle j|,
+\end{equation}
+where $o_j$ is the condition value the book assigns to class $j$. The expectation of the observable in
+the state is the observed condition of the unit:
+\begin{equation}\label{eq:expectation}
+  \langle O\rangle = \mathrm{Tr}(\rho O) = \sum_j \rho_{jj}\, o_j.
+\end{equation}
+Because $O$ is diagonal, its expectation depends only on the diagonal of $\rho$, which is the shares. The
+formalism is the standard one of quantum probability as the textbook account of it sets out \src{27};
+the contribution of this chapter is the bridge, not the algebra. The
+coherence of a state is not seen by a single diagonal observable at one date; it is seen when the state is
+moved, and that is the subject of the next section.
+
+Two observables are used by the Index itself. The poverty projector
+$P = \sum_{j \in P}|j\rangle\langle j|$ has expectation $\mathrm{Tr}(\rho P) = p$, the share of the
+unit in the classes whose income is below the poverty line. The richness projector
+$R = \sum_{j\in R}|j\rangle\langle j|$ has expectation $\mathrm{Tr}(\rho R) = r$, the share above twice
+the median. The book's convention is that the band boundaries are the lines: a class whose income is below
+the line is in $P$ and an income above twice the median is in $R$, so that the two income channels of
+Chapter 4 are expectations of two projectors in the same state and not two independent series.
+
+\section{Artificial intelligence as a control}
+\idx{control}\idx{unitary}
+Over a period $\tau$ the state of the unit is moved by a unitary control
+\begin{equation}\label{eq:control}
+  \rho \;\longmapsto\; U\rho U^{\dagger},\qquad
+  U = \exp\bigl(-i\tau\,(H_0 + \lambda A)\bigr),
+\end{equation}
+where $H_0$ is the drift of the unit without artificial intelligence, $A$ is the coupling through which
+artificial intelligence acts, $\lambda$ is a non-negative scale and $\tau$ is the length of the period.
+$H_0$ and $A$ are Hermitian operators on the 27 classes. Neither is estimated in this book; both are the
+parameters the model has to be fitted with when the data exist, and their structure is what the
+falsification test of Chapter 13 is about.
+
+The reading of each piece is worth stating. The drift $H_0$ moves the population between classes for
+reasons that have nothing to do with artificial intelligence: growth, education, demography, the business
+cycle. It is the operator that would act if $\lambda=0$, and it plays the role the no-AI baseline plays in
+Chapter 4: at $\lambda=0$ the state evolves, and the effect is measured against that evolution and not
+against a frozen population. The coupling $A$ is where artificial intelligence enters. Its diagonal part
+changes the condition value of a class in place — earnings in a class rise, hours in a class fall — and
+its off-diagonal part moves people between classes: the transitions through which a person's condition
+class at the end of the period differs from the class they started in.
+
+The unitary form is a modelling choice and the book offers its alternative. A Markov transition matrix
+would do the same job for the diagonal and would have no coherence term; a differential equation for the
+shares would do the same job for continuous time; the unitary form is chosen because it is invertible, it
+preserves trace and positivity, and it is the form in which the coherence of the initial state has a
+calculable effect on the observable. That last property is the whole reason for Part III, and it comes at
+the cost of an assumption, which the caveat at the end of this chapter states.
+
+\section{The effect of the control}
+\idx{effect on the state}
+The effect of a policy path on the state is the difference between the state under the path and the state
+at the baseline,
+\begin{equation}\label{eq:stateeffect}
+  \Delta\langle O\rangle_\pi = \mathrm{Tr}\bigl((\rho_\pi - \rho_0)\,O\bigr),
+\end{equation}
+where $\rho_0$ is the state evolved under $H_0$ alone and $\rho_\pi$ the state evolved under
+$H_0 + \lambda A$ for the path $\pi$, both for the same period $\tau$. Written out with the unitary,
+\begin{equation}\label{eq:stateeffect2}
+  \Delta\langle O\rangle_\pi = \mathrm{Tr}\Bigl(\bigl(U_\pi\rho_0 U_\pi^{\dagger} - U_0\rho_0 U_0^{\dagger}\bigr)O\Bigr).
+\end{equation}
+The quantity is a difference of expectations of a diagonal observable, so it is real, and its sign is the
+sign of the movement of the observed condition. What it is not yet is the effect $E$ of Chapter 4, which is
+a nonlinear function of three expectations, and the next section is the bridge.
+
+\section{The bridge}
+\idx{bridge problem}
+The Index is a scalar and the state is an operator, and the two must be connected without sleight of hand.
+The book's bridge is written out here as a definition and an assumption.
+
+The definition: the Index of a unit is a functional $F$ of three numbers,
+\begin{equation}\label{eq:F}
+  E_u = F\bigl(p_u, r_u, g_u\bigr) = \ln\frac{p_u^{0}}{p_u} + 2\ln\bigl(1+r_u-r_u^{0}\bigr) + g_u,
+\end{equation}
+where $p_u = \mathrm{Tr}(\rho P)$ and $r_u = \mathrm{Tr}(\rho R)$ are expectations of projectors in
+the state $\rho$, and $g_u$ is the external input from Chapter 7.
+
+The assumption: the effect of a control on the Index is the effect of the control on those two
+expectations, through $F$, with $g_u$ as an input that moves with the unit's indicators and is not a
+function of $\rho$. Under that assumption the state enters the Index only through $p$ and $r$, and the
+quantum part of the model enters the effect only through the way a coherence in $\rho$ changes the
+evolution of $p$ and $r$ under the control. That is a strong assumption and it is what makes the bridge
+checkable: if the model's coherence has no effect on the evolution of $p$ and $r$, then the quantum model
+and its diagonal truncation give the same number, and the test of Chapter 13 has a definite outcome rather
+than a scope condition.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7}{8.4}\selectfont,text=ink,
+  box/.style={draw=ink,line width=0.4pt,inner xsep=4pt,inner ysep=3pt,align=center},
+  ->,>={Stealth[length=2.4pt]}]
+  \node[box] (rho) at (0,1.1) {state $\rho$};
+  \node[box] (p) at (3.3,2.0) {$p=\mathrm{Tr}(\rho P)$};
+  \node[box] (r) at (3.3,1.1) {$r=\mathrm{Tr}(\rho R)$};
+  \node[box] (g) at (3.3,0.2) {$g$ (external, Chapter 7)};
+  \node[box,draw=cobalt] (E) at (7.1,1.1) {$E=F(p,r,g)$};
+  \draw[->] (rho) -- (p);
+  \draw[->] (rho) -- (r);
+  \draw[->,cobalt] (p) -- (E);
+  \draw[->,cobalt] (r) -- (E);
+  \draw[->,slate] (g) -- (E);
+  \node[box,draw=verm] (U) at (0,2.6) {control $U(\tau,\lambda)$};
+  \draw[->,verm] (U) -- (rho);
+  \node[anchor=north west,text=slate,align=left,text width=6.0cm] at (-0.1,-0.35) {the coherence of $\rho$ acts only through the evolution of $P$ and $R$ under $U$};
+\end{tikzpicture}
+\caption[The bridge from the state to the Index]{The bridge of Chapter 12. The state enters the Index
+through the two expectations of the two projectors; the wellbeing term is an input from outside the state;
+and the control acts on the state, so that the coherence of the state can affect the two expectations only
+through the evolution.}
+\label{fig:12-bridge}
+\end{figure}
+
+\reading{The bridge is the place where a quantum model could become decoration: if the control does not
+carry the coherence into $p$ and $r$, everything above reduces to the diagonal truncation.}
+
+\section{What the bridge does not claim}
+\idx{limits of the bridge}
+It does not claim that the Index is the expectation of a single observable. A nonlinear functional of three
+expectations is not an expectation of one operator, and a reader who has been told that quantum models
+work by taking the expectation of an observable should notice the difference. The book could have defined
+a diagonal observable whose expectation was $E$ by assigning to each class its contribution to $E$; it
+declines to do so, because the contribution of a class to a log ratio is not an attribute of the class but
+a property of the unit's distribution, and assigning one to each class would make the observable depend on
+the very numbers it is supposed to predict.
+
+It does not claim that $g$ is measured quantum-mechanically either. The five indicators of Chapter 7 are
+unit-level series, and the state $\rho$ does not carry them: the wellbeing bands of the grid are a coarse
+classification and the indicator changes are an external input. A more ambitious model would put the
+indicators into the state as further dimensions; the 27-class grid does not, and the limitation is stated
+in the glossary with the other conventions.
+
+\begin{caveatbox}[Caveat]
+The unitary form of the control assumes that the evolution of the unit's state is reversible and that its
+generator $H_0 + \lambda A$ is fixed over the period $\tau$. Neither assumption is likely to be literally
+true: education, migration and technical change are not reversible, and a unit's institutions change
+during a year in which artificial intelligence is being adopted. The unitary is a local approximation over
+a period short enough for the drift to be treated as constant, and the falsification test of Chapter 13 is
+defined on that period. A reader who wants a Markov or differential model is not at odds with the book's
+conclusion: both alternatives have the same diagonal and no coherence term, which is the classical
+comparison the test uses.\idx{unitary assumption}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} What is measured of a unit is the expectation of a diagonal observable, which is
+a set of shares; artificial intelligence acts as a unitary control on the state; and the Index is a stated
+function of two of those expectations and one external input.\par\vspace{3pt}
+\textbf{The decision.} A decision maker who wants the model's added object to be used must ask for the
+coherence to be estimated and for the control's coupling to be fitted; without those the model is a
+labelled version of the diagonal truncation.\par\vspace{3pt}
+\textbf{What would change it.} Evidence that the evolution of the two expectations does not depend on the
+coherence would reduce the model to its classical form, and the book would report the classical form
+instead.\par\vspace{3pt}
+\textbf{The limit.} The bridge is an assumption, not an identity: the Index is nonlinear in the
+expectations and the state does not carry the wellbeing inputs.
+\end{decisionbox}

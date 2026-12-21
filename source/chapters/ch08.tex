@@ -1,0 +1,168 @@
+\chapter{The effect against baseline}
+\label{ch:08}
+\chapterlead{The effect is the logarithm of the ratio of the Index to its baseline. This chapter
+derives its decomposition, works the arithmetic on a specimen unit so that every step is visible,
+distinguishes a unit's average effect from a population-weighted total, and states what the effect
+is not.}
+
+\section{The log ratio and why the log}
+\idx{log ratio}
+The effect of artificial intelligence on a unit is defined as
+\begin{equation}\label{eq:effect8}
+  E_u(t) = \ln\frac{I_u(t)}{I_u^{0}}.
+\end{equation}
+The logarithm is not decoration. The Index is a product of three factors, so the ratio of two
+Indices is a product of three ratios, and its logarithm is a sum. Every statement about which
+channel contributed what then becomes a statement about the terms of a sum, and the terms can be
+printed side by side in a card. A ratio without the logarithm would say that the Index rose by 9.8
+per cent; the logarithm says which part of the 9.8 per cent came from poverty, which from
+distribution and which from wellbeing.
+
+A percentage difference and a log difference are close when the change is small and diverge when it
+is not: a doubling is 100 per cent but 0.693 in logs, and a halving is minus 50 per cent but also
+minus 0.693. Because the book's cards report effects of a few per cent, the two readings agree to
+within a rounding; because the formula multiplies channels, only the log reading adds. Where a
+chapter prints a percentage it says so.
+
+The effect is a ratio, and its unit is the log point, conventionally read as a proportionate change:
+$E=0.01$ is about one per cent, $E=0.10$ is a ratio of 1.105 — a tenth more — and $E=-0.10$ is a
+ratio of 0.905. $E=0.693$ is a doubling and $E=-0.693$ a halving. A reader who prefers percentages
+should multiply by 100 in reading, and a reader who prefers ratios should exponentiate.
+
+\section{The decomposition}
+\idx{decomposition}
+Substituting \eqref{eq:index} and \eqref{eq:baseline} into \eqref{eq:effect8} and collecting the
+three channels gives
+\begin{equation}\label{eq:decomp8}
+  E_u(t) = \ln\frac{p_u^{0}}{p_u(t)} + 2\ln\bigl(1+W_u(t)\bigr) + g_u(t).
+\end{equation}
+Table 8.1 states the three terms, the input each needs, and the elasticity of the effect to it. The
+table is the working version of \eqref{eq:decomp8} and the form in which every card of Part VI
+prints its result.
+
+\begin{table}[htbp]
+\centering
+\caption[The three terms of the effect]{The three terms of the effect, their inputs and their
+elasticities. The sum of the three terms is $E_u$.}
+\label{tab:08-terms}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{P{0.18\textwidth}P{0.30\textwidth}P{0.20\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Term} & \textbf{Expression} & \textbf{Elasticity} & \textbf{Sign when} \\
+\midrule
+Poverty & $\ln(p^{0}/p)$ & $-1$ in $\ln p$ & $p<p^{0}$ \\
+Distribution & $2\ln(1+W)$ & $2$ in $\ln(1+W)$ & $W>0$ \\
+Wellbeing & $g$ & $1$ in $g$ & $g>0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The arithmetic on a specimen unit}
+\idx{worked arithmetic}
+A specimen keeps every step visible. Take a unit whose poverty share is 40.0 per cent at the date of
+the result and 41.8 per cent at the baseline; whose share above twice the median is two points
+higher than at the baseline; and whose mean standardised wellbeing change is one per cent. The three
+terms are
+\begin{align}
+  \text{poverty:} &\quad \ln(0.418/0.400) = 0.0440, \\
+  \text{distribution:} &\quad 2\ln(1.02) = 0.0396, \\
+  \text{wellbeing:} &\quad 0.0100,
+\end{align}
+and their sum is $E=0.0936$, a ratio of $I/I^{0}=1.098$: the Index is 9.8 per cent above its
+baseline. Figure 8.1 draws the three terms as a waterfall. Every input in this example is specimen
+and the mark is printed with it; the arithmetic is what the example is for.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, ybar, width=0.80\textwidth, height=0.44\textwidth,
+  ymin=0, ymax=0.11, ytick={0,0.02,0.04,0.06,0.08,0.10},
+  symbolic x coords={poverty,distribution,wellbeing,total},
+  xtick=data,
+  xticklabels={poverty,distribution,wellbeing,effect},
+  bar width=16pt, enlarge x limits=0.16,
+  ylabel={contribution to $E$},
+  title={{\labelfont Three terms and their sum, specimen inputs}},
+  nodes near coords, nodes near coords style={font=\fontsize{6.4}{7}\selectfont,text=slate,/pgf/number format/fixed,/pgf/number format/precision=3},
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {
+  (poverty,0.0440) (distribution,0.0396) (wellbeing,0.0100) (total,0.0936) };
+\end{axis}
+\end{tikzpicture}
+\caption[The decomposition of the effect]{The three terms of the effect and their sum for the
+specimen unit of this chapter: $p^{0}=0.418$, $p=0.400$, $W=+0.02$, $g=+0.01$. Every input is
+specimen; the figure demonstrates the arithmetic and is not a finding about any unit.}
+\label{fig:08-waterfall}
+\end{figure}
+
+\reading{The poverty and distribution terms are of similar size; a book that reported only the sum
+would not tell a reader that.}
+
+\section{The sign}
+\idx{sign}
+The sign of $E$ is the answer to the question of Chapter 1 for the unit and the date. It is positive
+when the sum of the three terms is positive. Three cases exhaust the possibilities and each must be
+reported as what it is. A unit with all three terms positive has an unambiguous positive effect. A
+unit with terms of opposite sign has a positive effect if the sum is positive, and the card that
+reports it prints the terms, because a positive sum built from a large poverty gain and a large
+wellbeing loss is a different finding from a positive sum built from three small gains. And a unit
+whose band around $E$ contains zero has a sign that is not identified, in the sense of Chapter 18,
+whatever the point estimate says.
+
+The book's rule follows from that third case and is stated once here and applied everywhere: where
+the band contains zero, no point sign is reported. The rule is the reason the verdict of Chapter 21
+is that the sign is not measured for any population rather than that it is probably positive.
+
+\section{Aggregation over people}
+\idx{aggregation}
+A unit's effect is an average over its people in the sense that each term is a share or a mean over
+the unweighted indicators; it is not a total. To aggregate over units — to say something about a
+larger population made of units — the book uses the population-weighted sum
+\begin{equation}\label{eq:total}
+  \mathcal{E} = \sum_u N_u\,E_u,
+\end{equation}
+whose unit is people. It is the sum, over the people of all units, of the effect on the unit each
+belongs to, and it is the quantity that answers the question for a population larger than any one
+unit, up to the fact that it weights a person in a large country by nothing more than one person.
+
+For the specimen unit of this chapter, a population of 237.5 million and an effect of 0.0936 give
+22.2 million effect-equivalent people: the aggregate quantity is 22.2 million. The number is not a
+headcount of anyone who gained; it is the population multiplied by the average log effect, and it
+is useful for exactly one purpose, which is to put effects on different populations into a common
+account. Chapter 9 builds the horizon on the same aggregation.
+
+\section{What the effect is not}
+\idx{interpretation}
+It is not a measure of inequality: it says nothing about the spread of the distribution inside the
+unit except through the two shares that enter it. That is a deliberate limit and not a claim that
+inequality does not matter. Atkinson showed that an inequality index is a normative summary and
+cannot be read without the attitude it embeds \src{30}; the distribution channel here embeds a
+simpler attitude — that the number of people above twice the median is what a decision about the
+poorer part of a distribution can act on — and it leaves the rest of the distribution outside the
+sum rather than assigning it a weight it could not defend. It is not a welfare level: an effect of zero means
+that the unit's condition is where it would have been without the technology, which is not the same
+as a condition that is good. It is not a prediction: it is a statement about two conditions at a
+date. And it is not a net present value in money: the aggregation of \eqref{eq:total} counts
+people, and a reader who wants a monetary equivalent has to add a price the formula does not have.
+
+\begin{findingbox}[Finding]
+The effect against baseline is the sum of three terms: the log fall in the poverty share, twice the
+log change in the share above the richness line, and the wellbeing gain. Its sign answers the
+question for the unit; a population-weighted sum answers it for a population of units; and a band
+that contains zero answers it with no sign at all.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} An effect of 0.0936 in the specimen unit is a tenth of the Index, and it
+can be read as the sum of a poverty term, a distribution term and a wellbeing term that a decision
+maker can see separately.\par\vspace{3pt}
+\textbf{The decision.} A decision maker should ask for the three terms and not only the sum: a
+programme that moves the poverty share and a programme that moves satisfaction are different
+decisions with the same total on a card.\par\vspace{3pt}
+\textbf{What would change it.} A band that contains zero, or a sign that changes across the
+sensitivity grid, removes the point sign and leaves only the terms and their uncertainties.\par\vspace{3pt}
+\textbf{The limit.} The effect says nothing about inequality inside the unit, nothing about the
+level of its condition, and nothing about any date other than the one it is computed for.
+\end{decisionbox}

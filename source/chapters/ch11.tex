@@ -1,0 +1,180 @@
+\chapter{Condition classes and the state}
+\label{ch:11}
+\chapterlead{A population is described by a state on a finite set of condition classes. This chapter
+fixes the classes, defines the state, states the conditions a density matrix must satisfy, and gives a
+worked example with coherences so that every object of the model is visible at once.}
+
+\section{The basis: condition classes}
+\idx{condition class}\idx{basis}
+A condition class is a cell of a three-dimensional grid: an income band relative to the unit's median,
+a hours band, and a wellbeing band. The book uses three bands in each dimension, which gives
+27 classes. The income bands are chosen so that the two lines of the Index fall on their boundaries:
+the first band is income below the poverty line; the second is income from the poverty line to twice
+the median; the third is income above twice the median, the richness line. The hours bands are short
+hours (below 25 a week), standard hours (25 to 45) and long hours (above 45). The wellbeing bands are
+low, middle and high on a stated life-evaluation question, conventionally the Cantril ladder on
+which national averages are reported \src{5}.
+
+The choice of three bands in each dimension is the smallest that can carry a poverty set, a middle, a
+richness set and a wellbeing gradient, and it is not a claim that the condition has three levels. A
+finer grid would multiply the classes to 64 or 125 and would make the coherence matrix large enough
+that no data set in the record could populate it. The grid is stated in the figure and in the
+repository, and Chapter 13's test is defined on it.
+
+Figure 11.1 draws the grid as three panels, one for each hours band, with the income bands as rows and
+the wellbeing bands as columns. The poverty set $P$ is the first row of each panel, the richness set
+$R$ is the third, and the complement is the middle. The two sets are the only regions of the grid that
+the Index of Chapter 4 uses directly.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{6.6}{7.6}\selectfont,text=ink]
+  \foreach \xoff/\lab in {0/under 25 hours,2.95/25 to 45 hours,5.9/over 45 hours}{
+    \foreach \i in {0,1,2}{
+      \foreach \j in {0,1,2}{
+        \pgfmathsetmacro{\xx}{\xoff + \j*0.86}
+        \pgfmathsetmacro{\yy}{1.55 - \i*0.52}
+        \ifnum\i=0
+          \fill[cobalt!14] (\xx,\yy-0.24) rectangle (\xx+0.78,\yy+0.24);
+        \else
+          \ifnum\i=2
+            \fill[sand!70] (\xx,\yy-0.24) rectangle (\xx+0.78,\yy+0.24);
+          \else
+            \fill[panel] (\xx,\yy-0.24) rectangle (\xx+0.78,\yy+0.24);
+          \fi
+        \fi
+        \draw[hair,line width=0.3pt] (\xx,\yy-0.24) rectangle (\xx+0.78,\yy+0.24);
+      }
+    }
+    \node[anchor=north,text=slate] at (\xoff+0.93,-0.1) {\lab};
+  }
+  \node[anchor=east,text=slate] at (-0.08,1.55) {below the line};
+  \node[anchor=east,text=slate] at (-0.08,1.03) {line to $2\times$ median};
+  \node[anchor=east,text=slate] at (-0.08,0.51) {above $2\times$ median};
+  \node[anchor=north,text=slate] at (0.93,-0.42) {wellbeing: low, middle, high};
+  \node[anchor=north,text=slate] at (3.88,-0.42) {wellbeing: low, middle, high};
+  \node[anchor=north,text=slate] at (6.83,-0.42) {wellbeing: low, middle, high};
+\end{tikzpicture}
+\caption[The condition-class grid]{The 27 condition classes as three panels of nine, one panel per
+hours band. Rows are income bands named by the lines of the Index; columns are wellbeing bands. The
+poverty set is the first row and the richness set the third, in every panel.}
+\label{fig:11-grid}
+\end{figure}
+
+\section{Amplitude and Born weight}
+\idx{amplitude}\idx{Born rule}
+A pure state of a single person is a unit vector
+\begin{equation}\label{eq:pure}
+  |\psi\rangle = \sum_{j=1}^{27} a_j\,|j\rangle,\qquad \sum_j |a_j|^{2} = 1,
+\end{equation}
+and the share of the unit in class $j$, in a population described by that pure state, is the Born
+weight $\pi_j = |a_j|^{2}$. The amplitude is a complex number; the weight is its squared modulus. In
+the pure-state description the amplitudes carry what the shares cannot: the phase between two classes,
+which is what produces an interference term when the state is evolved under a control that couples
+them.
+
+A reader who knows the calculus will note that a pure state is a strong assumption for a population. It
+is; the population of Chapter 11's next section is a mixture, and the pure state appears here for two
+reasons only: the Born rule is stated most simply on it, and a pure state is the extreme point of the
+set of density matrices, so that the mixture is built from it.
+
+\section{The density matrix}
+\idx{density matrix}\idx{coherence}
+The state of a population is
+\begin{equation}\label{eq:rho11}
+  \rho = \sum_k w_k\,|\psi_k\rangle\langle\psi_k|,\qquad
+  w_k \ge 0,\quad \sum_k w_k = 1,
+\end{equation}
+a density matrix whose diagonal entries $\rho_{jj} = \pi_j$ are the shares of the classes and whose
+off-diagonal entries $\rho_{jk}$ are the coherences. Three conditions define the object and each has a
+reading in the population. Hermiticity, $\rho = \rho^{\dagger}$, makes the coherence between classes
+$j$ and $k$ the conjugate of the coherence between $k$ and $j$. Positivity, $\rho \succeq 0$, makes
+the diagonal non-negative and bounds every coherence by $|\rho_{jk}|^{2} \le \pi_j\pi_k$: a
+population cannot carry more coherence between two classes than the geometric mean of their shares
+allows. Trace one, $\mathrm{Tr}\,\rho = 1$, makes the shares a distribution over the 27 classes.
+
+These are the only constraints the book places on a state, and they are exactly the constraints under
+which the state is a description of something: a probability distribution on the diagonal and a
+bounded complex number between every pair of classes. Figure 11.2 draws a three-class example with a
+diagonal and a single coherence pair.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7}{8.4}\selectfont,text=ink]
+  \node[anchor=east] at (-0.08,0.9) {below};
+  \node[anchor=east] at (-0.08,0.18) {middle};
+  \node[anchor=east] at (-0.08,-0.54) {above};
+  \fill[cobalt!60] (0,0.58) rectangle (0.68,1.22); \node[text=white] at (0.34,0.9) {0.60};
+  \fill[cobalt!5] (0.72,0.58) rectangle (1.4,1.22); \node[text=ink] at (1.06,0.9) {0.05};
+  \fill[panel] (1.44,0.58) rectangle (2.12,1.22); \node[text=slate] at (1.78,0.9) {0};
+  \fill[cobalt!5] (0,-0.14) rectangle (0.68,0.5); \node[text=ink] at (0.34,0.18) {0.05};
+  \fill[cobalt!30] (0.72,-0.14) rectangle (1.4,0.5); \node[text=ink] at (1.06,0.18) {0.30};
+  \fill[panel] (1.44,-0.14) rectangle (2.12,0.5); \node[text=slate] at (1.78,0.18) {0};
+  \fill[panel] (0,-0.86) rectangle (0.68,-0.22); \node[text=slate] at (0.34,-0.54) {0};
+  \fill[panel] (0.72,-0.86) rectangle (1.4,-0.22); \node[text=slate] at (1.06,-0.54) {0};
+  \fill[cobalt!10] (1.44,-0.86) rectangle (2.12,-0.22); \node[text=ink] at (1.78,-0.54) {0.10};
+  \draw[hair,line width=0.3pt] (0,0.58) -- (2.12,0.58) -- (2.12,-0.86) -- (0,-0.86) -- cycle;
+  \draw[hair,line width=0.3pt] (0,0.58) rectangle (0.68,1.22);
+  \draw[hair,line width=0.3pt] (0.72,0.58) rectangle (1.4,1.22);
+  \draw[hair,line width=0.3pt] (1.44,0.58) rectangle (2.12,1.22);
+  \draw[hair,line width=0.3pt] (0,-0.14) rectangle (0.68,0.5);
+  \draw[hair,line width=0.3pt] (0.72,-0.14) rectangle (1.4,0.5);
+  \draw[hair,line width=0.3pt] (1.44,-0.14) rectangle (2.12,0.5);
+  \draw[hair,line width=0.3pt] (0,-0.86) rectangle (0.68,-0.22);
+  \draw[hair,line width=0.3pt] (0.72,-0.86) rectangle (1.4,-0.22);
+  \draw[hair,line width=0.3pt] (1.44,-0.86) rectangle (2.12,-0.22);
+  \node[anchor=north] at (0.34,-0.95) {below};
+  \node[anchor=north] at (1.06,-0.95) {middle};
+  \node[anchor=north] at (1.78,-0.95) {above};
+  \node[anchor=west,text=slate,align=left,text width=5.0cm] at (2.5,1.1) {diagonal: the shares};
+  \node[anchor=west,text=slate,align=left,text width=5.0cm] at (2.5,0.45) {off-diagonal: the coherence};
+  \node[anchor=west,text=slate,align=left,text width=5.0cm] at (2.5,-0.2) {$|\rho_{12}|^{2}=0.0025 \le \pi_1\pi_2=0.18$};
+  \node[anchor=west,text=slate,align=left,text width=5.0cm] at (2.5,-0.85) {eigenvalues positive};
+\end{tikzpicture}
+\caption[A density matrix with coherence]{A three-class state with shares $0.60$, $0.30$ and $0.10$
+and a coherence of $0.05$ between the two largest classes. The shading is the size of the entry; the
+state satisfies Hermiticity, positivity and trace one.}
+\label{fig:11-rho}
+\end{figure}
+
+\reading{The diagonal is what a survey of class membership can measure. The shading off the diagonal
+is what the model adds, and what the data of Chapter 13 would have to identify.}
+
+\section{What a coherence would mean}
+\idx{interpretation of coherence}
+The coherence between two classes has a population reading that is not a share and not a probability. It
+is large when the classes are connected in the lives of the people: when movement between them is
+possible, when the institution that moves a person from one to the other is accessible, and when the
+questions that define the classes are asked in an order that makes the answer to one depend on the
+answer to the other. A unit in which the same families have been poor for three generations, with no
+school and no clinic that any of them can reach, would have little coherence between its bottom and
+its middle class; a unit with a functioning school, a clinic and a labour market would have more.
+
+That is the sense in which the formalism is not decoration: it says that two units with identical
+shares of their people below the line can differ in how the classes are connected, and that the
+difference can matter when the unit is moved by artificial intelligence. What a coherence does not
+mean is that a person is in two classes at once, that the shares are not probabilities, or that the
+unit is in a superposition of conditions. The density-matrix description of a population is the standard one in the theory of quantum
+probability that Chapter 10 cites \src{27}, and the 27-class case is a description of a population in
+the ordinary sense, with a covariance-like object attached to the distribution; the word quantum
+refers to the algebra those objects obey, not to an ontology.
+
+\begin{findingbox}[Finding]
+The state of a unit is a density matrix on 27 condition classes: shares on the diagonal, coherences off
+it bounded by the geometric mean of the shares. The poverty set and the richness set are rows of the
+grid, so the two income channels of the Index are the expectations of two projectors in the same state.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A population is described by how many of its people are in each condition
+class and by how connected the classes are; the first is measured by a survey and the second is what
+the model adds.\par\vspace{3pt}
+\textbf{The decision.} A decision maker asked to report a population's condition should ask for the
+grid and not only a mean: a unit with a large share just above the poverty line and a unit with the
+same mean spread across the middle are different populations.\par\vspace{3pt}
+\textbf{What would change it.} If the coherences cannot be estimated, the model reduces to the diagonal
+and the unit is a distribution over 27 classes, which is a classical object and is enough for every
+number the book reports.\par\vspace{3pt}
+\textbf{The limit.} The bands are a coarse choice, the grid is fixed in advance, and no coherence in
+this book is estimated from data.
+\end{decisionbox}

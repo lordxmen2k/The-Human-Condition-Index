@@ -1,0 +1,164 @@
+\chapter{The unit and the no-AI baseline}
+\label{ch:02}
+\chapterlead{The Index is defined for a bounded human population and for an effect measured
+against that same population without artificial intelligence. This chapter states both
+definitions, fixes the boundary rule, shows that one formula serves a country and an office, and
+explains what the no-AI baseline is not.}
+
+\section{Any bounded human population}
+\idx{unit of analysis}\idx{population}
+The unit is a set of people that can be counted, whose condition can be described, and whose
+boundary does not move while the measurement is being made. A country is a unit; so is a state, a
+province, a county, a city district, a firm, a plant, a department and a public-service office.
+The definition is deliberately not tied to a level. A formula that worked for countries and not
+for offices would produce a number that could not be compared across the scales at which decisions
+about artificial intelligence are actually made — which is the firm, the agency and the local
+authority as often as the state.
+
+The boundary rule is the first thing a result reports. Three boundaries describe almost any unit:
+residence (the people who live in the territory); employment (the people on a payroll, including
+contractors and excluding vacancies); and membership (the enrolled, the insured, the registered). A
+queue at a service desk is not a unit: it has a length at a date and no membership. The rule states
+who is inside and who is outside, and a result that does not state it is not a result of this
+book's kind. Figure 2.1 shows the nesting of the geographic levels and the office inside them.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7.4}{9}\selectfont,text=ink]
+  \draw[draw=ink,line width=0.5pt] (0,0) rectangle (7.6,4.2);
+  \node[anchor=north west,text=slate] at (0.1,4.12) {\labelfont\fontsize{6.4}{7}\selectfont COUNTRY};
+  \draw[draw=slate,line width=0.4pt,dashed] (0.5,0.5) rectangle (3.7,3.4);
+  \node[anchor=north west,text=slate] at (0.58,3.34) {\labelfont\fontsize{6.4}{7}\selectfont STATE OR PROVINCE};
+  \draw[draw=slate,line width=0.4pt,dotted] (0.8,0.8) rectangle (2.2,2.4);
+  \node[anchor=north west,text=slate] at (0.86,2.34) {\labelfont\fontsize{6.4}{7}\selectfont COUNTY};
+  \draw[draw=cobalt,line width=0.7pt] (4.6,1.1) rectangle (6.8,2.7);
+  \node[anchor=north west,text=cobalt] at (4.66,2.64) {\labelfont\fontsize{6.4}{7}\selectfont OFFICE};
+  \node[anchor=north west,text=slate,align=left,text width=2.5cm] at (4.6,1.0) {a payroll: staff and\\contractors inside,\\vacancies outside};
+  \node[anchor=south west,align=left,text width=6.6cm,text=slate] at (0.05,0.02) {the boundary is stated with every result: residence, employment, membership};
+\end{tikzpicture}
+\caption[The unit and its boundary]{The nesting of geographic units and the office inside them. The
+boundary rule of the book is stated with every result: a country by residence, a firm or office by
+employment, a service by registration. A queue is not a unit.}
+\label{fig:02-unit}
+\end{figure}
+
+\section{One formula at every level}
+\idx{commensurability}\idx{normalisation}
+Every term of the Index is unit-free for a reason. The poverty channel is a ratio of two shares.
+The distribution channel is a change in a share whose line is set at twice the unit's own median,
+so that money is measured in units of the unit's own baseline median. The wellbeing channel is a
+mean of standardised changes, each a proportional change against the baseline value of its own
+indicator. Nothing in the formula is a currency, an aggregate in levels, or a quantity whose
+meaning changes with the size of the unit.
+
+The property this buys is commensurability: the same number of the same formula means the same
+thing for a county of 60,000 people and for a country of 1.4 billion, up to the two limits that
+the unit's size imposes — the one-person floor of Chapter 5 and the resolution of the series that
+describe it. It is worth stating what commensurability does not buy. It does not make a county's
+effect a small version of a country's; it makes it the same kind of quantity. A county can have a
+larger effect than a country, and an office can have the largest effect in the book, because the
+effect is a ratio and not a magnitude.
+
+Someone will object that a country's median and a county's median are not comparable. They are not
+meant to be. Each is the reference of its own unit, and the comparison the Index makes is between a
+unit and itself \src{30}. That is the only comparison the question needs, and it is the only one
+the data at several levels can support.
+
+\section{The no-AI baseline}
+\idx{baseline}\idx{counterfactual}
+The baseline is the condition of the same people at the same date without artificial intelligence.
+It is a condition, not a promise. It does not say that the world without the technology would be
+good, or that it would be better than the world with it; it says that an effect is a difference,
+and this is the point from which the difference is taken. Calling it neutral is a convention about
+the sign: at the baseline the effect is zero, and a positive effect has to be earned by a better
+condition.
+
+Two things follow that are easy to get wrong. The first is that the baseline is not the past. A
+unit's poverty share in 2019 is not its no-AI condition in 2026; growth, demography, prices and the
+previous decade's policy all move the condition without the technology. A past observation is
+evidence about the baseline only together with a design that says how the condition would have
+moved. The second is that the baseline is not a forecast either. It is a statement about one date,
+built from a design, and it carries the uncertainty of that design; Chapter 18 calls the range
+around it a band, and prints it.
+
+Figure 2.2 draws the object. The upper path is the condition under the technology, the lower path
+the condition without it, both starting from the same measured point at the start of the window.
+The effect is the signed distance between the paths at the end. The figure is deliberately plain:
+the whole book is about estimating a gap that no one has yet drawn with data.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, width=0.9\textwidth, height=0.42\textwidth,
+  xmin=2025, xmax=2031, ymin=0.9, ymax=1.35,
+  xtick={2026,2027,2028,2029,2030}, ytick={1.0,1.1,1.2,1.3},
+  ylabel={condition, index units}, xlabel={year},
+  title={{\labelfont The effect is the gap at a date, not a direction in time}},
+  legend pos=north west, legend cell align=left,
+  ]
+\addplot[draw=cobalt,line width=1.1pt,mark=*] coordinates {
+  (2026,1.00) (2027,1.06) (2028,1.12) (2029,1.18) (2030,1.24) };
+\addlegendentry{with artificial intelligence}
+\addplot[draw=slate,line width=1.0pt,dashed,mark=square] coordinates {
+  (2026,1.00) (2027,1.02) (2028,1.05) (2029,1.08) (2030,1.10) };
+\addlegendentry{no-AI baseline}
+\draw[<->,draw=teal,line width=0.8pt] (axis cs:2030,1.10) -- (axis cs:2030,1.24);
+\node[anchor=west,text=teal,font=\fontsize{7}{8}\selectfont] at (axis cs:2030.08,1.17) {$E_{2030}$};
+\end{axis}
+\end{tikzpicture}
+\caption[The effect as a gap]{The effect against baseline at a date. Both paths start from the
+same measured condition at the facts date; the difference between them is the quantity the Index
+measures. Illustrative paths: the figure defines the object and carries no measurement.}
+\label{fig:02-gap}
+\end{figure}
+
+\section{The counterfactual is a condition, not a forecast}
+\idx{identification}
+There is a difference between saying what would have happened and saying what will happen. A
+forecast is a statement about the future under the technology; a counterfactual is a statement
+about the same date under its absence. The counterfactual is the harder of the two logically,
+because it cannot be observed and must be inferred, and it is the easier of the two practically,
+because it concerns a date at which the other condition has been measured.
+
+The book is disciplined about which of the two each statement is. When it reports an exposure-based
+estimate that productivity could be boosted for 16.2 per cent of jobs in developing economies
+\src{6}, that is a projection of a mechanism, not a counterfactual of a condition. When Chapter 18
+reports a difference-in-differences estimate on job postings \src{14}, that is a counterfactual for
+a labour-market outcome in a set of occupations, and it is a counterfactual for the condition of a
+population only if a chain of further assumptions is made, which the chapter states. Neither is
+the Index. Both are inputs to the design that could produce it.
+
+\section{The horizon}
+\idx{horizon}
+The book's window runs from the facts date, 2026, to 2030. The window has a reason: a unit's
+decision about artificial intelligence — a procurement rule, a training budget, a working-hour
+norm, a redistribution — has effects over a few years, and a verdict over a decade would be a
+statement about technologies and policies that are not yet specified. A five-year window is short
+enough that the unit's own institutions are the same ones that would act, and long enough that the
+distributional effects the Index measures have time to appear.
+
+A dated verdict is refutable in a way an undated one is not. If the effect for a unit is reported
+at 2030 with a band, then a later measurement of the same unit against the same baseline either
+falls in the band or shows the model to be wrong. That is what a verdict is for, and it is the
+reason the horizon is printed with the formula rather than buried in a discussion.
+
+\begin{findingbox}[Finding]
+The unit is any bounded population with a stated boundary. The baseline is the same population at
+the same date without artificial intelligence. At the baseline the effect is zero by construction,
+so the sign of an effect is a finding about a measurement and not a premise of the method.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A number about artificial intelligence becomes a number about people only
+when the unit, its boundary and its baseline are named; without all three there is nothing to
+compare.\par\vspace{3pt}
+\textbf{The decision.} A decision maker can adopt the two definitions tomorrow at no data cost:
+state the boundary with every figure, and state the condition against which the figure is
+compared.\par\vspace{3pt}
+\textbf{What would change it.} If a unit cannot define a boundary — a platform whose users are
+transient, a service whose population changes weekly — the Index does not apply to it, and the book
+says so rather than approximating.\par\vspace{3pt}
+\textbf{The limit.} The baseline is a condition that is not observed; this chapter defines it and
+does not identify it, which is the work of Part V.
+\end{decisionbox}

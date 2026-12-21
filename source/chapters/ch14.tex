@@ -1,0 +1,129 @@
+\chapter{Adoption and exposure}
+\label{ch:14}
+\chapterlead{Exposure is what a technology could touch; adoption is what it does touch. This chapter
+separates the two families of number, reports the measured figures for each, and locates the gap between
+them, which is where the counterfactual of Part V has to be built.}
+
+\section{Two kinds of number read as one}
+\idx{exposure}\idx{adoption}
+A job is exposed when a substantial part of what it does can be done by a model. A firm adopts when it
+uses a model in its work. The two are related and they are not the same: an exposed job can be done
+exactly as before, and a firm can adopt without any worker's exposure changing. Public argument routinely
+reads an exposure figure as if it were an adoption figure and an adoption figure as if it were an effect
+figure, and the three are different measurements of different things. The numbers in this chapter are
+the ones the record holds; none of them is a term of the Index, and the chapter says why at the end.
+
+\section{Exposure}
+\idx{World Development Report}
+The World Development Report 2026 gives the exposure estimate for two groups of countries. In low- and
+middle-income countries, 4.5 per cent of existing jobs are at risk; in high-income countries, 14.2 per
+cent. On the productivity side, the report estimates that productivity could be boosted for 16.2 per cent
+of jobs in developing economies and for 18.7 per cent in high-income countries \src{6}. The report labels
+all four figures as exposure-based estimates, not measured effects.
+
+The gap between the two groups is the first thing a reader should notice. Exposure is roughly three times
+higher in the high-income group, and the productivity potential is about the same in both. The pattern is
+the opposite of the one a simple story about automation in poor countries would predict, and it bears on
+the Index: a unit's exposure is a property of its occupational structure and of the tasks a model can do,
+not of its poverty. A poor country can have a low exposure share and a high poverty share at the same
+time, which is exactly the situation in which the poverty channel moves for reasons that have nothing to
+do with artificial intelligence.
+
+\section{Adoption}
+\idx{adoption}
+Adoption is measured in firms. In the United States, the Census Bureau's Business Trends and Outlook
+Survey reports that 24.6 per cent of firms used artificial intelligence in the period from 21 September to
+4 October 2026 \src{21}. In the European Union, 20.0 per cent of enterprises with ten or more employees
+used it in 2025, up from 13.5 per cent in 2024 — a rise of 6.5 percentage points in one year \src{22}.
+
+The two figures are the most direct evidence in the record that the technology has arrived in the
+production process, and they come with a caution from the central bank that studies the same firms. The
+Federal Reserve's review of the evidence finds a data-centre investment boom and rapid adoption among
+consumers and firms, and adds that most firms are not using artificial intelligence intensively or at
+all, and that the labour-market and productivity effects are still to be established \src{15}. Adoption
+is not intensity. A firm that has tried a tool in one task is counted in a survey and is not a firm whose
+production function has changed.
+
+\section{Postings}
+\idx{job postings}
+The closest thing in the record to a counterfactual for a labour-market outcome is a study of more than
+700 million online job postings across 110 economies \src{14}. Using a difference-in-differences design,
+it finds postings down nearly 10 per cent in more AI-exposed occupations relative to less exposed ones.
+The design is strong for the outcome it measures: within an economy and over time, it compares
+occupations that differ in exposure and takes the difference in their trends. What it identifies is a
+change in the demand for labour as advertised, in exposed occupations, relative to a comparison set.
+
+That is not the condition of a population. A posting is a vacancy advertised on a platform; a fall in
+postings in exposed occupations is consistent with fewer jobs, with the same jobs filled without
+advertising, and with a change in the mix of how work is hired. The study is one of the two designs
+Chapter 18 treats as a candidate for the counterfactual, and Chapter 18 is explicit about the chain of
+assumptions between its outcome and the Index's channels.
+
+\section{Expectations}
+\idx{expectations}
+The survey of the Human Development Report \src{1} measures what people expect rather than what firms do:
+five in ten expected their job to be significantly changed or replaced, six in ten expected jobs created,
+one in eight expected job loss. Read against the adoption figures, the pattern is that expectations are
+more widespread than use: a population whose firms report adoption of one in four or one in five has
+expectations held by half its members. That gap is not an error in either measurement; it is the
+difference between what people have heard and what their employer has bought, and it is one more reason
+the question of Chapter 1 is answered in moods.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci bars, width=0.94\textwidth, height=0.44\textwidth,
+  ymin=0, ymax=30, ytick={0,10,20,30},
+  symbolic x coords={LM,HI,USP,EU25,EU24},
+  xtick=data,
+  xticklabels={{Low- and middle-income},{High-income},{United States firms},{EU enterprises 2025},{EU enterprises 2024}},
+  x tick label style={rotate=18,anchor=east,font=\fontsize{6.6}{7.6}\selectfont},
+  bar width=9pt, enlarge x limits=0.14,
+  ylabel={per cent}, title={{\labelfont Exposure of jobs and adoption by firms}},
+  nodes near coords, nodes near coords style={font=\fontsize{6.4}{7}\selectfont,text=slate,/pgf/number format/fixed,/pgf/number format/precision=1},
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {(LM,4.5) (HI,14.2)};
+\addplot[fill=slate!55,draw=none] coordinates {(USP,24.6) (EU25,20.0) (EU24,13.5)};
+\end{axis}
+\end{tikzpicture}
+\caption[Exposure and adoption]{Two different quantities. The first two bars are shares of existing jobs
+exposed, in low- and middle-income and in high-income countries \src{6}; the next three are shares of firms
+using artificial intelligence, in the United States in September--October 2026 \src{21} and in the European
+Union in 2025 and 2024 \src{22}. The units differ and the bars are not a ranking.}
+\label{fig:14-exposure}
+\end{figure}
+
+\reading{The figure cannot be read as a ladder. Exposure is a share of jobs, adoption a share of firms;
+that the second pair's numbers are larger than the first pair's says nothing about whether adoption has
+overtaken exposure.}
+
+\section{Where the counterfactual lives}
+\idx{gap}
+The gap between exposure and adoption is the part of the question that is empirical and not yet answered.
+An exposed job in a firm that has not adopted is a job in which nothing has yet happened; a firm that has
+adopted in one task is a firm in which most tasks are unchanged. The distance between the two is the
+distance between a potential and a change, and it is over that distance that the counterfactual of Part V
+has to be identified. That is why the numbers of this chapter appear in the book at all: not as evidence
+of an effect, but as the frame inside which an effect would have to be found.
+
+\begin{caveatbox}[Caveat]
+Exposure estimates are model-based. They classify tasks by whether a language model could perform them and
+aggregate to occupations; the classification depends on the task list, the model version and the
+assumptions about which tasks are bundled into one job. The 4.5 and 14.2 per cent of \src{6} are
+estimates from such a procedure and are not measured job losses; the report says as much. Adoption figures
+are survey responses from firms and inherit the usual gap between what a form reports and what a workplace
+does \src{21}\src{22}.\idx{exposure}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} Between a quarter and a fifth of firms in the two best-measured economies report
+using artificial intelligence, while exposure of jobs is estimated at one in seven in high-income countries
+and one in twenty in low- and middle-income ones; the gap between exposure and use is where any effect
+would arise.\par\vspace{3pt}
+\textbf{The decision.} A decision maker should not treat an exposure figure as a forecast of job loss nor an
+adoption figure as evidence of a benefit: both are counts of potential and of use.\par\vspace{3pt}
+\textbf{What would change it.} A measured fall in postings in exposed occupations \src{14} becomes an effect
+on the poverty channel only if it is linked to household incomes; that link is the missing measurement.\par\vspace{3pt}
+\textbf{The limit.} The chapter reports no effect on any channel of the Index, because none is measured.
+\end{decisionbox}

@@ -1,0 +1,204 @@
+\chapter{Worked examples: organisational units}
+\label{ch:20}
+\chapterlead{The same formula is applied to three organisational units: a corporate office, a plant and
+a public-service office. This chapter fixes the boundary of an office, prints the low-wage line under two
+definitions, states what happens when no one is below the line, and sets out the privacy rule for a unit
+whose people are its data.}
+
+\section{The boundary of an office}
+\idx{organisational unit}\idx{boundary}
+An organisational unit is a bounded population whose boundary is employment. The boundary sentence names
+four groups: staff on the payroll, contractors engaged through the unit's budget, contractors engaged by
+another budget for work inside the unit, and volunteers. The book's convention is that the first two are
+inside and the third is outside unless the unit's own record includes it, and that volunteers are inside
+only if the unit counts them in its own headcount. The convention is stated so that a reader can change it;
+what cannot be done is to leave it unstated, because a payroll of 240 staff and a headcount of 400 people are
+two different units and the effect is a ratio that depends on which one is used.
+
+A second boundary is time. An office's population turns over: a quarter of the payroll may change in a year.
+The convention is that the unit is the set of people employed at the baseline date and at the date of the
+result, and where those sets differ the card prints the two headcounts. Without that rule, a unit that
+replaced its staff with lower-paid workers would show a rise in its share below the line that its
+continuing employees did not experience.
+
+\section{The low-wage line}
+\idx{low-wage line}
+No international line applies to an office. The book's rule is that two definitions are printed and both
+are computed: a living-wage benchmark for the unit's country, which is the hourly rate at which a full-time
+worker can meet a stated standard of living, and a minimum-wage threshold or the statistical office's
+low-pay threshold, whichever is published. The two lines differ by a factor that can be large, and the share
+below them differs with the line, so a card that printed one would be printing an artefact of the choice. The
+international line of Chapter 5 does not apply here at all: a payroll in a high-income country has no one
+below 3.00 dollars a day \src{23}, which is the case that defeats a card built on the international line
+alone.
+
+Figure 20.1 draws the two lines on a pay distribution for the corporate office of the next section. The
+proportion below each line is the input; the book prints both shares and computes the card under the
+living-wage definition, with the minimum-wage share in a row beneath.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci bars, width=0.84\textwidth, height=0.34\textwidth,
+  ymin=0, ymax=22, ytick={0,5,10,15,20},
+  symbolic x coords={living,minimum},
+  xtick=data, xticklabels={{Below the living-wage benchmark},{Below the minimum wage}},
+  bar width=22pt, enlarge x limits=0.3, ylabel={share of the payroll, per cent},
+  title={{\labelfont The same office under two definitions, specimen}},
+  nodes near coords, nodes near coords style={font=\fontsize{7}{8}\selectfont,text=slate},
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {(living,5.0) (minimum,0.0)};
+\end{axis}
+\end{tikzpicture}
+\caption[Two low-wage lines]{The share of a specimen office's payroll below two published low-wage lines. The
+living-wage share is 5.0 per cent; the minimum-wage share is zero, and the zero enters the arithmetic at the
+one-person floor of \eqref{eq:floor}. All inputs specimen.}
+\label{fig:20-lines}
+\end{figure}
+
+\section{A corporate office}
+\idx{corporate office}
+The first organisational card is a corporate office of 240 people on the payroll in a high-income country,
+declared illustrative: no named unit with a verifiable payroll and written consent is printed in this
+edition. Its inputs are specimen from a published payroll benchmark of its sector and its pay structure.
+
+\begin{unitcard}{A corporate office}{Level: office \quad Boundary: payroll of 240}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below the living-wage line & 5.0\% (12 staff) & assumed, benchmark & \statusSpecimen \\
+Headcount & 240 & assumed & \statusSpecimen \\
+Baseline share $p^{0}$ & 5.25\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, four indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{Missing.} Social trust: no staff survey exists; the weights are re-divided over leisure, earnings,
+productivity and satisfaction. One person is 0.42 percentage points of this payroll, and the break-even of
+0.15 points is below that resolution: the poverty channel cannot deliver the required fall in this unit.
+\par\vspace{3pt}
+\textbf{Sign.} Not identified; the band crosses zero.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} In an office of 240, the break-even fall in the low-wage share is smaller than one
+person; the channel cannot resolve it, and the effect rests on the other two channels.\par\vspace{3pt}
+\textbf{The decision.} An office of this size should report the distribution channel and the wellbeing
+channel and state that its poverty channel is at the resolution limit rather than reporting a share as if
+it were a measurement.\par\vspace{3pt}
+\textbf{What would change it.} A larger unit, or one with a share well above zero, moves the break-even
+above one person; a payroll of 1,800 does.\par\vspace{3pt}
+\textbf{The limit.} The card is illustrative; no named employer's payroll is printed.
+\end{decisionbox}
+
+\section{A department or plant}
+\idx{plant}
+The second card is a plant of 1,800 people in a middle-income country, with a pay structure concentrated at
+the lower end. It is the card in which the poverty channel of an organisational unit becomes resolvable: one
+person is 0.056 percentage points, and the break-even of 0.53 points is about ten people.
+
+\begin{unitcard}{A plant}{Level: department or plant \quad Boundary: payroll of 1,800}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below the living-wage line & 18.0\% (324 staff) & assumed, benchmark & \statusSpecimen \\
+Headcount & 1,800 & assumed & \statusSpecimen \\
+Baseline share $p^{0}$ & 18.9\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, three indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{Missing.} Life satisfaction and social trust: no voluntary survey. Productivity per hour is
+measured where the plant's output is countable; the card assumes it is. The weights are re-divided over
+leisure, earnings and productivity.
+\par\vspace{3pt}
+\textbf{Sign.} Not identified; the break-even is 0.53 percentage points, about ten staff.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A plant of 1,800 resolves a poverty change of ten people; that is the smallest
+organisational unit in this book in which the poverty channel can register anything.\par\vspace{3pt}
+\textbf{The decision.} A plant considering a change to its low-wage line can compute what number of staff
+would cross it, and that number is the smallest measurable effect its own record can support.\par\vspace{3pt}
+\textbf{What would change it.} A voluntary staff survey would add the two missing indicators and narrow the
+band; a change in the line would change the share and therefore the resolvability.\par\vspace{3pt}
+\textbf{The limit.} The card is illustrative and the line is a benchmark, not a statutory threshold.
+\end{decisionbox}
+
+\section{A public-service office}
+\idx{public-service office}
+The third card is a public-service office — a department of a hospital — of 520 people, where the two
+low-wage definitions disagree completely: 9.0 per cent below the living-wage benchmark and nobody below the
+minimum wage. The card prints both, and the zero is the case Chapter 5's floor was written for.
+
+\begin{unitcard}{A public-service office}{Level: office \quad Boundary: payroll of 520}
+\begin{tabularx}{\textwidth}{P{0.29\textwidth}P{0.20\textwidth}P{0.21\textwidth}P{0.16\textwidth}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Date and source} & \textbf{Status} \\
+\midrule
+Share below the living-wage line & 9.0\% (47 staff) & assumed, benchmark & \statusSpecimen \\
+Share below the minimum wage & 0.0\% (0 staff) & assumed, statutory line & \statusSpecimen \\
+Headcount & 520 & assumed & \statusSpecimen \\
+Baseline share $p^{0}$ & 9.5\% & assumed $1.05\,p$ & \statusSpecimen \\
+Distribution change $W$ & $+0.010$ & assumed & \statusSpecimen \\
+Wellbeing gain $g$ & $+0.010$ & assumed, three indicators & \statusSpecimen \\
+Effect $E$ & $+0.079$ & computed & \statusDerived \\
+Band & $-0.060$ to $+0.184$ & three scenarios & \statusDerived \\
+\bottomrule
+\end{tabularx}
+\par\vspace{5pt}
+\textbf{The zero.} Under the minimum-wage definition the share is zero and enters at the one-person floor
+$1/520 = 0.19$ per cent, where the log odds are 6.25. At the baseline and at the result the share is at the
+same floor, so the poverty term of the effect is $\ln(0.0019/0.0019)=0$: the floor bounds the level and
+silences the channel. A unit with nobody below the line cannot report a poverty effect, and the card says
+so rather than printing a large number from the odds.
+\par\vspace{3pt}
+\textbf{Missing.} Life satisfaction and social trust: no voluntary survey; the weights are re-divided over
+leisure, earnings and productivity.
+\end{unitcard}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} Under the living-wage line the office has a poverty channel with a break-even of
+0.27 percentage points; under the minimum-wage line it has none, because both dates are at the floor.\par\vspace{3pt}
+\textbf{The decision.} A public-service office should report the line it uses and, where the share is zero,
+report that the channel is silent rather than reporting the odds at the floor.\par\vspace{3pt}
+\textbf{What would change it.} A line above the lowest paid staff makes the channel informative; a survey
+adds the two missing indicators.\par\vspace{3pt}
+\textbf{The limit.} The card is illustrative; the two lines are a benchmark and a statutory threshold and
+neither is a finding about the pay structure of a real hospital.
+\end{decisionbox}
+
+\section{Privacy}
+\idx{privacy}
+An office's people are its data, and the method has four rules that a card cannot be printed without. No
+individual record is printed. Cells below a stated minimum size are suppressed and reported as a range: a
+class containing fewer than five people is not a cell. Staff surveys are voluntary and anonymised, and a
+refusal is recorded as missing rather than as a neutral result; the population-level version of the same
+design is the two-wave panel of Chapter 17 \src{10}, and the recommended practice for assessing a system
+at work is the standard of \src{11}. And the unit is named only with written
+consent; all three cards of this chapter are declared illustrative for exactly that reason. The rules are
+the price of applying a population instrument to a population that is small enough to be identified: the
+same index that protects a county's anonymity by its size must be protected in an office by its rules.
+
+\begin{caveatbox}[Caveat]
+Every input on the three cards is specimen. The cards show that the arithmetic of Chapter 4 works for a
+payroll, that the floor behaves as Chapter 5 said, and that the missing-indicator rule does what Chapter 7
+said at the smallest scale in the book. They show nothing about any real employer, and a reader who quotes one
+of the numbers as a finding about a firm has misread the status flags.\idx{specimen}
+\end{caveatbox}
+
+\begin{findingbox}[Finding]
+At office level the two income channels behave as designed and the unit's size sets what can be measured:
+one person is 0.42 percentage points of a payroll of 240 and 0.056 of a payroll of 1,800, so the poverty
+channel is silent in a small office of high earners and informative in a large plant. The floor bounds the
+level; where both dates are at the floor the poverty term of the effect is exactly zero.
+\end{findingbox}

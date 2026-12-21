@@ -1,0 +1,254 @@
+% =====================================================================
+%  The Human Condition Index --- preamble
+%  Design direction for this title: the decision brief.
+%  White page ground, ink text, a cobalt accent, a sand baseline tone,
+%  a teal and vermilion sign pair; Archivo for text and display,
+%  Source Code Pro for code, XITS Math for mathematics.
+%  Typeset with XeLaTeX; index built with makeindex.
+% =====================================================================
+
+\input{identity.tex}
+\newcommand{\bookFullTitle}{\bookTitle: \bookSubtitle}
+\newcommand{\bookShortTitle}{The Human Condition Index}
+
+% ---- palette ---------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{paper}{HTML}{FFFFFF}      % the page ground: white
+\definecolor{panel}{HTML}{F4F2EC}      % raised panels: a light warm grey
+\definecolor{ink}{HTML}{14181D}        % body text
+\definecolor{slate}{HTML}{5A6470}      % secondary text, running labels
+\definecolor{cobalt}{HTML}{1F4E9C}     % the accent: the Index
+\definecolor{cobaltd}{HTML}{15356B}    % the accent at depth
+\definecolor{sand}{HTML}{C8BFA8}       % the no-AI baseline, reference lines
+\definecolor{panelblue}{HTML}{EDF1F7}  % decisions
+\definecolor{teal}{HTML}{136F63}       % effects above zero, findings
+\definecolor{verm}{HTML}{B4472E}       % effects below zero, caveats
+\definecolor{hair}{HTML}{D9D5CB}       % hairlines, table rules
+\definecolor{rule}{HTML}{E8E4DA}       % fainter rules
+
+% ---- type ------------------------------------------------------------
+\usepackage{fontspec}
+\usepackage{seqsplit}
+\setmainfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Regular, ItalicFont=Archiv0-Italic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic,
+  Ligatures=TeX]
+\setsansfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Regular, ItalicFont=Archiv0-Italic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic,
+  Ligatures=TeX]
+\setmonofont{Source Code Pro}[Path=../fonts/, Extension=.ttf,
+  UprightFont=SourceCodePro-Regular, BoldFont=SourceCodePro-Bold,
+  ItalicFont=SourceCodePro-It, Scale=0.90, Ligatures=TeXOff]
+\newfontfamily\displayfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-SemiBold, ItalicFont=Archiv0-SemiBoldItalic,
+  BoldFont=Archiv0-Bold, BoldItalicFont=Archiv0-BoldItalic, Ligatures=TeX]
+\newfontfamily\labelfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Medium, ItalicFont=Archiv0-MediumItalic,
+  BoldFont=Archiv0-Bold, Ligatures=TeX]
+\newfontfamily\mediumfont{Archivo}[Path=../fonts/, Extension=.otf,
+  UprightFont=Archiv0-Medium, ItalicFont=Archiv0-MediumItalic,
+  BoldFont=Archiv0-Bold, Ligatures=TeX]
+
+% ---- mathematics -----------------------------------------------------
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{XITSMath-Regular.otf}[Path=../fonts/]
+\usepackage{amsthm}
+
+% ---- the rest of the package stack ----------------------------------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.4pt}
+\renewcommand{\arraystretch}{1.16}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{eso-pic}
+\usepackage{url}
+\urlstyle{tt}
+\usepackage[UKenglish]{babel}
+\usepackage{microtype}
+\usepackage{makeidx}
+\usepackage{etoolbox}
+\usepackage[bookmarksdepth=2,colorlinks=true,
+  linkcolor=cobalt,urlcolor=cobalt,citecolor=ink,
+  pdfborder={0 0 0},pdftitle={\bookFullTitle},
+  pdfauthor={\bookAuthor},pdfsubject={well-being; artificial intelligence;
+  index numbers; quantum probability; public policy}]{hyperref}
+\usepackage{xurl}
+\makeindex
+
+% ---- page geometry: 6 x 9 in trim ------------------------------------
+\usepackage[
+  paperwidth=6in, paperheight=9in,
+  inner=0.80in, outer=0.60in,
+  top=0.78in, bottom=0.72in,
+  headheight=16pt, headsep=12pt,
+  footskip=24pt
+]{geometry}
+
+\color{ink}
+
+% ---- paragraph rhythm -------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt}
+\linespread{1.12}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\sloppy
+\setlength{\emergencystretch}{1.5em}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=2pt,topsep=3pt,parsep=0pt,
+  label=\textcolor{cobalt}{\rule[0.28em]{0.34em}{0.34em}}}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2.5pt,topsep=3pt,parsep=0pt,
+  label=\textcolor{cobalt}{\bfseries\theenumi.}}
+
+% ---- running heads and folios -----------------------------------------
+\newcommand{\openingpage}{\thispagestyle{openpage}}
+\fancypagestyle{openpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{hair}%
+  \vskip-\headrulewidth \vskip-\baselineskip
+  \hrule width\headwidth height\headrulewidth \vskip 2.5pt}}
+\fancyhead[LE]{\mediumfont\fontsize{6.8}{8}\selectfont\color{slate}\MakeUppercase{\bookShortTitle}}
+\fancyhead[RO]{\mediumfont\fontsize{7.2}{9}\selectfont\color{cobalt}\leftmark}
+\fancyfoot[LE,RO]{\mediumfont\fontsize{9}{10}\selectfont\color{cobalt}\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\enspace #1}{}}
+
+% ---- part pages --------------------------------------------------------
+\newcommand{\partaccounttext}{}
+\newcommand{\setpartaccount}[1]{\gdef\partaccounttext{#1}}
+\newcommand{\printpartaccount}{%
+  \par\vspace{16pt}\noindent
+  \begin{minipage}{0.86\textwidth}%
+  \normalfont\small\color{ink}\partaccounttext
+  \end{minipage}}
+\titleformat{\part}[display]
+  {\normalfont\raggedright\thispagestyle{empty}\color{ink}}
+  {\labelfont\fontsize{10}{12}\selectfont\color{cobalt}PART \thepart}
+  {12pt}
+  {\displayfont\fontsize{26}{31}\selectfont\color{ink}}
+  [\vspace{10pt}{\color{cobalt}\rule{\textwidth}{0.9pt}}\printpartaccount]
+\titlespacing*{\part}{0pt}{1.15in}{18pt}
+
+% ---- chapter openers ----------------------------------------------------
+\newcommand{\twodigits}{\ifnum\value{chapter}<10 0\thechapter\else\thechapter\fi}
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright\thispagestyle{openpage}}
+  {\labelfont\fontsize{9.6}{11}\selectfont\color{cobalt}CHAPTER\enspace \twodigits}
+  {8pt}
+  {\displayfont\fontsize{21}{26}\selectfont\color{ink}}
+  [\endgraf\vspace{7pt}\noindent\parbox{\textwidth}{{\color{ink}\rule{\textwidth}{0.8pt}}\endgraf\vspace{1.6pt}{\color{sand}\rule{\textwidth}{0.9pt}}}]
+\titlespacing*{\chapter}{0pt}{0.06in}{15pt}
+
+\titleformat{\section}
+  {\displayfont\fontsize{12.2}{15}\selectfont\color{ink}}
+  {\textcolor{cobalt}{\thesection}}{0.5em}{}
+\titlespacing*{\section}{0pt}{13pt}{4pt}
+
+\titleformat{\subsection}
+  {\mediumfont\bfseries\fontsize{10.2}{13}\selectfont\color{slate}}
+  {\textcolor{cobalt}{\thesubsection}}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+
+\newcommand{\chapterlead}[1]{%
+  \par\vspace{3pt}%
+  {\raggedright\itshape\fontsize{10.2}{14.2}\selectfont\color{slate}#1\par}%
+  \vspace{7pt}}
+
+% ---- counters and captions ---------------------------------------------
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\captionsetup{font=small,labelfont={bf,color=cobalt},labelsep=period,
+  justification=raggedright,singlelinecheck=false,skip=4pt}
+\AtBeginEnvironment{tabular}{\arrayrulecolor{hair}}
+\AtBeginEnvironment{tabularx}{\arrayrulecolor{hair}}
+
+% ---- boxes: findings, caveats, and the decision box ---------------------
+\newtcolorbox{findingbox}[1][Finding]{enhanced,breakable,colback=panel,
+  colframe=teal,colupper=ink,boxrule=0pt,leftrule=2.2pt,arc=0pt,
+  outer arc=0pt,left=8pt,right=8pt,top=3pt,bottom=5pt,
+  before skip=8pt,after skip=8pt,fontupper=\small,
+  before upper={\raggedright{\labelfont\bfseries\fontsize{7.4}{9}\selectfont\color{teal}\MakeUppercase{#1}}\par\vspace{3pt}}}
+
+\newtcolorbox{caveatbox}[1][Caveat]{enhanced,breakable,colback=paper,
+  colframe=verm,colupper=ink,boxrule=0pt,leftrule=1.8pt,arc=0pt,
+  outer arc=0pt,left=8pt,right=8pt,top=3pt,bottom=5pt,
+  before skip=8pt,after skip=8pt,fontupper=\small,
+  before upper={\raggedright{\labelfont\bfseries\fontsize{7.4}{9}\selectfont\color{verm}\MakeUppercase{#1}}\par\vspace{3pt}}}
+
+\newtcolorbox{decisionbox}[1][Decision box]{enhanced,colback=panelblue,
+  colframe=cobalt,colupper=ink,boxrule=0pt,leftrule=2.6pt,arc=0pt,
+  outer arc=0pt,left=8pt,right=8pt,top=3pt,bottom=5pt,
+  before skip=10pt,after skip=10pt,fontupper=\small,
+  before upper={\raggedright{\labelfont\bfseries\fontsize{7.4}{9}\selectfont\color{cobalt}\MakeUppercase{#1}}\par\vspace{3pt}}}
+
+% ---- status flags on every input ---------------------------------------
+\newcommand{\statusMeasured}{{\labelfont\bfseries\fontsize{6.2}{7}\selectfont\color{teal}MEASURED}}
+\newcommand{\statusDerived}{{\labelfont\bfseries\fontsize{6.2}{7}\selectfont\color{cobalt}DERIVED}}
+\newcommand{\statusSpecimen}{{\labelfont\bfseries\fontsize{6.2}{7}\selectfont\color{slate}SPECIMEN}}
+\newcommand{\statusMissing}{{\labelfont\bfseries\fontsize{6.2}{7}\selectfont\color{verm}MISSING}}
+
+% ---- the unit card: one worked example on one page ----------------------
+\newtcolorbox{unitcard}[2]{enhanced,colback=paper,colframe=cobalt,
+  colupper=ink,boxrule=0pt,leftrule=2.6pt,arc=0pt,outer arc=0pt,
+  left=8pt,right=8pt,top=4pt,bottom=6pt,
+  before skip=10pt,after skip=10pt,fontupper=\small,
+  before upper={\setlength{\tabcolsep}{4pt}%
+  \raggedright{\labelfont\bfseries\fontsize{8.8}{11}\selectfont\color{cobalt}#1}\hfill{\labelfont\fontsize{6.8}{9}\selectfont\color{slate}#2}\par\vspace{2pt}{\color{cobalt}\rule{\linewidth}{0.5pt}}\par\vspace{4pt}}}
+
+% ---- chart house style: thin axes, no gridline furniture ----------------
+\pgfplotsset{
+  hci/.style={
+    font=\footnotesize,
+    axis line style={draw=ink,line width=0.4pt},
+    tick style={draw=ink,line width=0.3pt},
+    tick label style={font=\fontsize{6.6}{7.6}\selectfont,text=slate},
+    label style={font=\fontsize{7.2}{8.6}\selectfont,text=slate},
+    title style={font=\fontsize{7.6}{9.2}\selectfont,text=ink,align=left},
+    legend style={font=\fontsize{6.6}{7.6}\selectfont,draw=none,fill=none,text=slate},
+    every axis plot/.append style={line width=0.8pt,mark size=1.6pt},
+    xtick pos=bottom, ytick pos=left,
+  },
+  hci bars/.style={
+    hci, ybar, bar width=7pt, ymajorgrids=false,
+    axis x line*=bottom, axis y line*=left,
+  },
+}
+
+\newcommand{\reading}[1]{\par\vspace{-6pt}{\raggedright\footnotesize\color{slate}#1\par}\vspace{4pt}}
+
+% ---- shorthand ----------------------------------------------------------
+\newcommand{\idx}[1]{\index{#1}}
+\newcommand{\code}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\src}[1]{\hyperlink{src#1}{[#1]}}
+
+% ---- full-bleed cover pages ---------------------------------------------
+\newcommand{\fullbleed}[1]{%
+  \AddToShipoutPictureBG*{\AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{#1}}}}
+
+% ---- build-time extent ---------------------------------------------------
+\input{generated.tex}

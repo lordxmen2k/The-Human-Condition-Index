@@ -1,0 +1,148 @@
+\chapter{What is already measured}
+\label{ch:03}
+\chapterlead{The instruments that exist were built to answer other questions. This chapter reads
+them in four families — level indices, exposure and potential, readiness, and the effect of
+artificial intelligence on people — and shows that the cell the Index fills is empty: no instrument
+reports a net change in the condition of a named population against a no-AI baseline.}
+
+\section{Level indices}
+\idx{Human Development Index}\idx{Multidimensional Poverty Index}\idx{Social Progress Index}
+The oldest family measures the level of a population's condition and compares populations with each
+other. The Human Development Index combines income, health and education into one number for a
+country and has done so since 1990; the 2025 report records the smallest projected global increase
+since the index began and a widening gap between the lowest and highest groups for a fourth
+consecutive year \src{1}. The Global Multidimensional Poverty Index counts overlapping deprivations
+across 108 countries and 6.3 billion people, and in 2026 reported 1.2 billion people in acute
+multidimensional poverty, the first rise since the index began in 2010 \src{2}. The Social Progress
+Index scores non-economic social indicators, with a world score of 63.1 in 2026 \src{3}. The OECD
+Better Life Index sets eleven dimensions beside one another for member countries \src{4}. The World
+Happiness Report gives national averages on the Cantril ladder and in 2026 turned its attention to
+youth and social media \src{5}.
+
+Each of these reports a level, at a date, for a country, on a defined set of dimensions. That is an
+enormous amount of what the Index needs, and the book uses it as such: the poverty share of
+Chapter 5, the wellbeing term of Chapter 7 and the distribution channel of Chapter 6 all rest on
+series that these instruments have made routine. Read as an inventory, the family supplies three
+of the Index's inputs at country level: the poverty share $p$ from the World Bank's headcount series
+\src{23}, the median that sets the richness line and the distribution above it from the Poverty and
+Inequality Platform \src{36}, and life satisfaction from the series behind the World Happiness
+Report \src{5}. The multidimensional measure \src{2} is not the Index's $p$, because it counts
+deprivations rather than income, but it is the check on the ordinary line that Chapter 16 uses when
+the two disagree. Its 2026 finding bears on the baseline as well as on the level: a poverty count
+that rose for the first time since 2010 is a reminder that the no-AI path itself moves, and a design
+that assumed a flat baseline would attribute that movement to the technology. What none of these
+instruments reports is a difference against a counterfactual. A level index says that a country's condition is 0.68; it does not say that the
+condition is 0.03 higher than it would have been. The gap is not a criticism: a level index was never
+asked the question. It is a statement about what the cell is missing.
+
+\section{Exposure and potential}
+\idx{exposure}\idx{World Development Report}
+A second family estimates how much of what people do could be affected. The World Development Report
+2026 reports that 4.5 per cent of existing jobs in low- and middle-income countries are at risk
+against 14.2 per cent in high-income countries, and that productivity could be boosted for 16.2 per
+cent of jobs in developing economies and 18.7 per cent in high-income countries \src{6}.
+
+These numbers are often quoted as if they were effects. They are not. They are counts of tasks or
+occupations that a model could in principle perform, and the report says as much: they are
+exposure-based estimates, not measured effects. A job at risk is not a job lost, and a job whose
+productivity could be boosted is not a job whose productivity was. The distinction matters for the
+Index in two ways: exposure is a candidate input to the AI coupling of Chapter 12, and it is not a
+term of Chapter 4. Reading an exposure number as an effect would put a figure into the poverty or
+wellbeing channel that no one measured.
+
+\section{Readiness}
+\idx{readiness}\idx{Government AI Readiness Index}\idx{AI Preparedness Index}
+A third family scores governments on their capacity to adopt the technology. The Government AI
+Readiness Index 2026 assesses 196 governments on 14 dimensions and 67 indicators \src{7}. The
+International Monetary Fund's AI Preparedness Index scores 174 countries in four categories —
+digital infrastructure; human capital and labour market policy; innovation and economic integration;
+regulation and ethics \src{8}.
+
+Both are about the unit's capacity, not its condition. A high readiness score is consistent with a
+large positive effect and with a large negative one, because capacity determines how fast the
+technology arrives and not what it does when it arrives. The book nevertheless treats readiness as a
+conditioning variable of the first importance: it is the most plausible source of variation in the
+AI coupling of Chapter 12, and the reason two units with the same exposure can have different
+effects. What it is not is a measurement of the effect.
+
+\section{The effect on people}
+\idx{ImpactBench}\idx{IEEE 7010}
+The fourth family is the youngest and the closest to the question. ImpactBench is an open benchmark
+of 809 metrics drawn from 26 benchmarks, applied to ten frontier models over 48,540 simulated
+multi-turn conversations \src{9}. It reports that models promoted desirable behaviours in 68.7 per
+cent of evaluations and avoided harms in only 53.1 per cent, with the automated judge agreeing with
+expert ratings in 83.3 per cent of reviewed cases and a Cohen's kappa of 0.667. The benchmark was
+built with more than 80 experts from over 40 institutions and its results are summarised in a
+nutrition-style label for models \src{10}. IEEE 7010-2020 is a recommended practice for assessing
+the impact of autonomous and intelligent systems on human well-being \src{11} — an assessment
+standard for a system, not a measure of a population.
+
+These instruments come close to the question and stop at the same place. They measure the behaviour
+of a system in a benchmark, or its potential effect on a user's well-being, not the net change in a
+bounded population's condition. A benchmark can say that a model's answers improved a simulated
+user's outcome in 68.7 per cent of evaluations; it cannot say by how much the population's life
+satisfaction, trust or poverty share moved relative to a no-AI condition, because it has no
+population and no baseline. Chapter 17 returns to ImpactBench for what it does show, which is more
+interesting than a summarising sentence can carry.
+
+\section{The cell that is empty}
+\idx{measurement gap}
+Table 3.1 sets the instruments side by side on the four questions that define the Index: what unit
+it measures, what it outputs, whether it has a baseline, and whether its unit is a population.
+
+\begin{table}[htbp]
+\centering
+\caption[The measurement-gap matrix]{What the instruments measure and what they do not. The last row
+records the cell the Index fills.}
+\label{tab:03-gap}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{P{0.20\textwidth}P{0.13\textwidth}P{0.22\textwidth}P{0.10\textwidth}P{0.10\textwidth}}
+\toprule
+\textbf{Instrument} & \textbf{Unit} & \textbf{Output} & \textbf{No-AI baseline} & \textbf{Population} \\
+\midrule
+HDI \src{1} & country & level of development & no & yes \\
+MPI \src{2} & country & share in multidimensional poverty & no & yes \\
+SPI \src{3} & country & composite level & no & yes \\
+WHR \src{5} & country & mean life evaluation & no & yes \\
+WDR exposure \src{6} & job & share exposed & no & no \\
+GARI \src{7} & government & readiness score & no & no \\
+AIPI \src{8} & country & readiness score & no & no \\
+ImpactBench \src{9} & model, conversation & behaviour rate & no & no \\
+IEEE 7010 \src{11} & system & assessment procedure & no & no \\
+\midrule
+\textbf{The Index} & \textbf{bounded population} & \textbf{net effect against baseline} & \textbf{yes} & \textbf{yes} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Read the last row against the others. The Index is the only entry with both a baseline and a
+population. That combination is what the question requires and what no published instrument supplies.
+It is a claim of absence, so it is stated with its evidence: the record searched is the one in the
+notes and references, it covers indices, benchmarks, readiness scores, assessment standards and the
+empirical literature on artificial intelligence and work through 2026, and it contains no instrument
+that reports a net change in a named population's condition against a no-AI baseline. The Weak joint
+of the design — the counterfactual — is not a gap in the literature survey; it is a gap in the data,
+and Part V is the argument about how it could be closed.
+
+\begin{caveatbox}[Caveat]
+A claim of absence is the weakest kind of claim in a changing field. The table records the instruments
+the ledger holds at the facts date and not the ones that exist unread. A reader who knows of an
+instrument with a named population and a no-AI baseline should read it against the four columns of the
+table; if it fills them, the empty cell is not empty, and the book is wrong in a way that improves
+it.\idx{sources}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The instruments a decision maker already has tell them the level of a
+population's condition, how exposed its work is and how ready its government is; none tells them
+whether the population is better off than it would have been without the technology.\par\vspace{3pt}
+\textbf{The decision.} A readiness or exposure score is a reason to prepare, not evidence that
+preparation worked; a decision that treats one as evidence of benefit has confused capacity with
+outcome.\par\vspace{3pt}
+\textbf{What would change it.} An instrument that reports a level for a named population at two dates
+is not sufficient either, because the condition moves without the technology; what would change the
+cell is a design that identifies the second date's counterfactual.\par\vspace{3pt}
+\textbf{The limit.} This chapter can show that the cell is empty; it cannot show that filling it is
+feasible, which is the argument of the rest of the book.
+\end{decisionbox}

@@ -1,0 +1,152 @@
+\chapter{The falsification test}
+\label{ch:13}
+\chapterlead{The quantum part of the model adds one object, the coherence, and the model is worth
+having only if the coherence changes what the data show. This chapter derives the term the coherence
+produces, identifies the classical model with the diagonal truncation of the same state, and states the
+test that would decide between them.}
+
+\section{The coherence term}
+\idx{interference}
+Consider a diagonal observable $O$ and a state $\rho$ moved by the control $U=\exp(-i\tau H)$ with
+$H=H_0+\lambda A$. Expanding the expectation in powers of the period gives the change of the observed
+condition
+\begin{equation}\label{eq:firstorder}
+  \Delta\langle O\rangle
+  = -i\tau\,\mathrm{Tr}\bigl(\rho\,[O,H]\bigr) + O(\tau^{2}).
+\end{equation}
+Writing the trace in the class basis and using the Hermiticity of $H$ and $O$,
+\begin{equation}\label{eq:interference}
+  \Delta\langle O\rangle
+  = 2\tau\sum_{j<k}\,(o_k-o_j)\,\mathrm{Im}\bigl(\rho_{jk}\,H_{kj}\bigr) + O(\tau^{2}).
+\end{equation}
+The term is the interference term. It is linear in the period, linear in the coupling $\lambda$ through
+$H=H_0+\lambda A$, and proportional to the imaginary part of the coherence multiplied by the off-diagonal
+coupling. If the state is diagonal, every $\rho_{jk}$ vanishes and the term is zero at order $\tau$.
+
+\section{The classical model is the diagonal truncation}
+\idx{diagonal truncation}
+A diagonal state $\rho_\Delta = \sum_j \pi_j |j\rangle\langle j|$ has no interference term at order
+$\tau$, and its evolution begins at the next order. To second order the diagonal part of the state moves
+between classes at a rate proportional to the squared off-diagonal coupling,
+\begin{equation}\label{eq:secondorder}
+  \Delta\langle O\rangle_\Delta
+  = \tau^{2}\sum_j \pi_j \sum_{k\neq j} |H_{kj}|^{2}\,(o_k-o_j) + O(\tau^{3}).
+\end{equation}
+The structure is a Markov chain: probability flows from class $j$ to class $k$ at a rate proportional to
+$|H_{kj}|^{2}$, and the observed condition changes by the difference in the condition value of the two
+classes. That is the model a classical analysis would fit to the same data, with the same shares and the
+same coupling, and no coherence.
+
+So the two models differ in one testable respect. In the full model the movement of the observed condition
+over a short period has a term linear in $\tau$ that depends on the imaginary part of the coherence and
+on the off-diagonal coupling; in the diagonal truncation the movement is quadratic in $\tau$ and has no
+such term. Everything else the two models predict is the same, because everything else is a function of
+the shares.
+
+\section{The test}
+\idx{falsification}
+The test is a comparison of the two models on the same data, with the same loss function, on data not used
+to fit them:
+\begin{enumerate}
+\item Estimate the full model, with the coherence between classes free within its bounds, on the training
+series for a unit.
+\item Estimate the diagonal truncation, with the coherences set to zero, on the same series.
+\item Compare the two on a held-out series from the same unit: a second period, a second survey wave, or a
+set of units not used in fitting.
+\end{enumerate}
+If the diagonal truncation fits as well as the full model, the quantum part of the model is decoration.
+That is the book's word for it, and the book commits to the consequence in advance: the quantum model
+would be reported as a formal device for organising shares, the Index would be reported from the
+truncation, and the title's promise would be met by saying so.
+
+The form of the comparison matters. Fitting the full model to the same data the truncation was fitted to
+would always favour the full model, because it has more parameters; the test therefore has to be on data
+that neither has seen, and the number of parameters has to be paid for with a penalty or with
+cross-validation. The repository states the procedure and the data it would use; at the facts date it has
+neither procedure run nor data to run it on.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, width=0.82\textwidth, height=0.44\textwidth,
+  xmin=0, xmax=1.0, ymin=0, ymax=0.10,
+  xtick={0,0.25,0.5,0.75,1.0},
+  xlabel={period $\tau$, years}, ylabel={change in observed condition},
+  title={{\labelfont The two models differ by a term linear in the period}},
+  legend style={at={(0.98,0.98)},anchor=north east}, legend cell align=left,
+  ]
+\addplot[draw=cobalt,domain=0:1,samples=60,line width=1.1pt] {0.055*x + 0.035*x^2};
+\addlegendentry{full model}
+\addplot[draw=slate,domain=0:1,samples=60,dashed,line width=1.0pt] {0.035*x^2};
+\addlegendentry{diagonal truncation}
+\end{axis}
+\end{tikzpicture}
+\caption[Full model against diagonal truncation]{The shape of the comparison. The full model has a term
+linear in the period, the diagonal truncation begins at the square; their difference is the coherence term
+of \eqref{eq:interference}. The curves are schematic and report no estimate.}
+\label{fig:13-test}
+\end{figure}
+
+\reading{The test is not whether the full model fits better, since it has more parameters, but whether it
+fits better out of sample by more than the extra parameters can account for.}
+
+\section{What data would identify the coherences}
+\idx{identification of coherence}
+Three kinds of data could populate the off-diagonal of the grid, and none of them is in the record at the
+level of a named unit.
+
+The first is mobility: the transition matrix of people between condition classes over a period. A panel
+that follows people would give the flow of probability from class $j$ to class $k$, which is the product
+$|H_{kj}|^{2}$ and not the coherence itself, but it would identify the coupling that multiplies the
+coherence in \eqref{eq:interference}. Sub-national panels at the level of Part VI are rare, and a
+transition matrix between income and hours bands needs a panel with both.
+
+The second is access: the share of people in each class who use the institution — the school, the clinic,
+the digital service — that connects their class to another. Access is a candidate measure of how connected
+two classes are, and it is the kind of variable a survey can collect.
+
+The third is order effects in the surveys that produce the two subjective indicators. A split-sample design
+that asks satisfaction and trust in opposite orders, in the same unit at the same date, would give the
+commutator that \eqref{eq:interference} requires. The quantum-cognition literature contains such designs
+and their results \src{27}\src{28}; the transfer to a population-level series has not been made.
+
+\section{The test as a discipline}
+\idx{discipline}
+Stating the test before running it is the reason the model is presented at all. A decision maker who reads
+the quantum chapters is being told two things at once: that the model can represent something a classical
+model cannot, and that the book has not yet shown it does. The consequence is that every number reported in
+Part VI is a number from the diagonal — from the shares — and the quantum model is carried as a structure
+that those numbers must satisfy rather than as an estimate they depend on.
+
+That is not a rhetorical retreat. It is the position a doctoral standard requires: a formal model that
+cannot be rejected by any data is not a model of anything, and the book's own commitment to falsification
+would be hollow if the quantum chapters were exempt from it. Chapter 21 lists the test as one of the four
+that would settle the question, and the open items of the back matter list it as unrun.
+
+\begin{findingbox}[Finding]
+The full quantum model has a term in the change of the observed condition that is linear in the period and
+proportional to the coherence; the diagonal truncation has no such term. The falsification test is whether
+the full model fits held-out data better than the truncation. At the facts date the test has not been run
+and cannot be run, because the data that identify the coherences do not exist.
+\end{findingbox}
+
+\begin{caveatbox}[Caveat]
+The curves of Figure 13.1 are not estimates. The linear coefficient depends on the unknown coupling
+$|H_{kj}|$ and the unknown coherence, and reasonable values could make the term small enough to be swamped
+by the sampling error of any survey in the record. A null result from the test would therefore be weak
+evidence against the model, and the book states the power of the test only as a requirement on the design:
+the sample would have to be large enough to distinguish a term of the size the coupling implies.\idx{power}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The quantum model adds one term to a classical model of the same shares, and the
+term is visible only in how the condition moves over a period, not in a level at a date.\par\vspace{3pt}
+\textbf{The decision.} A funder weighing a panel or a split-sample survey against another study design should
+know that the design is what would settle whether the model earns its title, and that no cheaper data
+would.\par\vspace{3pt}
+\textbf{What would change it.} A held-out comparison in which the truncation fits as well as the full model
+would reduce the quantum part to decoration, and the book commits to reporting it that way.\par\vspace{3pt}
+\textbf{The limit.} The test has not been run, no coherence has been estimated, and the power of any test on
+the data that exist is unknown.
+\end{decisionbox}

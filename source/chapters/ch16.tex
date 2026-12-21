@@ -1,0 +1,147 @@
+\chapter{Poverty and distribution}
+\label{ch:16}
+\chapterlead{The two income channels of the Index are the best measured terms of any welfare
+instrument and the least connected to artificial intelligence. This chapter states the world position
+against the lines, states the distribution of wealth, and says plainly that no study in the record
+measures an effect of the technology on either channel.}
+
+\section{The line}
+\idx{poverty line}
+The international extreme poverty line is 3.00 United States dollars a day at 2021 purchasing power
+parities, the value adopted in the June 2025 update \src{23}. It replaced the earlier line at the same
+conceptual basis; the consequence for the Index is that every figure in this chapter and in Chapter 19 is
+at the new line and is not comparable with a figure quoted at the old one without a conversion. A unit
+with a national line has a second figure, and the book prints the line with the number wherever the two
+could differ.
+
+\section{The count}
+\idx{extreme poverty}
+At that line the World Bank's 2026 report counts 811 million people, one in ten of the world's population,
+living on less than 3.00 dollars a day, a rate unchanged since 2019; and 3.7 billion people living on less
+than 8.30 dollars a day \src{24}. Two features of those numbers matter for an effect against a baseline.
+
+The first is the level of the first: one in ten is a share at which the odds of being out of poverty are
+nine and their logarithm is 2.2. That is large compared with any effect the rest of this record would lead
+a reader to expect. It follows that the poverty channel will dominate the Index of any poor unit whenever
+the share moves, and that a small relative movement in a share of one in ten is worth more in $E$ than a
+large relative movement in a share of one in a hundred. The second is that the rate has been unchanged
+since 2019: the no-AI path of the channel is flat, which makes the counterfactual of Part V easier to
+argue about than a moving baseline would, and makes it more important that the flatness is assumed rather
+than measured.
+
+\section{The multidimensional measure}
+\idx{Multidimensional Poverty Index}
+A different count comes from the Global Multidimensional Poverty Index: 1.2 billion people, 18.9 per cent
+of the 6.3 billion covered in 108 countries, in acute multidimensional poverty, and a count that rose in
+2026 for the first time since the index began in 2010 \src{2}. The measure counts overlapping deprivations
+in health, education and living standards and is not an income share, so it cannot be entered in the
+poverty channel; the book's convention is to print it beside the income share as a check, and Chapter 3
+records the reason. What it adds to the argument is the first rise: a multidimensional count that turns
+upward is a reminder that a baseline which assumes a flat condition is a strong assumption.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci bars, width=0.92\textwidth, height=0.40\textwidth,
+  ymin=0, ymax=4.6, ytick={0,1,2,3,4},
+  symbolic x coords={a,b,c}, xtick=data,
+  xticklabels={{below 3.00 a day},{below 8.30 a day},{in acute multidimensional poverty}},
+  x tick label style={font=\fontsize{6.8}{7.8}\selectfont},
+  bar width=20pt, enlarge x limits=0.2,
+  ylabel={billions of people}, title={{\labelfont Three counts of poverty, 2026}},
+  nodes near coords, nodes near coords style={font=\fontsize{7}{8}\selectfont,text=slate,/pgf/number format/fixed,/pgf/number format/precision=2},
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {(a,0.811) (b,3.7)};
+\addplot[fill=sand,draw=none] coordinates {(c,1.2)};
+\end{axis}
+\end{tikzpicture}
+\caption[Three counts of poverty]{People below two income lines \src{24} and people in acute
+multidimensional poverty in the 108 countries covered by the index \src{2}. The third bar is not an income
+count and is not additive with the first two; the figure places them side by side to show their relative
+size.}
+\label{fig:16-counts}
+\end{figure}
+
+\section{The distribution}
+\idx{wealth concentration}\idx{richness line}
+The distribution is measured, at the top, far more starkly than an income median suggests. The World
+Inequality Report 2026 records that the top 10 per cent of the world's population own three-quarters of
+global wealth while the bottom half holds 2 per cent, and that the top 10 per cent of income earners earn
+more than the remaining 90 per cent \src{25}. Figure 16.2 draws the wealth shares.
+
+The Index's distribution channel does not use wealth. It uses the share of people above twice the unit's
+median income, the German statistical definition of the income-wealth rate \src{26}, and it uses it because
+that share can be computed for a county and a payroll whereas a wealth share cannot. The two measures can
+move apart: a unit with an extreme concentration of wealth at the top and a compressed income distribution
+will show a large wealth share and a modest movement above twice the median. A reader should therefore read
+Figure 16.2 as the context in which the channel operates and not as the channel.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7}{8.4}\selectfont,text=ink]
+  \fill[panel] (0,0) rectangle (10.4,1.0);
+  \fill[cobalt] (0,0) rectangle (7.8,1.0);
+  \fill[verm] (10.4-0.208,0) rectangle (10.4,1.0);
+  \node[text=white,anchor=west] at (0.15,0.5) {top 10 per cent: 75 per cent of global wealth};
+  \node[text=verm,anchor=north] at (10.0,-0.1) {bottom 50 per cent: 2};
+  \node[text=slate,anchor=south] at (5.3,1.05) {remaining 40 per cent: 23};
+\end{tikzpicture}
+\caption[Wealth shares]{Ownership of global wealth: the top 10 per cent hold three-quarters, the bottom
+half 2 per cent \src{25}. The bar is drawn to scale and the remaining 40 per cent of the population holds
+the balance.}
+\label{fig:16-wealth}
+\end{figure}
+
+\section{The honest statement}
+\idx{measurement gap}
+No study in the recorded sources estimates the causal effect of artificial intelligence on the share of a
+named population below a poverty line, or on the share above twice its median. This is the central finding
+of Part IV and it is stated here without softening: the two channels that dominate the Index in any poor
+unit are the two channels for which the record has no effect estimate at all, at any level, for any
+population.
+
+The absence is not an oversight in the literature. An effect on a poverty share requires a household
+survey with a before-and-after design or a credible counterfactual, and the technology arrived in firms
+whose exposure is measured by occupation and whose adoption is measured by a survey question. The link from
+the firm to the household — through wages, through prices, through the composition of employment — is the
+step at which the measurement would have to be made, and it has not been made. Chapter 18's designs are all
+attempts to build that link, and the reader should judge them by whether they do.
+
+\section{What the Index would need}
+\idx{series availability}
+The Index needs three numbers per unit: the share below the line, the median that sets the richness line,
+and the share above twice the median. Both the Census Bureau and the World Bank publish series that would
+give them at country, state and county level, and the repository records the availability in Appendix B:
+the American Community Survey publishes household income and poverty series for states and counties
+\src{33}, the Small Area Income and Poverty Estimates publish county-level poverty \src{34}, and the
+Poverty and Inequality Platform holds the country-level series \src{36}. The country-level shares used in
+Chapter 19 come from the World Bank's API extract of 20 December 2026 \src{35}.
+
+Availability is not identification. A series that gives $p$ at two dates gives a change, and a change is
+the left-hand side of the effect only when the right-hand side is a counterfactual. The book's insistence
+on a design is the reason it can report country poverty shares with confidence and still report that the
+effect on poverty is unmeasured: the series exist, and the counterfactual does not.
+
+\begin{caveatbox}[Caveat]
+A poverty share measured from a survey has a standard error, and the household survey behind a country's
+share is often carried out every two or three years with a sample designed for the national estimate and
+not for a county. At sub-national level the standard error can exceed the change a card is asked to
+interpret, and the Census small-area estimates are model-based \src{34}. The book therefore prints the year
+of every share and the sensitivity grid varies the share within the error rather than around a
+point.\idx{uncertainty}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} One in ten people live below 3.00 dollars a day and the rate has not moved since
+2019; the top tenth own three-quarters of global wealth; and no study measures what artificial intelligence
+did to either.\par\vspace{3pt}
+\textbf{The decision.} A decision maker who is told that artificial intelligence will reduce poverty is
+being told a prediction and not a measurement; the record has no estimate to support the claim or its
+negative.\par\vspace{3pt}
+\textbf{What would change it.} A household survey with a credible counterfactual in a unit where adoption
+is measured would produce the first estimate of the poverty channel; until then the channel has a level and
+no effect.\par\vspace{3pt}
+\textbf{The limit.} The chapter reports levels and distributions; it cannot report an effect, and it does
+not substitute an exposure estimate for one.
+\end{decisionbox}

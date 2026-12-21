@@ -1,0 +1,122 @@
+\chapter{Satisfaction, trust, agency}
+\label{ch:17}
+\chapterlead{The third channel asks what people report about their lives and about each other. This
+chapter reports the one long national study that bears on it, the benchmark evidence on model behaviour,
+and the two surveys that are being built; and it states that trust is the least operational of the five
+indicators.}
+
+\section{The direct evidence is thin}
+\idx{subjective well-being}
+Of the five indicators of the wellbeing channel, two are subjective: life satisfaction and social trust.
+Neither is measured against a counterfactual for a named population, and the record of what artificial
+intelligence does to either is thinner than for any other part of the book. What exists falls into three
+kinds: one longitudinal national study, one benchmark of model behaviour, and two instruments under
+construction. Each is reported below with what it can and cannot carry.
+
+\section{The German study}
+\idx{Germany}
+The strongest design in the record for a subjective outcome is a study of longitudinal German data from
+2000 to 2020, with occupational exposure to artificial intelligence and an event-study and
+difference-in-differences design \src{18}. It finds no evidence of a sizeable negative impact on well-being
+or mental health, and some evidence of improved health status and health satisfaction associated with lower
+physical job intensity.
+
+The result is usually quoted as reassurance and it is better read as a definition of what was measured. The
+outcome is a national panel's well-being and mental-health measures; the treatment is occupational
+exposure; the date range is 2000 to 2020, before the deployment of the tools whose adoption Chapter 14
+records. The study therefore bounds what a decade of automation and computerisation did to reported
+well-being in one country, which is a real and useful bound, and it says nothing about the period in which
+the technology of this book arrived.
+
+\section{The benchmark evidence}
+\idx{ImpactBench}
+ImpactBench measures behaviour rather than populations, and it is the largest body of evidence on whether
+model outputs are good for people: 809 metrics drawn from 26 benchmarks, ten frontier models, 48,540
+simulated multi-turn conversations \src{9}. Its headline finding is an asymmetry: models promoted desirable
+behaviours in 68.7 per cent of evaluations but avoided harms in only 53.1 per cent, with the automated judge
+agreeing with expert ratings in 83.3 per cent of reviewed cases at a Cohen's kappa of 0.667. The OECD WISE
+Centre and the MIT Media Lab's presentation adds that support for users' learning and skill development
+scored lowest across models \src{10}.
+
+The asymmetry is a finding about models, and a reader should be careful about what it implies. A model that
+promotes a desirable behaviour in 68.7 per cent of evaluations and avoids a harm in 53.1 per cent is a model
+whose behaviour on the positive side is better measured than its behaviour on the negative side; the
+difference may be a property of the models, of the metrics, or of the distribution of the evaluations across
+the two categories. The benchmark publishes its results through an open platform \src{9}, which is what
+makes it possible for a reader to check which. What the benchmark cannot do is attach its rates to a
+population: 68.7 per cent of evaluations is not 68.7 per cent of people, and no design in the record links
+the one to the other.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci bars, width=0.86\textwidth, height=0.36\textwidth,
+  ymin=0, ymax=100, ytick={0,25,50,75,100},
+  symbolic x coords={promote,avoid,agree},
+  xtick=data,
+  xticklabels={{Promoted desirable behaviour},{Avoided harms},{Judge agreement with experts}},
+  x tick label style={font=\fontsize{6.6}{7.6}\selectfont},
+  bar width=18pt, enlarge x limits=0.2,
+  ylabel={per cent}, title={{\labelfont ImpactBench: two rates and the reliability of the judge}},
+  nodes near coords, nodes near coords style={font=\fontsize{7}{8}\selectfont,text=slate},
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {(promote,68.7) (avoid,53.1) (agree,83.3)};
+\end{axis}
+\end{tikzpicture}
+\caption[ImpactBench rates]{Share of evaluations in which models promoted desirable behaviours and in which
+they avoided harms, and the share of reviewed cases in which the automated judge agreed with expert
+ratings \src{9}. The third bar is a property of the measurement and not of the models.}
+\label{fig:17-impactbench}
+\end{figure}
+
+\section{Agency, and the standard}
+\idx{agency}\idx{IEEE 7010}
+A model's effect on a user's agency is the subject of two instruments. The MIT--OECD Global Panel on AI and
+Well-being is a two-wave survey across OECD and partner countries, designed to measure well-being, use,
+retained agency and attributed impact in order to estimate causal effects \src{10}. It is the only design in
+the record that is aimed at the third channel of this book, and it is under development. IEEE 7010-2020 is
+a recommended practice for assessing the impact of autonomous and intelligent systems on human well-being
+\src{11}: a procedure for an assessment, not a series and not a population.
+
+The distinction between an assessment standard and a measurement is the same distinction as between an
+exposure estimate and an effect. A standard tells an organisation what to ask; it does not produce the
+distribution of answers in a population. The Global Panel, if it reports as designed, would produce that
+distribution for the countries in its sample, and would do so at a level above the county and the office
+where most decisions are made.
+
+\section{Trust}
+\idx{social trust}
+Trust is the fifth indicator and the least operational. It is measured in national and cross-national
+surveys with a question that has been asked for decades, so the indicator is not new; what does not exist is
+a series at firm, office or county level, and no study in the record estimates an effect of artificial
+intelligence on it. At the level of Part VI the indicator is missing for every geographic unit below the
+country and for every office without a voluntary staff survey, and the missing-indicator rule of Chapter 7
+is what the cards do about it.
+
+The book keeps trust in the list for a reason that is easier to state than to measure. If a population's
+condition includes how its people regard one another, then a technology that changes who speaks to whom, and
+through what, can change the condition without changing incomes or hours. Dropping the indicator because
+the series is weak would be measuring what is available; keeping it, printing it as missing, and re-dividing
+the weights is the honest alternative.
+
+\begin{findingbox}[Finding]
+The direct evidence on the third channel is one longitudinal national study that predates the deployment of
+the tools of this book \src{18}, one benchmark of model behaviour that has no population \src{9}, and two
+instruments under construction \src{10}\src{11}. Life satisfaction has a national series and no
+counterfactual; trust has neither.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} What people report about their lives is measured at country level by an
+international survey and at no level against a no-AI baseline; the one long national study finds no
+sizeable negative effect on well-being, for a period that ends before the tools arrived.\par\vspace{3pt}
+\textbf{The decision.} A decision maker should treat satisfaction and trust as outcomes to be measured, not
+as reassurance to be quoted; a workplace or a county that does not ask the question has no value for the
+indicator and the card says so.\par\vspace{3pt}
+\textbf{What would change it.} The two-wave panel \src{10}, if it reports, would give the first population
+series with a design for causal attribution; a voluntary staff survey would give an office the two
+indicators it currently lacks.\par\vspace{3pt}
+\textbf{The limit.} The chapter reports no effect of artificial intelligence on satisfaction or trust for
+any unit, and trust remains the indicator with the weakest series in the book.
+\end{decisionbox}

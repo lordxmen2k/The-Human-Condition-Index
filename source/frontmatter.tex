@@ -1,0 +1,235 @@
+% =====================================================================
+%  Front matter: half-title, title, copyright, dedication, epigraph,
+%  contents, lists, preface, how to read this book.
+% =====================================================================
+
+% ---- half-title ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.6in}
+\begin{center}
+{\displayfont\fontsize{19}{24}\selectfont\color{ink}\bookTitle}\\[10pt]
+{\color{cobalt}\rule{0.28\textwidth}{0.5pt}}
+\end{center}
+\clearpage
+
+% ---- title page ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{0.85in}
+\begin{center}
+{\labelfont\addfontfeature{LetterSpace=12}\fontsize{8.6}{10.4}\selectfont\color{cobalt}TICO INTERNET LLC}\par\vspace{6pt}
+{\color{hair}\rule{0.58\textwidth}{0.4pt}}\par\vspace{26pt}
+{\displayfont\fontsize{31}{37}\selectfont\color{ink}\bookTitle}\par\vspace{16pt}
+{\itshape\fontsize{12.2}{17}\selectfont\color{slate}\bookSubtitle}\par\vspace{22pt}
+{\color{cobalt}\rule{0.36\textwidth}{0.6pt}}\par\vspace{18pt}
+{\labelfont\addfontfeature{LetterSpace=6}\fontsize{12.2}{15}\selectfont\color{ink}\bookAuthor}\par
+\vfill
+{\itshape\fontsize{9.6}{12.6}\selectfont\color{slate}
+A bounded population, a poverty line, a richness line and five indicators:\par
+the index, its quantum-probability model, the evidence behind each term,\par
+and the sign of the effect that is not yet measured.}\par\vspace{22pt}
+{\labelfont\fontsize{9.4}{11.4}\selectfont\color{ink}\bookImprint}\par\vspace{2pt}
+{\footnotesize\color{slate}\bookEdition}\par
+\vspace*{0.4in}
+\end{center}
+\clearpage
+
+% ---- copyright page --------------------------------------------------
+\thispagestyle{empty}
+\vspace*{0.3in}
+{\small
+\noindent\textit{\bookTitle}\\
+\textit{\bookSubtitle}\\[12pt]
+\noindent\copyright\ \bookCopyright\ \bookAuthor. All rights reserved.\\[8pt]
+\noindent Published by \bookImprint. \bookEdition.\\[8pt]
+\noindent Licensed under the \bookLicense. You may obtain a copy of the licence at\\
+\noindent\url{https://www.apache.org/licenses/LICENSE-2.0}.\\[8pt]
+\noindent DOI: \href{https://doi.org/\bookDOI}{\texttt{\bookDOI}}\\[8pt]
+\noindent The code, the data tables and the source of this book are kept at\\
+\noindent\texttt{\bookRepository}.\\[12pt]
+\noindent\textbf{Subject headings.} Well-being; artificial intelligence; index numbers;
+poverty; distribution; quantum probability; public policy; evaluation.\\[12pt]
+\noindent\textbf{What this book is.} A measurement model for one question: whether
+artificial intelligence is a net positive or a net negative for the people of a bounded
+population. It states the index, its three channels, the quantum-probability model of a
+population of condition classes, the evidence for and against each channel, the rule for a
+counterfactual that is not yet identified, and seven worked examples on two sides of the
+formula.\\[8pt]
+\noindent\textbf{What this book is not.} It is not a forecast of what artificial intelligence
+will be able to do, and it is not a proposal for regulating it. It does not conclude that
+artificial intelligence is a net positive or a net negative for any population: at the facts
+date the sign is not measured for any, and the book says where it is not.\\[12pt]
+\noindent\textbf{Facts current as of} \bookFactsDate.\\[12pt]
+\noindent\textbf{Typesetting.} Text and display in Archivo, code in Source Code Pro,
+mathematics in XITS Math. The typefaces are used under the SIL Open Font License 1.1.\\[12pt]
+\noindent\textbf{ISBN:} not assigned to this edition.\\[10pt]
+\noindent\textbf{Disclaimer.} The author has taken care in the preparation of this book, but
+makes no warranty of accuracy or completeness. The sources named in the notes and references
+govern, and each measured figure is dated in the text.
+}
+\clearpage
+
+% ---- dedication ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.9in}
+\begin{center}
+{\itshape\fontsize{12.4}{17}\selectfont\color{slate}For the people who will have to decide,\\ and for those who will be counted.}
+\end{center}
+\vfill
+\clearpage
+
+% ---- epigraph --------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.0in}
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+{\itshape\fontsize{12.2}{17.2}\selectfont\color{ink}
+No AI is the neutral condition. An effect earns a positive sign only by the condition
+it delivers to the people inside the unit.\par\vspace{10pt}
+The sign is the result of the measurement, not its premise.\par}
+\vspace{14pt}
+{\color{cobalt}\rule{0.24\textwidth}{0.5pt}}\par\vspace{8pt}
+{\small\color{slate}The model note of 20 December 2026}
+\end{minipage}
+\end{center}
+\clearpage
+
+% ---- contents --------------------------------------------------------
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% ---- preface ---------------------------------------------------------
+\chapter*{Preface}
+\phantomsection
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{}
+
+The question is asked in the present tense and answered in the subjunctive. Is artificial
+intelligence a net positive or a net negative for humanity? Two people can agree on every
+study in this book and disagree on the answer, because the question carries three things
+that a mood cannot supply. It is comparative: positive against what condition, with what
+instead of artificial intelligence, for the same people at the same date? It is about people:
+the unit is a population with a boundary, not an economy in the aggregate and not a task in
+a benchmark. And it has a date: a verdict that is not dated is not a verdict, because the
+counterfactual moves with the technology, the prices and the law.
+
+This book turns the question into a measurement and then reports what the measurement says.
+The measurement is an index. For a bounded population $u$ at a date $t$ it rests on three
+observable channels: the share of the unit below its poverty line, the share above a richness
+line set at twice the unit's median, and a wellbeing term built from five indicators —
+leisure hours, real earnings, productivity per hour, life satisfaction, social trust. The
+no-AI condition is the neutral baseline. An effect against that baseline is the result, and
+its sign is what the question asks for.
+
+What the measurement says, at the facts date of this book, is a fact about the evidence
+rather than about artificial intelligence: no study in the source record measures a net
+change in a named population's condition against a no-AI baseline. The record holds
+exposure estimates for 4.5 per cent of jobs in low- and middle-income countries and 14.2 per
+cent in high-income countries \src{6}; an index of 809 metrics on whether model behaviour
+is good for people \src{9}; adoption rates, firm-level productivity estimates, an
+instrumented study of postings across 110 economies \src{14}, a simulation \src{20}, and a
+survey in which five people in ten expect their job to be changed or replaced and six in ten
+expect jobs to be created \src{1}. Each is evidence about something. None is a measurement
+of the quantity the question asks about. The gap is not a scandal; it is a design problem,
+and this book is the design.
+
+The index is stated in one line in Chapter 4 and defended term by term in Chapters 5 to 9.
+It is not a welfare function with hidden weights: it has three channels, each with an
+elasticity that can be read off the formula, a poverty line that is named with every figure,
+a richness line fixed at the unit's baseline median so that it measures people crossing a
+line rather than a line moving under them, and five equally weighted indicators whose
+weights are re-divided, not invented, when one of them is missing. A reader who disagrees
+with a choice can find it, change it, and see what the change does: the sensitivity grid of
+Chapter 18 is printed for exactly that reader.
+
+The title promises a quantum model, and the book is careful about what that means. A
+population is not a particle. But a population is a mixture over condition classes, and a
+mixture has a diagonal — the shares — and off-diagonal terms, coherence, that carry the
+order in which a person meets the institutions of the unit and the mobility between classes.
+Quantum probability is the calculus that keeps those terms honestly. Chapter 10 declares the
+formalism to be a probability model and declines the claim that physics governs societies;
+Chapters 11 to 13 build the state, the observable and the control, state the bridge to the
+scalar index without sleight of hand, and name the test that would reduce the quantum part to
+decoration if it failed. A model that cannot be falsified by its own data is an ornament,
+and Chapter 13 says so in the book's own voice.
+
+The evidence is read channel by channel in Part IV, and it is read for what it can carry.
+Productivity effects are positive and dispersed across firms and methods; employment effects
+are contested; the poverty share and the distribution have no causal estimate at all in the
+record; subjective well-being shows no sizeable negative effect in the one long national
+study that exists \src{18}; trust has no comparable series at firm or office level. On that
+record the honest answer to the question is that the sign is not yet measured for any
+population, and the honest next step is not a stronger opinion but a baseline, a line and a
+band.
+
+Part VI puts the formula to work on two sides: geographical units — eight large countries
+with measured poverty shares, four United States, four counties, four provinces drawn by a
+recorded random rule — and organisational units at office level, a corporate office, a
+department or plant, and a public-service office. The cards print the status of every input.
+Where a series does not exist, the card says missing and the weights are re-divided rather
+than filled with a number that would look like a measurement. Every chapter and every
+worked example closes with the same four-part decision box, because the point of the index
+is a decision, and a decision has to carry what would change it and what it cannot see.
+
+Chapter 21 states the verdict at the facts date and the programme that would replace it.
+The answer the book defends is not that artificial intelligence is good or bad. It is that
+the question has a shape, that the shape can be filled with numbers that are dated and
+sourced, and that until it is filled nobody — not a government, not a firm, not a reader —
+has the measurement that the decision requires.
+
+\vspace{8pt}
+\noindent\textit{\bookFactsDate}
+\clearpage
+
+% ---- how to read this book -------------------------------------------
+\chapter*{How to read this book}
+\phantomsection
+\addcontentsline{toc}{chapter}{How to read this book}
+\markboth{How to read this book}{}
+
+The book has a spine and four ribs. The spine is Parts I and II: the question, the unit, the
+baseline, the formula and its channels. A reader who reads Chapters 1 to 9 has the whole
+instrument and can use it. The ribs hang on that spine. Part III is the quantum model; Part
+IV is the evidence, channel by channel; Part V is the counterfactual and its band; Part VI is
+the worked examples; Part VII is the verdict. A reader who wants the answer first should read
+Chapter 21, then Chapter 4, then Chapter 18, and then decide how much of the rest the
+decision requires.
+
+Three conventions run through every page.
+
+\emph{Every input has a status.} A number in this book is one of four things, and the word is
+printed beside it. \statusMeasured{} means a series measured for that unit and that date, with
+a line, a year and a source. \statusDerived{} means computed from measured inputs by the
+formula in Chapter 4, so its status is the status of what went into it. \statusSpecimen{}
+means an assumed value, printed so that the arithmetic can be followed, and never a finding
+about the unit. \statusMissing{} means the series does not exist at that level; the
+missing-indicator rule of Chapter 7 then re-divides the weights and prints what was missing.
+The distinction is the book's discipline: a specimen that is dressed as a measurement is the
+one error that would make every page useless.
+
+\emph{The sign is the result.} No sentence in this book concludes that artificial intelligence
+is good or bad for a population. Where the band around an effect contains zero, the text says
+the sign is not identified and Chapter 18's rule applies; a point sign is not reported from a
+band that straddles zero. Where a sign is reported, the formula and its inputs are printed
+beside it so that a reader can recompute it.
+
+\emph{The box at the end is the point.} Every chapter and every worked example closes with a
+decision box with four fixed parts: what this means, the decision it bears on, what would
+change it, and the limit. The four parts are the same everywhere so that a reader who turns
+to the boxes alone still meets the same questions in the same order. A box never recommends a
+policy that its chapter's evidence does not support.
+
+The formula itself, for reference, is
+\begin{equation*}
+I_u(t) = \frac{1-p_u(t)}{p_u(t)}\bigl(1+W_u(t)\bigr)^2\exp\bigl(g_u(t)\bigr),
+\qquad
+E_u(t) = \ln\frac{I_u(t)}{I_u^{0}}.
+\end{equation*}
+Symbols are collected in the glossary at the back, the sources in the notes and references,
+and the two data appendices record the province draw and the series each level of unit can
+and cannot supply. The index of terms at the end is there for the reader who wants to check
+that a concept was used the same way twice.
+\clearpage

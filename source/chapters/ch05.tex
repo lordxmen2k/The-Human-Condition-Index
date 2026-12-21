@@ -1,0 +1,180 @@
+\chapter{The poverty channel}
+\label{ch:05}
+\chapterlead{The poverty channel carries the share of a unit's people below a stated line into the
+odds of being out of poverty. This chapter states the line, reports where the world stands against
+it, derives the odds, prints the country values for the worked examples, and states what must be
+done when the share is zero or nearly so.}
+
+\section{The share below the line}
+\idx{poverty}\idx{poverty line}
+The poverty channel is the factor $(1-p)/p$. Its input is a share: the people of the unit whose
+income or consumption is below a line, divided by the people of the unit. A definition of poverty
+is therefore a definition of the line plus a definition of the income concept that is compared with
+it, and both must be named whenever the number appears. The share can be measured by household
+survey, by administrative records or by statistical small-area estimation, and its quality at the
+levels of Part VI differs enormously: a country's share has a survey behind it and a county's share
+may rest on a model from administrative tax and benefit data.
+
+\section{The line depends on the unit}
+\idx{international poverty line}\idx{national poverty line}
+The line is not one number. The international extreme poverty line is 3.00 United States dollars a
+day at 2021 purchasing power parities, the value adopted in the June 2025 update \src{23}. It is
+the line the World Bank reports for international comparison, and it is the line this book uses for
+countries. A unit that has its own national line may be poorer or richer by that line than by the
+international one, and the book prints the national line when a card uses it. A unit that counts
+deprivations rather than income uses a third definition: the Global Multidimensional Poverty Index
+counts overlapping deprivations in health, education and living standards \src{2}, and its share is
+not comparable with an income line. At the level of an office, no international line applies: the
+line is a low-wage benchmark, a minimum-wage threshold or a statistical office's low-pay threshold,
+and Chapter 20 prints two definitions rather than choosing one silently.
+
+The rule of the book is that the line is named with every result, in the same sentence as the share.
+A number such as 3.0 per cent means nothing until a reader knows that it is the share of Brazil's
+population below 3.00 dollars a day at 2021 parities in 2024 \src{35}.
+
+\section{Where the world stands}
+\idx{extreme poverty}
+Against that line, the World Bank's 2026 report records 811 million people, one in ten of the
+world's population, living on less than 3.00 dollars a day, a rate unchanged since 2019; and 3.7
+billion people living on less than 8.30 dollars a day \src{24}. The multidimensional measure tells
+a related and different story: 1.2 billion people, 18.9 per cent of the 6.3 billion covered in 108
+countries, are in acute multidimensional poverty, and the count rose in 2026 for the first time since
+the index began in 2010 \src{2}.
+
+Two things follow for the Index. The poverty channel is an enormous quantity at global scale: at a
+share of one in ten, the odds of being out of poverty are nine, and its logarithm is 2.20, which is
+large compared with the effects the rest of this book can plausibly measure. And the share is not
+falling: a rate unchanged since 2019 and a multidimensional count that rose mean that the no-AI path
+of the channel is moving slowly at best. A channel whose baseline is moving is not a nuisance to the
+design; it is the reason the design needs a counterfactual. Chapter 18 states what is required to
+identify the movement that artificial intelligence did not cause.
+
+\section{The odds}
+\idx{odds}
+The factor is the ratio of the share above the line to the share below it. At $p=0.5$ it equals one,
+so the poverty channel is neutral in the index at half the unit in poverty; for $p<0.5$ it is above
+one, and for $p>0.5$ it is below one and falls towards zero as the share approaches one. Its
+logarithm, $\ln((1-p)/p)$, is a decreasing function of $p$ that runs from a large positive value near
+zero to a large negative value near one, and it changes quickly where the share is small. Figure 5.1
+draws the curve with the eight countries of the worked-example set marked on it.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, width=0.86\textwidth, height=0.46\textwidth,
+  xmin=0, xmax=0.55, ymin=0, ymax=120,
+  xtick={0,0.1,0.2,0.3,0.4,0.5},
+  xticklabels={0,10,20,30,40,50},
+  ytick={0,20,40,60,80,100,120},
+  xlabel={share below the line, per cent}, ylabel={odds of being out of poverty},
+  title={{\labelfont The odds rise without bound as the share approaches zero}},
+  ]
+\addplot[draw=cobalt,domain=0.008:0.55,samples=120,line width=1.1pt] {(1-x)/x};
+\addplot[only marks,mark=*,mark size=1.5pt,draw=verm] coordinates {
+  (0.230,3.35) (0.418,1.39) (0.059,15.9) (0.037,26.0) (0.030,32.3) (0.026,37.5) (0.011,89.9) };
+\node[text=verm,anchor=north east,font=\fontsize{6.4}{7}\selectfont] at (axis cs:0.30,70) {Pakistan, Nigeria, Bangladesh,};
+\node[text=verm,anchor=north east,font=\fontsize{6.4}{7}\selectfont] at (axis cs:0.30,58) {Indonesia, Brazil, India,};
+\node[text=verm,anchor=north east,font=\fontsize{6.4}{7}\selectfont] at (axis cs:0.30,46) {United States, China (at floor)};
+\end{axis}
+\end{tikzpicture}
+\caption[The odds of being out of poverty]{The poverty factor $(1-p)/p$ against the share below the
+line. Marks are the eight countries of Chapter 19 at their measured shares \src{35}; the point for
+China is drawn at the reporting floor of 0.05 per cent, where the odds are 1,999 and the value is
+off the scale of the figure.}
+\label{fig:05-odds}
+\end{figure}
+
+\reading{The curve is steep where it matters: below a share of about five per cent, a one-point fall
+in the share multiplies the factor by more than one and a half.}
+
+Two properties of the odds are used repeatedly in what follows. The first is additivity in logs,
+which makes \eqref{eq:effect} a sum. The second is scale: a change in the share is not a change in
+the factor of the same size. To take a unit from a share of 4 per cent to a share of 2 per cent
+raises the factor from 24 to 49, a factor of two; to take it from 44 per cent to 42 per cent raises
+it from 1.27 to 1.38, a factor of 1.086. The same two-point fall in the share is worth twice as much
+in the first case as in the second. The log ratio $E$ records that difference exactly, which is why
+the book reports $E$ and not a difference in shares.
+
+\section{The blow-up and the floor}
+\idx{floor}\idx{resolution}
+The factor is undefined at $p=0$ and unbounded as $p$ approaches it. Two limits are real and neither
+is a property of artificial intelligence. The first is the unit's own size: the smallest non-zero
+share a unit of $N$ people can express is one person, $1/N$. For a country of 1.4 billion that is
+$7\times10^{-10}$, which contributes $\ln(1.4\times10^{9})=21.1$ to the effect; for an office of 200
+it is $0.005$, which contributes $\ln(199)=5.3$. The second is the resolution of the series: a share
+printed to one decimal place cannot distinguish zero from a half of one tenth of a per cent, so the
+smallest non-zero value the series can carry is $\rho=0.0005$. The book enters the poverty share at
+\begin{equation}\label{eq:floor}
+  p^{\mathrm{eff}} = \max\bigl(p,\; 1/N,\; \rho\bigr),
+\end{equation}
+where $p$ is the measured share and $\rho$ is half the last printed digit of the series that
+reported it. A measured zero therefore enters at the floor, and the result is printed as a bound
+rather than as a measurement.
+
+The consequence must be stated plainly. China's measured share is 0.0 per cent at one decimal place
+in 2022 \src{35}; at the floor of 0.05 per cent, the odds are 1,999 and the log odds are 7.60. That
+number is a property of the reporting resolution of the World Bank series and not a finding about
+China. A country whose measured share is near zero has a poverty channel that can absorb every
+plausible distributional and wellbeing effect many times over, and a book that printed the resulting
+$E$ without the floor would be printing an artefact. The floor is where the artefact is acknowledged.
+
+For the office that has no low-paid staff, the same rule gives a floor of one person in the payroll
+and a second floor at the resolution of whatever line the office uses. Chapter 20 applies both.
+
+\section{The measured values}
+\idx{country values}
+Figure 5.2 prints the measured share for the eight countries of the worked-example set, with the year
+of the survey and the line. The shares run from 0.0 per cent at one decimal for China in 2022 to 41.8
+per cent for Nigeria in 2022, and the contrast is the reason the set was chosen by population rather
+than by income group: the same formula has to hold for a share near zero, a share of about one in
+twenty, and a share near one in two.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, xbar, width=0.94\textwidth, height=0.44\textwidth,
+  xmin=0, xmax=48, xtick={0,10,20,30,40},
+  symbolic y coords={BGD,IDN,BRA,IND,USA,PAK,NGA,CHN},
+  ytick=data,
+  yticklabels={{Bangladesh},{Indonesia},{Brazil},{India},{United States},{Pakistan},{Nigeria},{China}},
+  nodes near coords, nodes near coords style={font=\fontsize{6.4}{7}\selectfont,text=slate},
+  bar width=6pt, enlarge y limits=0.14,
+  xlabel={share of the population below 3.00 dollars a day, per cent},
+  title={{\labelfont Measured poverty shares, 2022--2025}},
+  ]
+\addplot[fill=cobalt,draw=none] coordinates {
+  (5.9,BGD) (3.7,IDN) (3.0,BRA) (2.6,IND) (1.1,USA) (23.0,PAK) (41.8,NGA) (0.0,CHN) };
+\end{axis}
+\end{tikzpicture}
+\caption[Measured poverty shares]{Share of each country's population below 3.00 dollars a day at
+2021 purchasing power parities, most recent year \src{35}: China 2022, Nigeria 2022, Bangladesh
+2022, India 2023, Brazil 2024, United States 2024, Indonesia 2025, Pakistan 2024. Values as
+published; the floor of \eqref{eq:floor} is applied in the arithmetic and not to the figure.}
+\label{fig:05-countries}
+\end{figure}
+
+\begin{caveatbox}[Caveat]
+A poverty share is a survey estimate with a standard error, and at the levels of Part VI the error
+can be larger than the difference a card is asked to interpret. The World Bank series and the
+Census small-area estimates are model-based and revised; a share of 3.0 per cent for Brazil in 2024
+\src{35} is the current vintage of a number that has been revised before. The Index's poverty term
+inherits that uncertainty without adding to it, and the sensitivity grid of Chapter 18 varies the
+share by the size of the reported change rather than pretending to a precision the series does not
+have.\idx{uncertainty}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The poverty channel rewards a fall in the share below a named line, and it
+rewards it more where the share is already small; at a measured zero the channel reports a bound set
+by the series, not a finding.\par\vspace{3pt}
+\textbf{The decision.} A decision maker who reports a poverty effect must report the line, the year
+and the floor with it; a share of zero without a floor is a number that cannot be compared with any
+other.\par\vspace{3pt}
+\textbf{What would change it.} A line near which the share is falling steadily, and a series whose
+resolution is fine enough to see the fall, together give the channel a measured range; without
+either, the term is a bound.\par\vspace{3pt}
+\textbf{The limit.} The channel counts heads below the line. It says nothing about how far below,
+nothing about deprivations in health or housing, and nothing about the people above the line.
+\end{decisionbox}

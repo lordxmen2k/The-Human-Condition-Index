@@ -1,0 +1,298 @@
+% =====================================================================
+%  Back matter: what is next, glossary, notes and references, the two
+%  data appendices, index, colophon.
+% =====================================================================
+
+% ---- what is next ----------------------------------------------------
+\chapter*{What is next}
+\phantomsection
+\addcontentsline{toc}{chapter}{What is next}
+\markboth{What is next}{}
+
+The question is not closed by this book. Six items are open, and they are not of equal
+size. The first is the counterfactual: the no-AI condition for a named population has to be
+identified rather than assumed, and Chapter 18 sets out the two designs in the record that
+come closest — the difference-in-differences on more than 700 million job postings across 110
+economies \src{14} and the firm-level estimate instrumented by peer adoption \src{12}. Neither
+was designed for a condition index, and a design built for one would have to hold the unit's
+boundary, its poverty line and its median fixed across the comparison.
+
+The second is the poverty channel's arithmetic. As the share below the line falls towards
+zero the odds $(1-p)/p$ rise without bound, so the channel's ceiling is set by the resolution
+of the series and the size of the unit, not by a property of artificial intelligence. Chapter 5
+enters a measured zero at the reporting floor and prints the bound; whether the book should
+instead carry the poverty channel in logs from the outset, or cap it at a stated percentile of
+the unit's distribution, is a modelling decision with a large effect on the Index of any
+high-income country, and it is not settled here.
+
+The third is the wellbeing term's standardisation. The five indicators are expressed as
+proportional changes against the baseline and weighted equally among those that apply. The
+choice is transparent and it is not neutral: a point on the life-satisfaction ladder and a
+point of real earnings are made commensurable by it, and a different transformation would move
+every $g$ in Part VI. The sensitivity grid in Chapter 18 varies the elasticities and the
+weights; it does not vary the transformation, and a later edition should.
+
+The fourth is the quantum model's identification. Chapter 13 names the test — the diagonal
+truncation against the full model, on data that carry the off-diagonal terms — and the data it
+needs are mobility between condition classes, access to the institutional paths that connect
+them, and order effects in the surveys that measure satisfaction and trust. None of those is in
+the record at the level of a named unit. Until one is, the quantum part of the title is a
+declared formalism whose empirical value is an open question, and the book is explicit about
+which of its claims depend on it: the sign of a well-identified $E_u$ does not.
+
+The fifth is the panel. The MIT--OECD Global Panel on AI and Well-being, a two-wave survey
+across OECD and partner countries, is designed to measure well-being, use, retained agency and
+attributed impact in order to estimate causal effects \src{10}. When it reports, the fourth
+and second indicators will have a population-level series that is now missing; the design of the
+Index does not change, its inputs do.
+
+The sixth is the organisational side. The three office cards in Chapter 20 are declared
+illustrative: no named unit with a verifiable payroll and written consent is printed in this
+edition. A real office would test the two conventions the illustrative cards can only state —
+the low-wage line under two definitions, and the one-person floor when no employee is below the
+line — against a payroll where the answer is not chosen by the analyst. A reader who holds such
+a unit's consent is invited to supply one.
+
+None of the six changes the verdict at the facts date. All six change what the verdict will
+be able to say.
+
+% ---- glossary --------------------------------------------------------
+\chapter*{Glossary of symbols and terms}
+\phantomsection
+\addcontentsline{toc}{chapter}{Glossary of symbols and terms}
+\markboth{Glossary}{}
+
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{center}
+\begin{tabular}{P{0.27\textwidth}P{0.62\textwidth}}
+\toprule
+\textbf{Symbol or term} & \textbf{Meaning in this book} \\
+\midrule
+$u$ & the unit: a bounded human population, with the boundary stated wherever a result is printed \\
+$t$ & the year; 2026 is the facts date, 2030 the end of the horizon \\
+$N_u(t)$ & population of the unit \\
+$p_u(t)$ & share of the unit's people below the stated poverty line \\
+$p_u^{0}$ & the same share in the no-AI condition at the same date \\
+$r_u(t)$ & share of the unit's people above the richness line \\
+$r_u^{0}$ & the same share in the no-AI condition \\
+$W_u(t)$ & distribution change, $r_u(t)-r_u^{0}$ \\
+$g_u(t)$ & wellbeing gain: the mean of the standardised changes in the five indicators that apply \\
+$I_u(t)$ & the Index: $\frac{1-p}{p}(1+W)^2\exp(g)$ \\
+$I_u^{0}$ & the no-AI baseline: $(1-p^{0})/p^{0}$ \\
+$E_u(t)$ & the effect against baseline: $\ln(I_u/I_u^{0})$ \\
+$\rho$ & the state of a unit: a density matrix on the condition classes \\
+$|j\rangle$ & a condition class: an income band $\times$ a hours band $\times$ a wellbeing band \\
+$O$ & the observable, $\sum_j o_j|j\rangle\langle j|$, whose expectations are the shares and the condition \\
+$U$ & the control, $\exp(-i\tau(H_0+\lambda A))$, the evolution of the state over a year \\
+$H_0$, $A$ & the no-AI drift; the AI coupling \\
+$\rho_0$, $\rho_\pi$ & the state at the baseline and under policy path $\pi$ \\
+$\mathcal{I}$ & the interference term: the order-$\tau$ change of a diagonal observable that exists only when $\rho$ has coherence \\
+$\delta$ & the discount factor, $\delta^{t-2026}$ the weight on year $t$ \\
+$U_u^{*}$ & the best effect over feasible policy paths: $\max_\pi \sum_{t} \delta^{t-2026}E_u(t;\pi)$ \\
+$\Pi_u$ & the feasible set: policies open to the unit under its law, its budget and no coercion \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+The four status flags print beside every input of every worked example:
+
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{center}
+\begin{tabular}{P{0.24\textwidth}P{0.64\textwidth}}
+\toprule
+\textbf{Flag} & \textbf{Meaning} \\
+\midrule
+\statusMeasured & a series measured for that unit and that date, with a line, a year and a source \\
+\statusDerived & computed from measured inputs by the formula, so carrying their status \\
+\statusSpecimen & an assumed input printed so that arithmetic can be followed; never a finding \\
+\statusMissing & the series does not exist at that level; the weights are re-divided and the gap printed \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+% ---- notes and references -------------------------------------------
+\chapter*{Notes and references}
+\phantomsection
+\addcontentsline{toc}{chapter}{Notes and references}
+\markboth{Notes and references}{}
+
+The numbers below are the numbers the text prints beside a citation. Each entry is a row of the
+source ledger of this edition; the ledger records what each source supports and, where a
+figure is a model-based estimate rather than a measurement, says so. Sources were checked
+against the publisher, repository or official record on the facts date. Where two records
+disagree, the disagreement is recorded in the chapter that prints the figure.
+
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.6em,itemsep=3pt,topsep=4pt]
+\item \hypertarget{src1}{}United Nations Development Programme, \textit{Human Development Report 2025: A Matter of Choice — People and Possibilities in the Age of AI}, 6 May 2025. \url{https://hdr.undp.org/content/human-development-report-2025}. The Human Development Index as a composite index; the smallest projected global increase since the index began; widening inequality between low- and very-high-HDI countries for a fourth year; survey figures on knowledge, use and expectations of AI.
+\item \hypertarget{src2}{}United Nations Development Programme and Oxford Poverty and Human Development Initiative, \textit{2026 Global Multidimensional Poverty Index: Statistical Update}, 12 October 2026. \url{https://hdr.undp.org/content/2026-global-multidimensional-poverty-index}. 108 countries, 6.3 billion people, 1.2 billion people (18.9 per cent) in acute multidimensional poverty, the first rise since 2010.
+\item \hypertarget{src3}{}Social Progress Imperative, \textit{2026 Global Social Progress Index}. \url{https://www.socialprogress.org/social-progress-index}. A composite of non-economic social indicators; world score 63.1 in 2026.
+\item \hypertarget{src4}{}OECD, \textit{OECD Better Life Index}. \url{https://www.oecdbetterlifeindex.org/}. Eleven dimensions of well-being in international comparison.
+\item \hypertarget{src5}{}\textit{World Happiness Report 2026}, Wellbeing Research Centre, University of Oxford. \url{https://worldhappiness.report/ed/2026/}. National averages on the Cantril ladder; the 2026 edition's focus on youth and social media.
+\item \hypertarget{src6}{}World Bank, \textit{World Development Report 2026: The Promise of Artificial Intelligence}, press release, 4 August 2026. \url{https://www.worldbank.org/en/news/press-release/2026/08/04/ai-offers-lifeline-to-developing-economies-in-an-era-of-weak-growth}. 4.5 per cent of existing jobs at risk in low- and middle-income countries against 14.2 per cent in high-income countries; productivity could be boosted for 16.2 per cent of jobs in developing economies and 18.7 per cent in high-income countries. Exposure-based estimates, not measured effects.
+\item \hypertarget{src7}{}Oxford Insights, \textit{Government AI Readiness Index 2026}. \url{https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2026/}. 196 governments; 14 dimensions; 67 indicators.
+\item \hypertarget{src8}{}International Monetary Fund, \textit{AI Preparedness Index (AIPI)}. \url{https://www.imf.org/external/datamapper/datasets/AIPI}. 174 countries; four categories: digital infrastructure; human capital and labour market policies; innovation and economic integration; regulation and ethics.
+\item \hypertarget{src9}{}Chayapatr Archiwaranguprok and others, \textit{Open Benchmark of AI Impact on Humans (ImpactBench)}, arXiv:2610.20690, 14 October 2026. \url{https://arxiv.org/abs/2610.20690}. 809 metrics drawn from 26 benchmarks; ten frontier models; 48,540 simulated multi-turn conversations; desirable behaviours promoted in 68.7 per cent of evaluations, harms avoided in 53.1 per cent; automated judge agreed with experts in 83.3 per cent of reviewed cases (Cohen's kappa 0.667).
+\item \hypertarget{src10}{}OECD WISE Centre and MIT Media Lab, \textit{Measuring AI Impact on People's Well-Being}, webinar of 25 November 2026. \url{https://www.oecd.org/en/events/2026/11/measuring-ai-impact-on-peoples-well-being.html}. ImpactBench's construction with more than 80 experts from over 40 institutions; the AI Nutrition Label; support for learning and skill development scored lowest across models; the MIT--OECD Global Panel on AI and Well-being, a two-wave survey under development.
+\item \hypertarget{src11}{}IEEE, \textit{IEEE 7010-2020: Recommended Practice for Assessing the Impact of Autonomous and Intelligent Systems on Human Well-Being}. \url{https://ieeexplore.ieee.org/document/9084219/}. An assessment standard, not a population measure.
+\item \hypertarget{src12}{}Iñaki Aldasoro, Leonardo Gambacorta, Rozalia Pal, Debora Revoltella, Christoph Weiss and Marcin Wolski, \textit{AI Adoption, Productivity and Employment: Evidence from European Firms}, BIS Working Papers No. 1325, January 2026. \url{https://www.bis.org/publ/work1325.htm}. More than 12,000 non-financial firms in the European Union and the United States; adoption instrumented by US peer adoption; labour productivity 4 per cent higher; no adverse firm-level employment effect; gains concentrated in medium and large firms; complementarities with software, data and training.
+\item \hypertarget{src13}{}Anthropic, \textit{Anthropic Economic Index Report: Undercurrents}, 15 December 2026. \url{https://www.anthropic.com/research/economic-index-december-2026-report}. A cautious central estimate of 0.3--1.0 percentage points a year of additional United States labour productivity growth since 2025; an exposure-based extrapolation implies 4.4 points; worker-reported time savings imply about 0.4 points; no visible effect on unemployment or wages; workers report AI could do 44 per cent of their tasks entirely on its own, up from 36 per cent in April.
+\item \hypertarget{src14}{}International Monetary Fund, \textit{How Is Labor Demand Changing as AI Improves? New Global Evidence}, Working Paper WP/26/220, October 2026. \url{https://www.elibrary.imf.org/downloadpdf/view/journals/001/2026/220/article-A001-en.pdf}. More than 700 million online job postings across 110 economies; difference-in-differences; postings down nearly 10 per cent in more AI-exposed occupations relative to less exposed ones.
+\item \hypertarget{src15}{}Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols, \textit{Artificial Intelligence and the U.S. Economy: Current Evidence}, FEDS 2026-074, Board of Governors of the Federal Reserve System, November 2026. \url{https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm}. Data-centre investment; rapid adoption among consumers and firms; most firms not using AI intensively or at all; labour-market and productivity effects treated as still to be established.
+\item \hypertarget{src16}{}NBER Working Paper 33536, \textit{AI and the Extended Workday: Productivity, Contracting Efficiency, and Distribution of Rents}. \url{https://www.nber.org/papers/w33536}. AI use associated with an extended workday.
+\item \hypertarget{src17}{}Donghyun Suh and others, \textit{Generative AI and the Reallocation of Time: Productivity, Leisure, and Fulfilling Work}, arXiv:2602.12695, 13 February 2026. \url{https://arxiv.org/abs/2602.12695}. Representative survey of Korean workers; 51.8 per cent use generative AI for work; working time 3.8 per cent lower; time savings and output changes nearly uncorrelated; time saved taken largely as on-the-job leisure.
+\item \hypertarget{src18}{}Giuntella and others, \textit{Artificial Intelligence and the Wellbeing of Workers}, \textit{Scientific Reports}, 2025. \url{https://www.nature.com/articles/s41598-025-98241-3}. Longitudinal German data 2000--2020; occupational exposure; event study and difference-in-differences; no evidence of a sizeable negative impact on well-being or mental health; some evidence of improved health status and health satisfaction, associated with lower physical job intensity.
+\item \hypertarget{src19}{}METR, \textit{Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity}, 10 July 2025. \url{https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/}. Experienced open-source developers using early-2025 AI tools were 19 per cent slower on their own repositories.
+\item \hypertarget{src20}{}Inter-American Development Bank, \textit{Broad AI Adoption Could Boost Latin America and Caribbean GDP by 5.1\% Over a Decade, IDB Report Finds}. \url{https://www.iadb.org/en/news/broad-ai-adoption-could-boost-latin-america-and-caribbean-gdp-51-over-decade-idb-report-finds}. A simulation: GDP 5.1 per cent higher over a decade and wages 4.2 per cent higher under broad adoption.
+\item \hypertarget{src21}{}United States Census Bureau, \textit{Business Trends and Outlook Survey (BTOS)}. \url{https://www.census.gov/hfp/btos}. 24.6 per cent of United States firms reported using AI in the period 21 September to 4 October 2026.
+\item \hypertarget{src22}{}Eurostat, \textit{20\% of EU enterprises use AI technologies}, 11 December 2025. \url{https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2}. 20.0 per cent of EU enterprises with ten or more employees used AI in 2025, up 6.5 percentage points from 13.5 per cent in 2024.
+\item \hypertarget{src23}{}World Bank, \textit{June 2025 Update to Global Poverty Lines}, factsheet, 5 June 2025. \url{https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines}. The international extreme poverty line updated to \$3.00 a day at 2021 purchasing power parities.
+\item \hypertarget{src24}{}World Bank, \textit{Poverty, Prosperity, and Planet Report 2026: Jobs at the Center of Poverty Eradication}. \url{https://www.worldbank.org/en/publication/poverty-prosperity-and-planet}. In 2026, 811 million people (one in ten) live on less than \$3.00 a day, a rate unchanged since 2019; 3.7 billion live on less than \$8.30 a day.
+\item \hypertarget{src25}{}World Inequality Lab, \textit{World Inequality Report 2026}. \url{https://wir2026.wid.world/}. The top 10 per cent of the world's population own three-quarters of global wealth and the bottom half holds 2 per cent; the top 10 per cent of income earners earn more than the remaining 90 per cent.
+\item \hypertarget{src26}{}Statistische Ämter des Bundes und der Länder, \textit{Einkommensreichtumsquote: Definition}. \url{https://www.statistikportal.de/sites/default/files/2022-04/Einkommensreichtumsquote_ab%202020.pdf}. The official German definition of the income-wealth rate: the share of persons whose equivalised income exceeds 200 per cent of the median.
+\item \hypertarget{src27}{}Jerome R. Busemeyer and Peter D. Bruza, \textit{Quantum Models of Cognition and Decision}, Cambridge University Press, 2012. \url{https://www.cambridge.org/core/books/quantum-models-of-cognition-and-decision/75909428F710F7C6AF7D580CB83443AC}. Quantum probability applied to cognition and decision: order effects, the conjunction fallacy, the interference of evidence.
+\item \hypertarget{src28}{}Emmanuel M. Pothos and Jerome R. Busemeyer, \textit{Quantum Cognition}, \textit{Annual Review of Psychology} 73, 2022. \url{https://www.annualreviews.org/content/journals/10.1146/annurev-psych-033020-123501}. A review of the quantum-cognition programme and its empirical scope.
+\item \hypertarget{src29}{}\textit{Contextual Probability and Operational Minimality in Tug-of-War Decision Making}, arXiv:2601.10034. \url{https://arxiv.org/abs/2601.10034}. From classical probability, minimal decision requirements can select contextual, nonclassical probability; a constructed quantum tug-of-war instrument improves stationary decision performance and drives a learned state beyond the KCBS noncontextuality bound. The classical/quantum-like boundary is an active question.
+\item \hypertarget{src30}{}Anthony B. Atkinson, \textit{On the Measurement of Inequality}, \textit{Journal of Economic Theory} 2(3), 1970. \url{https://doi.org/10.1016/0022-0531(70)90039-6}. An inequality index embeds a normative attitude toward inequality and is not a neutral summary.
+\item \hypertarget{src31}{}New Zealand Treasury, \textit{The Wellbeing Budget 2019}. \url{https://www.treasury.govt.nz/publications/wellbeing-budget/wellbeing-budget-2019}. A national budget organised around a well-being framework: the analytical and political work of an explicit weighting.
+\item \hypertarget{src32}{}NBER Working Paper 35290, \textit{What Investment Data Implies about the AI Transition}. \url{https://www.nber.org/papers/w35290}. Aggregate estimates of the AI transition drawn from investment data span orders of magnitude.
+\item \hypertarget{src33}{}United States Census Bureau, \textit{American Community Survey (ACS)}. \url{https://www.census.gov/programs-surveys/acs}. Household income and poverty series published for states and counties.
+\item \hypertarget{src34}{}United States Census Bureau, \textit{Small Area Income and Poverty Estimates (SAIPE)}. \url{https://www.census.gov/programs-surveys/saipe.html}. County-level poverty estimates.
+\item \hypertarget{src35}{}World Bank, \textit{Poverty headcount ratio at \$3.00 a day (2021 PPP)} (SI.POV.DDAY) and \textit{Population, total} (SP.POP.TOTL), World Bank Open Data API, extracted 20 December 2026. \url{https://api.worldbank.org/v2/country/IND;CHN;USA;IDN;BRA;NGA;PAK;BGD/indicator/SI.POV.DDAY}. Most recent values: Brazil 3.0 per cent (2024); China 0.0 per cent (2022); Indonesia 3.7 per cent (2025); India 2.6 per cent (2023); Nigeria 41.8 per cent (2022); United States 1.1 per cent (2024); population 2025: Brazil 212,812,405; China 1,406,585,000; Indonesia 285,721,236; India 1,463,865,525; Nigeria 237,527,782; United States 341,784,857.
+\item \hypertarget{src36}{}World Bank, \textit{Poverty and Inequality Platform}. \url{https://pip.worldbank.org/}. The country-level platform for the poverty and distribution series used for the poverty share and the income distribution.
+\end{enumerate}
+}
+
+% ---- appendix A ------------------------------------------------------
+\appendix
+\chapter{The draw and the selection rules}
+\label{app:draw}
+\markboth{Appendix A. The draw and the selection rules}{}
+
+Every worked example in Part VI is in its set by a rule stated before the result was computed.
+This appendix records the rules, the seed and the outcome, so that a reader can repeat the draw
+and check that the examples were not chosen for their answer.
+
+\section{Countries}
+
+The eight countries are the eight most populous countries for which the repository holds both
+a 2025 population and a poverty headcount at the \$3.00-a-day line \src{35}. The rule is
+mechanical and reproduces the set: India, China, the United States, Indonesia, Pakistan,
+Nigeria, Brazil, Bangladesh. No country was added or removed after its poverty share was read.
+
+\section{States and counties}
+
+The four states are the four most populous states of the United States; the four counties are
+the most populous county of each of those four states. The rule uses population alone and the
+population series is the Census Bureau's, which publishes state and county income and poverty
+series \src{33}\src{34}. No state or county figure from those sources is printed in this
+edition: the cards for those levels exercise the arithmetic and the missing-input rule, and
+their inputs are marked specimen where no series was entered in the ledger.
+
+\section{The province draw}
+
+The pool is the first-level units of the countries of the worked-example set other than the
+United States whose unit lists the repository records in \texttt{data/provinces/}: Bangladesh
+(8 units), Brazil (27), China (31), India (28), Indonesia (38), Nigeria (37) and Pakistan (5).
+The pool is a directory in the repository, not a claim in the text.
+
+The draw uses the same rule as the cover draw of the series. The seed material is the UTF-8
+string
+
+\begin{center}
+\texttt{The Human Condition Index|province draw|pool v1|data/provinces|20 December 2026}
+\end{center}
+
+\noindent its SHA-256 digest begins \texttt{8f96397e6b8c}, and the integer formed by those
+twelve hex digits is $n=157875372452748$. The countries are taken in sorted order; the country
+is the entry at index $n \bmod 7 = 6$, which is Pakistan. The units of Pakistan are then taken
+in sorted order and the unit is the entry at index $\lfloor n/7 \rfloor \bmod 5 = 1$, which is
+Islamabad Capital Territory.
+
+Two things are recorded about that outcome rather than repaired. The drawn unit is a federal
+capital territory and not a province in the ordinary sense of the word; the rule makes no
+exception for it. And no first-level poverty series for the territory was entered in the source
+ledger for this edition, so the card in Chapter 19 prints every input as specimen. The draw
+selects the unit; the status flags say what is known about it.
+
+\section{The organisational units}
+
+The three organisational units are declared illustrative. No named unit with a verifiable
+payroll and written consent is printed in this edition, so each card is built from published
+sector benchmarks and labelled specimen throughout; the rule for a named unit, when one is
+supplied, is written into the card's boundary paragraph and requires consent, the suppression
+of cells below a stated minimum size and a voluntary anonymised survey for the two attitudinal
+indicators.
+
+% ---- appendix B ------------------------------------------------------
+\chapter{Series and inputs by level}
+\label{app:series}
+\markboth{Appendix B. Series and inputs by level}{}
+
+The table below is the availability record behind the cards of Part VI. It is the honest part
+of the design: at state, county, province and office level several of the five wellbeing
+indicators do not exist, and the missing-indicator rule of Chapter 7 is exercised rather than
+hidden. No row of this table is a finding about artificial intelligence.
+
+{\small
+\renewcommand{\arraystretch}{1.14}
+\begin{center}
+\begin{tabularx}{\textwidth}{P{0.24\textwidth}YYYY}
+\toprule
+\textbf{Term} & \textbf{Country} & \textbf{State or province} & \textbf{County} & \textbf{Office} \\
+\midrule
+Share below the poverty line & Measured \src{35} & Series exist \src{33} & Series exist \src{34} & Payroll against a named line \\
+Median and richness line & Distribution data \src{36} & Census income series & Census five-year estimates & Internal distribution \\
+Share above twice the median & Computed & Computed & Computed & Computed \\
+Leisure hours & Labour force survey & State series & Rarely published & Contracted and actual hours \\
+Real earnings & National accounts & Earnings series & Quarterly series & Payroll \\
+Productivity per hour & Output per hour & Output and hours & Output without hours & Where output is countable \\
+Life satisfaction & Gallup World Poll \src{5} & Not annual & Not published & Voluntary survey \\
+Social trust & OECD Trust Survey & Rarely subnational & Not published & Voluntary survey \\
+AI exposure and adoption & Indices \src{7}\src{8} & No standard series & No standard series & Unit record \\
+\bottomrule
+\end{tabularx}
+\end{center}
+}
+
+Read down the columns and the pattern is the argument of the book. The two economic terms are
+available at every level, the distribution term is computable from the same data, and the
+wellbeing term thins out as the unit gets smaller until at county level three of its five
+indicators are absent. A county card therefore rests on two indicators, and its $g$ is the mean
+of two standardised changes with the weights re-divided — not a number that pretends to be a
+five-indicator mean.
+
+% ---- colophon --------------------------------------------------------
+\chapter*{Colophon}
+\phantomsection
+\addcontentsline{toc}{chapter}{Colophon}
+\markboth{Colophon}{}
+
+This edition was set in Archivo for text and display, Source Code Pro for code and XITS Math
+for mathematics, on a 6 by 9 inch page with the inner margin wider than the outer. The index was
+built from the manuscript. The figures of Part IV, VI and VII were drawn from the tables in
+\texttt{data/} by the code in \texttt{code/} and \texttt{build/}, and the numbers printed beside
+each measured input were produced by that code from the World Bank extract of 20 December 2026.
+
+The cover is the blueprint drawn for this title: white line on a ground of Prussian blue, a
+grid, and the three channels of the Index as three traces rather than as a picture of a machine.
+
+The book is released under the Apache License 2.0 and its DOI is \href{https://doi.org/\bookDOI}{\texttt{\bookDOI}}.
+The repository at \texttt{\bookRepository} holds this edition's source, its data extract, the
+scripts that produce every figure and table, the two draws recorded in this appendix and the
+source ledger from which every citation is taken.
+
+\vspace{14pt}
+\begin{center}
+{\color{cobalt}\rule{0.3\textwidth}{0.5pt}}
+\end{center}
+
+% ---- index -----------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Index}
+\printindex

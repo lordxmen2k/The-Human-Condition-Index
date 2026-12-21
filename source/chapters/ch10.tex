@@ -1,0 +1,143 @@
+\chapter{Why a quantum model}
+\label{ch:10}
+\chapterlead{The title of the book promises a quantum model, and this chapter states exactly what is
+being promised. It declares the model to be a probability model of a population of condition classes,
+reviews the evidence that quantum probability fits judgement better than classical probability in
+some settings, records that the boundary between the two is contested, and gives the reason a density
+matrix is the right object for a population.}
+
+\section{What is declared}
+\idx{quantum probability}\idx{declaration}
+The model of Chapters 11 to 13 represents the condition of a population as a state in a
+finite-dimensional Hilbert space, its condition classes as an orthonormal basis, the shares of people
+in the classes as the diagonal of a density matrix, and the effect of artificial intelligence as a
+unitary control. It is a formal probability model. It is not a claim that quantum mechanics governs
+societies, that people are particles, or that the words quantum and superior belong in the same
+sentence.
+
+The reason to use the calculus at all is narrower than the word suggests. Classical probability
+assumes that a population's answers to two questions about its condition have a joint distribution
+that does not depend on the order in which the questions are asked. Quantum probability is the
+calculus in which the order matters, because the questions are represented by projectors that need
+not commute. If a population's reported satisfaction and its reported trust do not have a stable
+joint distribution, and if the order of the questions changes the answers, then a classical model
+cannot represent the data and a quantum one can. That is the entire case for the formalism, and it
+is a case about representation.
+
+What must be settled before the formalism earns anything is whether the data require it. Chapter 13
+states the test. This chapter is the declaration that the model is a model, and the account of what
+kind of model can represent an order effect.
+
+\section{Quantum probability in cognition and decision}
+\idx{quantum cognition}
+The programme that applies quantum probability to judgement and decision is twenty years old and has
+a textbook and a review of its empirical scope. Busemeyer and Bruza set out the formalism for
+cognition and decision, with three phenomena as its cases: order effects, in which the answer to a
+question depends on which question came first; the conjunction fallacy, in which a conjunction is
+judged more probable than one of its parts; and interference, in which two pieces of evidence combine
+in a way that a classical probability cannot reproduce \src{27}. The Annual Review of Psychology
+survey of 2022 records the programme's reach and its limits \src{28}.
+
+The relevant class of evidence for this book is the first. If a population is asked first about its
+life satisfaction and then about its trust, and another part of the population is asked in the reverse
+order, a classical model of fixed individual attitudes predicts the same marginals in both orders. The
+quantum model, with non-commuting projectors for the two questions, predicts a difference, and the
+difference has a size that can be estimated. Order effects of that kind have been documented in
+surveys for decades; what the quantum formalism supplies is a model that predicts them from the
+geometry of the questions rather than adding a parameter for each.
+
+\section{The boundary is contested}
+\idx{contextuality}
+It would be convenient if the quantum model were the only one that could represent order effects,
+and it is not. A 2026 result derives contextual probability from minimal decision requirements,
+starting from classical probability, and constructs an instrument whose stationary decision
+performance improves and whose learned state crosses the KCBS noncontextuality bound \src{29}. The
+paper's own conclusion is that the classical and the quantum-like boundary is an open question, not
+a settled division. This book reads that result as a warning about its own title.
+
+Two consequences follow and both are operative throughout Part III. First, the presence of an order
+effect is evidence that a classical representation fails, not that a quantum one is true; a
+contextual classical model may do as well. Second, the burden is on the quantum model to show that it
+does something the classical model cannot, on data, and not only in principle. That is why the test of
+Chapter 13 compares the full model with its diagonal truncation on the same data, and why the book
+says in advance what it will conclude if the truncation fits as well.
+
+\section{Why a density matrix}
+\idx{density matrix}
+A population is a mixture. Its people are not in the same condition class, and a description of the
+population as a single amplitude vector would say that all of them were. The right object is a
+density matrix: a convex combination of pure states, one for each subpopulation,
+\begin{equation}\label{eq:mix}
+  \rho = \sum_{k} w_k\,|\psi_k\rangle\langle\psi_k|,\qquad
+  \sum_k w_k = 1,\quad \rho = \rho^{\dagger},\quad \rho \succeq 0,
+  \end{equation}
+whose diagonal entries are the shares of the classes and whose off-diagonal entries are the
+coherences between them. A mixture has both. The diagonal is what a survey of class membership
+measures; the off-diagonal is what a population carries when the classes are connected — by mobility
+between them, by access to the institutions that move a person from one to another, or by the
+order in which a person meets the questions that define them.
+
+A density matrix also makes the classical model a special case, which is the property that makes the
+falsification test possible. If the off-diagonal entries are zero the state is diagonal, the shares
+are a probability distribution over classes, and the evolution generated by a control with
+off-diagonal couplings moves probability between classes at a rate proportional to the squared
+coupling. That is a Markov chain in disguise, and it is the model against which the full one is
+tested.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7}{8.4}\selectfont,text=ink]
+  \node[anchor=west] at (0,2.4) {order $A$ then $B$};
+  \fill[cobalt] (3.0,2.22) rectangle (6.1,2.56);
+  \node[anchor=west,text=cobalt] at (6.2,2.4) {62};
+  \node[anchor=west] at (0,1.7) {order $B$ then $A$};
+  \fill[slate!55] (3.0,1.52) rectangle (5.35,1.86);
+  \node[anchor=west,text=slate] at (6.2,1.7) {47};
+  \node[anchor=west,text=slate,align=left,text width=6.0cm] at (0,0.8) {share answering yes to the second question, per cent};
+  \node[anchor=west,text=slate,align=left,text width=6.0cm] at (0,0.2) {classical model: the same share in both orders};
+  \node[anchor=west,text=verm,align=left,text width=6.0cm] at (0,-0.4) {quantum model: the difference is a commutator of the two projectors};
+\end{tikzpicture}
+\caption[Order effects]{The object the formalism is for. Under a classical model the share of
+respondents answering yes to a question is the same whichever question came first; under a quantum
+model the two orders correspond to different products of non-commuting projectors and the shares may
+differ. Bar lengths are illustrative and represent no survey.}
+\label{fig:10-order}
+\end{figure}
+
+\reading{The figure does not report a finding. It states what an order effect would look like, and
+why a classical model cannot produce one without an extra parameter.}
+
+\section{The cost and the obligation}
+\idx{cost of formalism}
+The formalism is not free. It introduces a state that is not observed, a basis that must be chosen
+before the model is applied, a control that is a unitary with two Hermitian parts, and a coherence
+that is not a share and cannot be read off a survey table. Each of those is a degree of freedom that
+could be used to fit anything, and a model that can fit anything is an ornament. The book's response
+is to bind the degrees of freedom in advance: the basis is a grid of three bands in three dimensions
+fixed in Chapter 11; the observable is diagonal, so that the model's predictions on the diagonal are
+the shares themselves; the control is a one-parameter family with a stated continuous-time limit; and
+the coherence is the single thing the model adds, which is why the test of Chapter 13 can be stated as
+a comparison of one model with another.
+
+\begin{caveatbox}[Caveat]
+The evidence behind the quantum-cognition programme is evidence about individuals in laboratory and
+survey settings, and this book applies the formalism to populations in the field. The transfer is an
+assumption, not a result; it is stated here so that a reader does not have to infer it from a
+mathematical form. If the assumption fails, the model is still a formal device for organising shares
+and coherences, and the falsification test of Chapter 13 is what would show it to be only
+that.\idx{transfer assumption}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The quantum model is a probability model that allows the order of questions
+about a population's condition to matter; it claims no physics and it adds one object, the coherence
+between condition classes, to a classical model of the same shares.\par\vspace{3pt}
+\textbf{The decision.} A reader deciding whether to use the model should decide on Chapter 13's test
+and not on the word quantum: if the coherence term carries no weight in the data, the classical model
+is the one to use and the book says so.\par\vspace{3pt}
+\textbf{What would change it.} Evidence that order effects are absent, or that a contextual classical
+model fits as well, would remove the case for the formalism and the model would be reported as an
+organising device only.\par\vspace{3pt}
+\textbf{The limit.} No measurement in this book identifies a coherence; the model is declared, built
+and tested in principle, and its empirical value is open.
+\end{decisionbox}

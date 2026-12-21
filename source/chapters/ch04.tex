@@ -1,0 +1,185 @@
+\chapter{The index in one line}
+\label{ch:04}
+\chapterlead{This chapter writes the Index and its effect against baseline, names every symbol,
+and gives the elasticity of each channel. It is the formula the rest of the book defends, uses and
+tests; a reader who reads only this chapter and Chapter 18 has the instrument.}
+
+\section{The three channels in words}
+\idx{index}\idx{channel}
+A population's condition is described here by three things that can be measured about it, each of
+which has a direction that is not controversial. The first is how many of its people are poor: the
+share below a stated poverty line, which the book writes $p$. A fall in that share is a better
+condition. The second is how many of its people are rich in the only sense that compares them with
+their neighbours: the share above a line set at twice the population's median income, which the
+book writes $r$; and what matters for an effect is the change in that share against the baseline,
+$W=r-r^{0}$. A rise in that share is a better condition, and the book treats a fall as a worse one.
+The third is what people report and what their working lives look like: a wellbeing term $g$ built
+from five indicators, so that a rise is a better condition and a fall a worse one.
+
+The question of Chapter 1 is whether artificial intelligence raises or lowers the condition. In
+these terms the question is whether the three channels, taken together, move up or down relative to
+a world in which the same people were without the technology. Figure 4.1 draws the three channels as
+the three inputs they are.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\fontsize{7.2}{8.8}\selectfont,text=ink,
+  box/.style={draw=ink,line width=0.4pt,minimum height=0.4cm,inner xsep=4pt,inner ysep=2pt,anchor=west},
+  acc/.style={draw=cobalt,line width=0.5pt,fill=panel,minimum height=0.4cm,inner xsep=4pt,inner ysep=2pt,anchor=west},
+  ->,>={Stealth[length=2.4pt]}]
+  \node[box] (p) at (0,1.5) {$p$: share below the line};
+  \node[box] (w) at (0,0.75) {$W=r-r^{0}$: change above twice the median};
+  \node[box] (g) at (0,0.0) {$g$: mean of five standardised changes};
+  \node[acc] (o1) at (6.3,1.5) {$(1-p)/p$};
+  \node[acc] (o2) at (6.3,0.75) {$(1+W)^2$};
+  \node[acc] (o3) at (6.3,0.0) {$\exp(g)$};
+  \draw[->,cobalt] (p.east) -- (o1.west);
+  \draw[->,cobalt] (w.east) -- (o2.west);
+  \draw[->,cobalt] (g.east) -- (o3.west);
+  \draw[->,cobalt] (o1.east) -- (8.3,0.75);
+  \draw[->,cobalt] (o2.east) -- (8.3,0.75);
+  \draw[->,cobalt] (o3.east) -- (8.3,0.75);
+  \node[acc,minimum width=1.7cm] (I) at (8.6,0.75) {$I_u(t)$};
+  \node[text=slate,anchor=north] at (9.4,-0.3) {product of the three};
+\end{tikzpicture}
+\caption[The three channels of the Index]{The three channels and the factor each contributes. The
+poverty channel enters as the odds of being out of poverty, the distribution channel as the square of
+one plus the change in the share above the richness line, and the wellbeing channel as a multiplier.
+The product is the Index.}
+\label{fig:04-channels}
+\end{figure}
+
+\section{The Index and its baseline}
+\idx{odds}
+The Index for a unit $u$ at a date $t$ is
+\begin{equation}\label{eq:index}
+  I_u(t) = \frac{1-p_u(t)}{p_u(t)}\,\bigl(1+W_u(t)\bigr)^2\,\exp\bigl(g_u(t)\bigr).
+\end{equation}
+The first factor is the odds of being out of poverty: the ratio of the share above the line to the
+share below it. It equals one when half the unit is poor, rises without bound as the share below the
+line falls towards zero, and falls towards zero as the share rises towards one. Writing the channel
+as odds rather than as the share is a choice with arithmetic consequences: the logarithm of the
+odds is additive across the three channels, and the effect against baseline becomes a sum of three
+terms instead of a product of adjustments.
+
+The no-AI baseline is the same odds with no distribution change and no wellbeing gain:
+\begin{equation}\label{eq:baseline}
+  I_u^{0} = \frac{1-p_u^{0}}{p_u^{0}}.
+\end{equation}
+At the baseline the distribution term and the wellbeing term are one, so the baseline carries only
+the poverty share of the counterfactual condition. The Index at a date is then compared with the
+baseline of the same date and the same unit.
+
+Table 4.1 lists the symbols with the meaning each has wherever it appears. The glossary at the back
+repeats them with the quantum objects of Part III.
+
+\begin{table}[htbp]
+\centering
+\caption[Symbols of the Index]{The symbols of the Index and the effect against baseline. Every
+symbol has the same meaning in every chapter.}
+\label{tab:04-symbols}
+\small
+\begin{tabularx}{\textwidth}{P{0.14\textwidth}Y}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$u$, $t$ & the unit and the year; 2026 is the facts date, 2030 the end of the horizon \\
+$N_u$ & population of the unit \\
+$p_u$, $p_u^{0}$ & share below the poverty line; the same share in the no-AI condition \\
+$r_u$, $r_u^{0}$ & share above the richness line; the same share at baseline \\
+$W_u$ & $r_u-r_u^{0}$, the distribution change \\
+$g_u$ & mean of the standardised changes in the five indicators that apply \\
+$I_u$, $I_u^{0}$ & the Index; the no-AI baseline \\
+$E_u$ & the effect against baseline, $\ln(I_u/I_u^{0})$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The effect against baseline}
+\idx{effect against baseline}
+Taking logarithms of the ratio of \eqref{eq:index} to \eqref{eq:baseline} gives the quantity the
+book reports:
+\begin{equation}\label{eq:effect}
+  E_u(t) = \ln\frac{I_u(t)}{I_u^{0}}
+  = \underbrace{\ln\frac{p_u^{0}}{p_u(t)}}_{1}
+  + \underbrace{2\ln\bigl(1+W_u(t)\bigr)}_{2}
+  + \underbrace{g_u(t)}_{1}.
+\end{equation}
+The three terms are the channels' contributions to the effect. The first is positive when the
+poverty share is below its baseline value; the second is positive when more of the unit is above the
+richness line than at the baseline; the third is positive when the indicators are better. A unit
+whose poverty share is unchanged, whose distribution is unchanged and whose indicators are unchanged
+has $E_u=0$ at every date, and that is the sense in which the baseline is neutral.
+
+The sign of $E_u$ answers the question of Chapter 1 for the unit and the date. $E_u>0$ is a net
+positive; $E_u<0$ a net negative; $E_u=0$ neutral. Two features of \eqref{eq:effect} are worth
+stating before any number is put into it. It is dimensionless: no currency, no population count and
+no level of income enters, so the same effect means the same thing in a poor country and in a rich
+one. And it is symmetric in logs: an effect of 0.05 and an effect of $-0.05$ are equal and opposite
+in proportional terms, though not in the units of $I$. A doubling of the Index is $E=0.693$; a
+halving is $E=-0.693$; a tenth is $0.095$.
+
+\section{Elasticities}
+\idx{elasticity}
+The formula has three elasticities, and they are the answer to the question a reader will ask about
+the weights: why is the distribution channel squared? Differentiating \eqref{eq:effect} gives
+\begin{equation}\label{eq:elasticities}
+  \frac{\partial E}{\partial \ln p} = -1,\qquad
+  \frac{\partial E}{\partial \ln(1+W)} = 2,\qquad
+  \frac{\partial E}{\partial g} = 1.
+\end{equation}
+A one per cent fall in the poverty share raises the effect by $0.01$. A one per cent rise in
+$1+W$ — which for small $W$ is close to a one percentage point rise in $W$, the change in the share
+above the line — raises it by $0.02$. A change in $g$ of $0.01$ raises it by $0.01$. The square is
+the owner's choice and it is visible in the middle elasticity: movement above the richness line is
+counted twice over, relative to movement below the poverty line.
+
+That asymmetry is defensible and it is also contestable, and the book treats it as the owner's
+choice rather than as a finding. The reason it is defensible is that the poverty channel already
+carries a change in the share below the line with an elasticity of one in logs and a much larger one
+near zero, so that a fall in poverty is weighted heavily by the odds themselves; the square on the
+distribution channel puts the two channels of income on a comparable footing. The reason it is
+contestable is that a square rewards a gain more than it punishes an equal loss: $1.1^2=1.21$ against
+$0.9^2=0.81$, a gap of $0.40$ in the Index for changes of equal size in shares. Chapter 6 states
+the consequence and Chapter 18 puts the linear alternative in the sensitivity grid.
+
+\section{What the formula is not}
+\idx{welfare function}\idx{inequality}
+It is not a welfare function in levels and it does not rank units against one another. A country
+whose share below 3.00 dollars a day is 41.8 per cent \src{35} has a low poverty factor and a
+country whose share is 1.1 per cent has a high one; that ordering is a statement about the two
+countries' condition and not about artificial intelligence, and it is not what the book reports. The
+quantity the book reports is each unit against its own baseline, which is why a poor unit and a rich
+unit can be compared on the effect without either being ranked on the level.
+
+It is not an inequality measure. Atkinson's result that an inequality index embeds a normative
+attitude toward inequality \src{30} applies to the distribution channel here with equal force: the
+richness line at twice the median \src{26} is a stated attitude about which part of the distribution
+matters, and the square on the channel is a second one. The book states both, prints the sensitivity
+grid, and does not pretend that a choice between them is a matter of arithmetic.
+
+It is not a prediction. No symbol in \eqref{eq:index} is a forecast of what a model will be able to
+do; all five inputs are properties of a population at a date. A reader who wants a forecast will
+find the exposure and adoption evidence of Chapter 14 and the productivity estimates of Chapter 15,
+and will find that none of them is substituted for a term of the formula.
+
+\begin{findingbox}[Finding]
+The Index in one line is the odds of being out of poverty, multiplied by the square of one plus the
+change in the share above the richness line, multiplied by the exponential of the wellbeing gain.
+The effect against baseline is the log ratio, and it sums the three channels with elasticities
+$1$, $2$ and $1$.
+\end{findingbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} A unit's condition is summarised by three measurable channels and an
+effect is the signed distance of that summary from the same unit without artificial
+intelligence.\par\vspace{3pt}
+\textbf{The decision.} Because the effect is dimensionless, a decision maker can compare a country,
+a county and an office on the same scale, and can state the effect with the same sentence at every
+level.\par\vspace{3pt}
+\textbf{What would change it.} The formula is not a measurement until $p^{0}$, $W$ and $g$ are
+identified; if the band around the sum of the three terms contains zero, the sign is not
+identified.\par\vspace{3pt}
+\textbf{The limit.} The Index is not a measure of inequality, of welfare in levels or of anything
+that happens inside the unit between its classes; that is the work of Part III.
+\end{decisionbox}

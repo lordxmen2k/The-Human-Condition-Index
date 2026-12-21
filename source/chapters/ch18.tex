@@ -1,0 +1,144 @@
+\chapter{The counterfactual and its bands}
+\label{ch:18}
+\chapterlead{The Index needs a condition that is not observed. This chapter states that identification
+is the binding constraint, reads the two designs in the record that come closest, sets out the sensitivity
+grid, and gives the rule that governs the book's verdict wherever the band contains zero.}
+
+\section{Identification is the binding constraint}
+\idx{identification}
+Every other part of the instrument is in better shape than the counterfactual. The poverty share exists
+for countries and for counties; the median and the share above twice it are computable from the same
+distributions; the five indicators exist at country level and thin out as the unit gets smaller. What
+does not exist is the no-AI condition of a named population, and no amount of data on the first condition
+produces it. The design that would produce it is the subject of this chapter and the reason Chapter 21
+reports that the sign is unmeasured.
+
+Three requirements define what would count as identification. The design must compare the same unit with
+itself, so that differences between units do not enter. It must hold the boundary, the line and the median
+fixed across the comparison, so that a change in any of them is not read as an effect. And it must date
+the comparison, so that the effect is attached to the period in which the technology was actually in use.
+A design that fails any of the three answers a different question.
+
+\section{The two designs in the record}
+\idx{difference-in-differences}\idx{instrumented adoption}
+Two designs in the sources come closest, and neither was built for a condition index.
+
+The first is a difference-in-differences on more than 700 million job postings across 110 economies
+\src{14}. It compares postings in occupations that differ in exposure to artificial intelligence, before
+and after the technology's arrival, within an economy. What it identifies is a change in advertised
+labour demand in exposed occupations relative to a comparison set. It satisfies the first and third
+requirements: the comparison is within an economy and it is dated. It does not satisfy the second: a
+posting is not a person, and the outcome has no boundary, no line and no median.
+
+The second is a firm-level study of more than 12,000 firms with adoption instrumented by peer adoption
+\src{12}. What it identifies is the effect of adoption on labour productivity and employment within the
+firm. It holds the boundary well — the firm is a bounded population — and it dates the comparison. It does
+not measure a condition: output per hour is one of the five indicators of the wellbeing channel and is not
+the channel, and the study's population is the firm's employees, whose earnings and hours are not
+observed.
+
+A design for the Index would combine the two: a unit with a boundary, a before-and-after, and a comparison
+group whose exposure differs. The closest thing in the record to that combination is the household survey
+that does not yet exist; and the nearest thing to a population-level panel is the two-wave survey of
+Chapter 17 \src{10}.
+
+\section{The projection and the band}
+\idx{band}
+A projection over the horizon of Chapter 9 is a sum of effects at five dates, and each of those effects
+is a sum of three terms, each of which is a difference between a measured value and an unobserved one. The
+band around $E$ is the range of the sum over the values the unobserved inputs could take. The book's
+convention is that the band is reported and the point estimate is not, unless the band excludes zero.
+
+Figure 18.1 draws the convention. It shows a unit's effect with a band of the width the assumptions of
+Part VI imply: from 0.060 below zero to 0.184 above, under the three scenarios of the cards. The band
+contains zero, and the figure says so by crossing the zero rule rather than by shading the part of the
+band that happens to favour an interpretation. A reader who wants a point estimate from this figure is
+asking for a number the data do not support, and the caption says that.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  hci, width=0.86\textwidth, height=0.24\textwidth,
+  xmin=-0.12, xmax=0.22, ymin=0.4, ymax=0.9,
+  ytick={0.65}, yticklabels={{effect $E$}},
+  xtick={-0.1,0,0.1,0.2},
+  xlabel={effect against baseline},
+  title={{\labelfont A band that contains zero reports no sign}},
+  ]
+\draw[draw=verm,line width=0.6pt] (axis cs:0,0.45) -- (axis cs:0,0.85);
+\draw[draw=cobalt,line width=2.2pt] (axis cs:-0.0604,0.65) -- (axis cs:0.1844,0.65);
+\addplot[only marks,mark=*,mark size=1.7pt,draw=cobalt] coordinates {(0.0787,0.65)};
+\node[anchor=south,text=slate,font=\fontsize{6.6}{7.6}\selectfont] at (axis cs:-0.0604,0.74) {$-0.060$};
+\node[anchor=south,text=slate,font=\fontsize{6.6}{7.6}\selectfont] at (axis cs:0.1844,0.74) {$+0.184$};
+\node[anchor=north,text=slate,font=\fontsize{6.6}{7.6}\selectfont] at (axis cs:0.0787,0.55) {central $0.079$};
+\node[anchor=north,text=verm,font=\fontsize{6.6}{7.6}\selectfont] at (axis cs:0,0.44) {zero};
+\end{axis}
+\end{tikzpicture}
+\caption[A band that contains zero]{The effect of a worked example under the three assumptions of the
+cards: an adverse case ($p^{0}=p$, $W=-0.02$, $g=-0.02$), a central case ($p^{0}=1.05p$, $W=+0.01$,
+$g=+0.01$) and a favourable case ($p^{0}=1.10p$, $W=+0.03$, $g=+0.03$). The band crosses zero and the sign
+is therefore not identified.}
+\label{fig:18-band}
+\end{figure}
+
+\section{The sensitivity grid}
+\idx{sensitivity grid}
+A band is a range over inputs; a sensitivity grid is a range over choices. The book varies six choices and
+reports the sign of the effect under each:
+\begin{enumerate}
+\item the indicator weights: equal among those that apply, against weights that double satisfaction and
+halve trust;
+\item the elasticities of the two income channels: the square and the linear form;
+\item the multiple that sets the richness line: 1.5, 2 and 2.5 times the median;
+\item the poverty line: the international line, the national line, and the multidimensional measure where
+it can be compared;
+\item the median: fixed at the baseline, against a moving median;
+\item the discount factor: 0.90, 0.95 and 1.00 on the horizon.
+\end{enumerate}
+The grid is printed in every card as a sign, not as a number: the question a reader asks of a choice is
+whether the sign of the conclusion survives it. Chapter 6 printed the linear alternative with its
+asymmetry; Chapter 7 printed the weights; Chapter 9 printed the discount. What the grid adds is the
+requirement that the same choice be varied in every card, so that two cards can be compared on the same
+grid \src{26}.
+
+\section{The rule}
+\idx{rule}
+The rule that governs the book's verdict is one sentence and it has three parts. Report the band with
+every effect. Report no point sign where the band contains zero. Report the sign as sensitive where it
+changes across the sensitivity grid, and as identified only where it survives both.
+
+The rule is not a rhetorical hedge and it has a computable consequence, which is the break-even. For a
+card in which the poverty term is the only one that can vary, the effect is zero when
+\begin{equation}\label{eq:breakeven}
+  \ln\frac{p^{0}}{p} = 2\ln\bigl(1+W\bigr) + g,
+\end{equation}
+so with $W=0.01$ and $g=0.01$ the sign requires a fall in the poverty share of at least 2.95 per cent
+relative to the baseline. That number is the most useful sentence the book can print for a decision maker:
+whatever else is true of the unit, an effect that is positive requires a fall in its poverty share of about
+three per cent relative, and the arithmetic of what that is in percentage points depends on the level the
+unit starts from — 1.23 points in Nigeria, 0.08 points in India, 0.03 in the United States, and less than
+the reporting resolution in China. The same rule, applied to eight countries, produces a demand that is
+quantitatively very different and qualitatively identical.
+
+\begin{caveatbox}[Caveat]
+A band built from three scenarios is not a confidence interval. It is the range of the effect over three
+stated assumptions about the unobserved inputs, and its width is a choice of the analyst rather than an
+estimate of a sampling distribution. A reader who wants a confidence interval needs a probability model of
+the unobserved inputs, which would be a further assumption; the book offers three scenarios because it can
+defend each of them and cannot defend a prior.\idx{band}
+\end{caveatbox}
+
+\begin{decisionbox}[Decision box]
+\textbf{What this means.} The effect of artificial intelligence on a unit's condition can be reported as
+a band over the assumptions about a condition that is not observed, and under the assumptions of this book
+the band contains zero for every unit.\par\vspace{3pt}
+\textbf{The decision.} A decision maker should require the band and the break-even from anyone who
+reports an effect; the break-even — about a three per cent relative fall in the poverty share — is the
+number a claim has to beat.\par\vspace{3pt}
+\textbf{What would change it.} A design that identifies the counterfactual for a named unit narrows the
+band until it excludes zero, and the design that would do it is a household survey with a comparison group,
+not a larger exposure estimate.\par\vspace{3pt}
+\textbf{The limit.} The band is a range over three assumptions, not a sampling distribution, and it
+inherits every uncertainty of the shares and indicators that enter it.
+\end{decisionbox}
