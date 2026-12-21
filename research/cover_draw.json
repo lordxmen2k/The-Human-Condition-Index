@@ -1,0 +1,53 @@
+{
+  "title": "The Human Condition Index",
+  "subtitle": "A Quantum Model of Whether Artificial Intelligence Is a Net Positive for Humanity",
+  "note_on_title": "The owner chose the title and subtitle before this draw; the seed material is the reserved DOI, the title, the subtitle and the imprint, so the draw stands for the title as fixed.",
+  "seed_rule": "sha256 of the seed material as UTF-8, first 12 hex digits read as integer n; the pool shuffled with Python random.Random(n); drawn style is the item at index n mod len(pool). attempt 1 (redraw after collision): same rule on the redraw material over the styles not yet printed in the series.",
+  "drawn_style": "blueprint",
+  "active_attempt": 0,
+  "draws": [
+    {
+      "attempt": 0,
+      "status": "active",
+      "seed_material": "10.5281/zenodo.25469491|The Human Condition Index|A Quantum Model of Whether Artificial Intelligence Is a Net Positive for Humanity|Gerald Enrique Nelson Mc Kenzie|Tico Internet LLC|2026 First Edition",
+      "seed_hex": "b32c5d840d71",
+      "seed_integer": 197003128868209,
+      "pool_size": 14,
+      "pool": [
+        "watercolour",
+        "Swiss",
+        "blueprint",
+        "holographic",
+        "vaporwave",
+        "minimalist geometric",
+        "retro sci-fi pulp",
+        "woodcut",
+        "isometric 3D",
+        "paper-cut layers",
+        "vintage NASA poster",
+        "cyberpunk neon",
+        "art deco",
+        "ink and line art"
+      ],
+      "draw_order": [
+        "watercolour",
+        "cyberpunk neon",
+        "paper-cut layers",
+        "ink and line art",
+        "art deco",
+        "holographic",
+        "isometric 3D",
+        "vintage NASA poster",
+        "woodcut",
+        "Swiss",
+        "minimalist geometric",
+        "retro sci-fi pulp",
+        "vaporwave",
+        "blueprint"
+      ],
+      "drawn_index": 13,
+      "drawn_style": "blueprint",
+      "collision_with_used_styles": false
+    }
+  ]
+}

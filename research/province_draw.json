@@ -1,0 +1,21 @@
+{
+  "seed_material": "The Human Condition Index|province draw|pool v1|data/provinces|20 December 2026",
+  "seed_hex": "8f96397e6b8c",
+  "seed_integer": 157875372452748,
+  "pool": [
+    "BGD",
+    "BRA",
+    "CHN",
+    "IDN",
+    "IND",
+    "NGA",
+    "PAK"
+  ],
+  "pool_size": 7,
+  "country": "PAK",
+  "country_index": 6,
+  "unit_count": 5,
+  "unit": "Islamabad Capital Territory",
+  "unit_index": 1,
+  "note": "one draw; replacements only if the drawn unit fails the data test, and a failure would be recorded here"
+}
