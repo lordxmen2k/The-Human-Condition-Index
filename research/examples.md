@@ -155,3 +155,34 @@ questions in the same order.
 - Choose the counties inside the chosen states so that definitions are shared.
 - Fix the missing-indicator rule and apply it in the county example (open item 2 of the model note).
 - Test the box wording on one worked example before using it throughout.
+
+## As built, 21 December 2026
+
+What the first edition actually did, where it differs from the plan above.
+
+- Countries: the rule implemented is mechanical and printed in Appendix A of the book — the eight
+  most populous countries for which the repository holds both a 2025 population and a poverty
+  headcount at the 3.00 dollar line (India, China, United States, Indonesia, Pakistan, Nigeria,
+  Brazil, Bangladesh). No country was added or removed after its poverty share was read.
+- States and counties: the four most populous states of the United States, and the most populous
+  county of each (California, Texas, Florida, New York; Los Angeles, Harris, Miami-Dade, Kings).
+  Population alone.
+- Province: the pool is the first-level unit lists of the countries of the worked-example set
+  other than the United States whose lists the repository holds in `data/provinces/`
+  (Bangladesh 8, Brazil 27, China 31, India 28, Indonesia 38, Nigeria 37, Pakistan 5). The draw
+  uses the same seed rule as the cover; the seed material and the result are recorded in
+  `research/province_draw.json`. Drawn: Pakistan; Islamabad Capital Territory. No replacement
+  was taken: the unit is a federal capital territory rather than a province in the ordinary
+  sense, and the card prints every input as specimen. The replacement rule above is now read as
+  applying only to a drawn unit that is not a first-level unit of the country drawn.
+- Population threshold for the countries: the rule of the eight most populous with data replaces
+  the plan's "at or above a threshold", and is stated in the chapter and the appendix.
+- Cards: four geographic cards and three organisational cards are printed; the cards of Part VI
+  exercise the floor, the missing-indicator rule and the privacy rules rather than printing
+  measured effects, because no measured series for the five indicators exists at those levels in
+  the ledger.
+- The floor: `p` enters the odds at the larger of the measured share, one person in the unit
+  (1/N) and half the last printed digit of the series (rho). Where both dates are at the floor,
+  the poverty term of the effect is exactly zero (Chapter 20, the public-service office).
+- Low-wage line: two definitions printed, a living-wage benchmark and a statutory or low-pay
+  threshold; the card is computed under the living-wage definition with the other share beneath.

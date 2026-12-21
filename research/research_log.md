@@ -68,3 +68,33 @@ Chronological decision record. Newest at the bottom.
 - `source/identity.tex`: `\bookRepository` uncommented with the repository address; the DOI
   is used as the book's DOI, with the owner's instruction of 20 December 2026 to use it with
   confidence. The Zenodo record remains the owner's to publish.
+
+## 21 December 2026 — the book built
+
+- `research/source_ledger.md` written: 36 rows verified on 20 December 2026, with the notes on
+  the conflicts (809 against 807 metrics; the productivity range by method; the IDB simulation
+  against its press coverage).
+- `research/outline.md` written: seven parts, twenty-one chapters, each with its sections,
+  figures, boxes and sources; the length target lowered to 1,200–1,900 words a chapter as the
+  chapters were written.
+- The manuscript written: `source/main.tex`, `frontmatter.tex`, `body.tex`, `backmatter.tex`
+  and `chapters/ch01..ch21.tex` (38,244 words of prose). `source/preamble.tex` extends the
+  decision-brief design with the status flags, the unit-card environment, the reading note and
+  the chart house style.
+- `code/index.py` written and run: the arithmetic of the book (odds, the floor, the Index, the
+  effect, the standardisation, the break-even) and `data/countries.csv` from the World Bank
+  extract of 20 December 2026.
+- `code/draw_province.py` written and run: the pool of first-level units of the seven countries
+  other than the United States (Bangladesh, Brazil, China, India, Indonesia, Nigeria, Pakistan),
+  seed material recorded, drawn country Pakistan and unit Islamabad Capital Territory. The draw
+  was kept as drawn; the record says the unit is a federal capital territory.
+- `code/draw_cover.py` written and run: cover style **blueprint** at attempt 0, no collision
+  with the styles already printed in the series.
+- Covers built: `build/make_art.py` draws the blueprint plates, `source/cover_front.tex` and
+  `cover_back.tex` set the type over them, `build/make_covers.sh` compiles and previews them.
+- The build written: `build/check_manuscript.py`, `build/verify.py`, `build/build.sh`. The
+  finished book is 151 interior pages plus two cover leaves and passes verify.
+- `research/HOUSE_STYLE.md` and `research/WRITER_PACK.md` written; `README.md`,
+  `BUILD_NOTES.md` and `ZENODO_METADATA.md` written.
+- The standstill on the answer is the finding: the sign is not measured for any population, and
+  Part VI's cards print the band that contains zero for every unit.
