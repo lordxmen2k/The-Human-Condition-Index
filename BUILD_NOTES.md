@@ -19,7 +19,7 @@
 
 ## As built
 
-- 151 interior pages plus two cover leaves; 38,244 words of prose; 21 chapters in seven parts;
+- 147 interior pages plus two cover leaves; 38,246 words of prose; 21 chapters in seven parts;
   24 figures, 4 tables, 7 unit cards, 26 decision boxes (10 findings and 13 caveats), an index,
   two data appendices, a glossary and 36 numbered references.
 - Interior style: the decision brief (white ground, ink and cobalt, sand baseline), Archivo

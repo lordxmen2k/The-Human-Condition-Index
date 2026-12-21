@@ -41,7 +41,7 @@ worked examples carrying it to every scale, and the statement of what would sett
 | `data/` | `wb_poverty.json`, `wb_pop.json` (World Bank API extract of 20 December 2026), `countries.csv` (written by `code/index.py`), `provinces/` (the first-level unit lists of the province pool) |
 | `figures/` | the two cover plates and the two cover PDFs |
 | `build/` | `build.sh`, `make_covers.sh`, `make_art.py`, `check_manuscript.py`, `verify.py` |
-| `output/` | `The Human Condition Index.pdf` (151 interior pages plus two cover leaves) |
+| `output/` | `The Human Condition Index.pdf` (147 interior pages plus two cover leaves) |
 | `fonts/` | Archivo, Source Code Pro, XITS Math (SIL OFL) |
 
 ## Build
